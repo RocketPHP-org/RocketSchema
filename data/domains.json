@@ -51,5 +51,34 @@
     ],
     "icon": "git-branch",
     "order": 4
+  },
+  {
+    "name": "user-management",
+    "label": "User Management",
+    "description": "User authentication and identity management - users, sessions, 2FA, password policies, and access control",
+    "tags": [
+      "authentication",
+      "authorization",
+      "identity",
+      "users",
+      "security"
+    ],
+    "icon": "shield",
+    "order": 5
+  },
+  {
+    "name": "role-management",
+    "label": "Permission Management",
+    "description": "Fine-grained permission and authorization management - permissions, actions, categories, and direct user permission assignments with ABAC support",
+    "tags": [
+      "permissions",
+      "authorization",
+      "abac",
+      "access-control",
+      "security",
+      "fine-grained"
+    ],
+    "icon": "key",
+    "order": 6
   }
 ]

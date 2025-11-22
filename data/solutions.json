@@ -9,6 +9,8 @@
       "support-types",
       "reference-data",
       "core-entities",
+      "user-management",
+      "role-management",
       "transverse"
     ],
     "features": [

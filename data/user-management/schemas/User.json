@@ -1,0 +1,204 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "User",
+  "description": "Represents a recognized actor identity within a system, enabling secure access, personalized experiences, and activity tracking across different contexts and applications. A User entity separates the concept of system identity (authentication, authorization, preferences) from personal identity (Person entity). Users can represent individuals accessing business applications, administrative systems, customer portals, or API clients. The entity supports multiple authentication methods (via PasswordCredential and TwoFactorConfig), fine-grained permission-based authorization (via UserPermission), account lifecycle management, security policies, and preference management. Permissions are assigned directly to users through the UserPermission junction entity, enabling attribute-based access control (ABAC) with contextual constraints and temporal validity. The entity serves as the foundation for identity and access management across healthcare, enterprise, e-commerce, government, and SaaS platforms while maintaining separation from the underlying Person or Organization that the user represents.",
+  "properties": [
+    {
+      "name": "username",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique username for authentication - immutable identifier used for login",
+      "required": true,
+      "example": "john.doe"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of the user account - active: can login and use the system, inactive: temporarily disabled, suspended: administratively blocked, locked: security lockout, pending-verification: awaiting email/phone verification",
+      "required": true,
+      "enum": ["active", "inactive", "suspended", "locked", "pending-verification"],
+      "example": "active"
+    },
+    {
+      "name": "lockedUntil",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time until which the account is locked (for temporary locks)",
+      "example": "2024-01-16T10:30:00Z"
+    },
+    {
+      "name": "person",
+      "type": "Person",
+      "mode": "stored",
+      "description": "Reference to the Person entity - use Person.telecoms for email/phone, Person.givenName/familyName for display name"
+    },
+    {
+      "name": "preferences",
+      "type": "json",
+      "mode": "stored",
+      "description": "User interface preferences (theme, language, timezone, notifications, etc.)",
+      "example": {
+        "theme": "dark",
+        "locale": "fr-FR",
+        "timezone": "Europe/Paris",
+        "notifications": {
+          "email": true,
+          "push": false
+        }
+      }
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional custom metadata for application-specific user data (e.g., onboarding progress, feature flags, user settings)"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the user account is currently active and can login"
+    },
+    {
+      "name": "isLocked",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the user account is currently locked"
+    },
+    {
+      "name": "hasPasswordCredential",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the user has a password credential configured (some users may only use SSO or other auth methods)"
+    },
+    {
+      "name": "hasTwoFactor",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the user has at least one active two-factor authentication method configured"
+    },
+    {
+      "name": "activePermissionsCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of active permissions currently granted to this user (via UserPermission)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "User",
+      "username": "john.doe",
+      "person": {
+        "@type": "Person",
+        "givenName": "John",
+        "familyName": "Doe",
+        "telecoms": [
+          {
+            "@type": "ContactPoint",
+            "system": "email",
+            "value": "john.doe@example.com",
+            "use": "work"
+          },
+          {
+            "@type": "ContactPoint",
+            "system": "phone",
+            "value": "+1-555-0100",
+            "use": "mobile"
+          }
+        ]
+      },
+      "status": "active",
+      "preferences": {
+        "theme": "dark",
+        "locale": "en-US",
+        "timezone": "America/New_York"
+      }
+    },
+    {
+      "@type": "User",
+      "username": "jane.smith",
+      "person": {
+        "@type": "Person",
+        "givenName": "Jane",
+        "familyName": "Smith",
+        "telecoms": [
+          {
+            "@type": "ContactPoint",
+            "system": "email",
+            "value": "jane.smith@example.com",
+            "use": "work"
+          }
+        ]
+      },
+      "status": "active",
+      "preferences": {
+        "locale": "fr-FR",
+        "timezone": "Europe/Paris",
+        "notifications": {
+          "email": true,
+          "push": false
+        }
+      }
+    },
+    {
+      "@type": "User",
+      "username": "bob.wilson",
+      "person": {
+        "@type": "Person",
+        "givenName": "Bob",
+        "familyName": "Wilson",
+        "telecoms": [
+          {
+            "@type": "ContactPoint",
+            "system": "email",
+            "value": "bob.wilson@example.com",
+            "use": "work"
+          }
+        ]
+      },
+      "status": "pending-verification",
+      "preferences": {
+        "locale": "en-US",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "@type": "User",
+      "username": "alice.brown",
+      "person": {
+        "@type": "Person",
+        "givenName": "Alice",
+        "familyName": "Brown",
+        "telecoms": [
+          {
+            "@type": "ContactPoint",
+            "system": "email",
+            "value": "alice.brown@example.com",
+            "use": "work"
+          }
+        ]
+      },
+      "status": "locked",
+      "lockedUntil": "2024-11-23T10:00:00Z",
+      "preferences": {
+        "locale": "ja-JP",
+        "timezone": "Asia/Tokyo"
+      },
+      "metadata": {
+        "lockReason": "Multiple failed login attempts",
+        "lastFailedLoginAttempt": "2024-11-22T23:58:00Z"
+      }
+    },
+    {
+      "@type": "User",
+      "username": "api.client.1",
+      "status": "active",
+      "metadata": {
+        "clientType": "service-account",
+        "apiKeyId": "key_abc123"
+      }
+    }
+  ]
+}
