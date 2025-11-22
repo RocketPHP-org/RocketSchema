@@ -50,6 +50,12 @@
       "example": "business"
     },
     {
+      "name": "accessDecisionStrategy",
+      "type": "AccessDecisionStrategy",
+      "mode": "stored",
+      "description": "Strategy for combining voter decisions to make final access control decisions for this tenant (defaults to platform default if not specified)"
+    },
+    {
       "name": "metadata",
       "type": "json",
       "mode": "stored",
