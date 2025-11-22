@@ -84,6 +84,18 @@
       "type": "number",
       "mode": "calculated",
       "description": "Number of active permissions currently granted to this user (via UserPermission)"
+    },
+    {
+      "name": "tenantsCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of tenants this user is a member of (via TenantUser)"
+    },
+    {
+      "name": "primaryTenant",
+      "type": "Tenant",
+      "mode": "calculated",
+      "description": "The user's primary/default tenant workspace (from TenantUser where isPrimary = true)"
     }
   ],
   "examples": [

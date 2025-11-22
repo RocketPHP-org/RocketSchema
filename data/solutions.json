@@ -11,7 +11,8 @@
       "core-entities",
       "user-management",
       "role-management",
-      "transverse"
+      "transverse",
+      "tenant"
     ],
     "features": [
       "Address Management",

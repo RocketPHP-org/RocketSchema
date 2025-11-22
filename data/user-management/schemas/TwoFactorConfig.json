@@ -8,7 +8,7 @@
       "name": "user",
       "type": "User",
       "mode": "stored",
-      "description": "Reference to the User who owns this 2FA configuration",
+      "description": "Reference to the User who owns this 2FA configuration - 2FA is shared across all tenants for this user",
       "required": true
     },
     {

@@ -80,5 +80,21 @@
     ],
     "icon": "key",
     "order": 6
+  },
+  {
+    "name": "tenant",
+    "label": "Multi-Tenancy",
+    "description": "Multi-tenant workspace management - tenants, user memberships, settings, branding, password policies, subscriptions, payment methods, and complete data isolation",
+    "tags": [
+      "multi-tenant",
+      "saas",
+      "workspace",
+      "isolation",
+      "subscription",
+      "billing",
+      "white-label"
+    ],
+    "icon": "building-2",
+    "order": 7
   }
 ]

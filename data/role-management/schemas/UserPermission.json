@@ -51,10 +51,10 @@
       "example": "2025-01-15T10:30:00Z"
     },
     {
-      "name": "organization",
-      "type": "Organization",
+      "name": "tenant",
+      "type": "Tenant",
       "mode": "stored",
-      "description": "Organization context for this permission grant (if permission is scoped to a specific organization)"
+      "description": "Tenant context for this permission grant - enables tenant-scoped permissions and data isolation (required for multi-tenant systems)"
     },
     {
       "name": "contextMetadata",
@@ -171,8 +171,9 @@
         "maxAmount": 50000,
         "requiresSecondApprover": false
       },
-      "organization": {
-        "@type": "Organization",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
         "name": "ACME Corporation"
       },
       "reason": "Temporary approval authority for Q3-Q4 2024"

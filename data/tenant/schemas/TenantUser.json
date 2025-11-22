@@ -1,0 +1,228 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantUser",
+  "description": "Junction entity representing the membership relationship between a user and a tenant workspace, enabling users to access and switch between multiple isolated tenant environments. This entity is the cornerstone of multi-tenant user management, tracking user membership status, invitation workflow, tenant-specific user attributes, and access periods. It enables scenarios where users work across multiple client tenants (consultants, agencies), collaborate with partner organizations, or manage multiple workspaces. The entity supports invitation-based onboarding, role designations per tenant (owner, member, guest), tenant switching in the UI, and complete membership lifecycle from invitation through active membership to removal. It serves as the authorization boundary for tenant-scoped data access and the foundation for tenant isolation in B2B SaaS platforms, enterprise systems, and collaborative applications.",
+  "properties": [
+    {
+      "name": "user",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who is a member of this tenant",
+      "required": true
+    },
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant that this user belongs to",
+      "required": true
+    },
+    {
+      "name": "membershipStatus",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of the user's membership in this tenant",
+      "required": true,
+      "enum": ["active", "invited", "pending", "suspended", "inactive", "removed"],
+      "example": "active"
+    },
+    {
+      "name": "joinedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the user joined or was added to this tenant",
+      "required": true,
+      "example": "2024-01-15T10:30:00Z"
+    },
+    {
+      "name": "invitedBy",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who invited this user to the tenant"
+    },
+    {
+      "name": "invitedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the invitation was sent",
+      "example": "2024-01-10T14:00:00Z"
+    },
+    {
+      "name": "invitationAcceptedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the user accepted the invitation",
+      "example": "2024-01-15T10:30:00Z"
+    },
+    {
+      "name": "isOwner",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this user is an owner/administrator of the tenant with full administrative privileges",
+      "example": true
+    },
+    {
+      "name": "isPrimary",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is the user's primary/default tenant workspace",
+      "example": true
+    },
+    {
+      "name": "displayName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Tenant-specific display name for this user (may differ from Person name for privacy or branding)",
+      "example": "John D. (Engineering Lead)"
+    },
+    {
+      "name": "position",
+      "type": "string",
+      "mode": "stored",
+      "description": "User's position or job title within this tenant",
+      "example": "Engineering Manager"
+    },
+    {
+      "name": "department",
+      "type": "string",
+      "mode": "stored",
+      "description": "Department or division within the tenant",
+      "example": "Engineering"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Tenant-specific metadata for this user (e.g., employee ID, cost center, custom fields)",
+      "example": {
+        "employeeId": "EMP-12345",
+        "costCenter": "CC-ENG-001",
+        "officeLocation": "New York"
+      }
+    },
+    {
+      "name": "leftAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the user left or was removed from the tenant"
+    },
+    {
+      "name": "leftReason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason for leaving the tenant"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this membership is currently active (status is active and not left)"
+    },
+    {
+      "name": "daysSinceJoined",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days since the user joined this tenant"
+    },
+    {
+      "name": "isInvitationPending",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the invitation is still pending acceptance"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantUser",
+      "user": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "membershipStatus": "active",
+      "joinedAt": "2023-06-01T12:00:00Z",
+      "isOwner": true,
+      "isPrimary": true,
+      "displayName": "John Doe",
+      "position": "CEO",
+      "department": "Executive"
+    },
+    {
+      "@type": "TenantUser",
+      "user": {
+        "@type": "User",
+        "username": "jane.smith"
+      },
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "membershipStatus": "active",
+      "joinedAt": "2024-03-15T09:00:00Z",
+      "invitedBy": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "invitedAt": "2024-03-10T10:00:00Z",
+      "invitationAcceptedAt": "2024-03-15T09:00:00Z",
+      "isOwner": false,
+      "isPrimary": true,
+      "displayName": "Jane Smith",
+      "position": "Sales Manager",
+      "department": "Sales",
+      "metadata": {
+        "employeeId": "EMP-00234",
+        "costCenter": "CC-SALES-001"
+      }
+    },
+    {
+      "@type": "TenantUser",
+      "user": {
+        "@type": "User",
+        "username": "bob.wilson"
+      },
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "membershipStatus": "invited",
+      "invitedBy": {
+        "@type": "User",
+        "username": "admin"
+      },
+      "invitedAt": "2024-11-20T10:00:00Z",
+      "isOwner": false,
+      "isPrimary": false,
+      "position": "Consultant"
+    },
+    {
+      "@type": "TenantUser",
+      "user": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "consulting-partners",
+        "name": "Consulting Partners LLC"
+      },
+      "membershipStatus": "active",
+      "joinedAt": "2024-09-01T09:00:00Z",
+      "isOwner": false,
+      "isPrimary": false,
+      "displayName": "John Doe (Advisor)",
+      "position": "Strategic Advisor",
+      "metadata": {
+        "partTime": true,
+        "hoursPerWeek": 10
+      }
+    }
+  ]
+}

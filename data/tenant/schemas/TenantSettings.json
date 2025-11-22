@@ -1,0 +1,175 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantSettings",
+  "description": "Configuration and settings for a tenant workspace, defining tenant-wide preferences, security rules, and feature configurations. This entity enables tenant customization for authentication requirements, session management, security policies, localization, feature flags, usage limits, and notifications. Branding is managed separately via TenantBranding entity, and password policies via TenantPasswordPolicy entity. It supports tenant isolation by ensuring that configuration changes in one tenant don't impact others. The entity includes settings for user authentication (2FA requirements, SSO configuration, session timeouts), security policies (IP restrictions, country allowlists, verification requirements), localization (timezone, language, currency, formats), feature flags for progressive rollout or tenant-specific capabilities, usage limits, and notification preferences. It serves as the central configuration hub for multi-tenant SaaS platforms, enabling custom authentication flows and tenant-specific business rules.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant these settings apply to",
+      "required": true
+    },
+    {
+      "name": "authentication",
+      "type": "json",
+      "mode": "stored",
+      "description": "Authentication requirements and SSO configuration",
+      "example": {
+        "require2FA": true,
+        "allowedAuthMethods": ["password", "sso", "saml"],
+        "ssoProvider": "okta",
+        "ssoMetadataUrl": "https://acme.okta.com/metadata",
+        "sessionTimeout": 3600,
+        "allowPasswordLogin": true
+      }
+    },
+    {
+      "name": "security",
+      "type": "json",
+      "mode": "stored",
+      "description": "Security settings and policies",
+      "example": {
+        "ipWhitelist": ["192.168.1.0/24", "10.0.0.0/8"],
+        "allowedCountries": ["US", "CA", "FR", "GB"],
+        "requireEmailVerification": true,
+        "requirePhoneVerification": false,
+        "auditLogRetentionDays": 365
+      }
+    },
+    {
+      "name": "localization",
+      "type": "json",
+      "mode": "stored",
+      "description": "Default localization settings for the tenant",
+      "example": {
+        "defaultTimezone": "America/New_York",
+        "defaultLocale": "en-US",
+        "defaultCurrency": "USD",
+        "dateFormat": "MM/DD/YYYY",
+        "timeFormat": "12h"
+      }
+    },
+    {
+      "name": "features",
+      "type": "json",
+      "mode": "stored",
+      "description": "Feature flags and enabled capabilities for this tenant",
+      "example": {
+        "advancedReporting": true,
+        "apiAccess": true,
+        "customIntegrations": false,
+        "whiteLabeling": true,
+        "multiLanguage": true
+      }
+    },
+    {
+      "name": "limits",
+      "type": "json",
+      "mode": "stored",
+      "description": "Usage limits and quotas for this tenant",
+      "example": {
+        "maxUsers": 100,
+        "maxStorage": 10737418240,
+        "maxApiCallsPerDay": 10000,
+        "maxProjects": 50
+      }
+    },
+    {
+      "name": "billing",
+      "type": "json",
+      "mode": "stored",
+      "description": "Billing-related settings and preferences",
+      "example": {
+        "billingEmail": "billing@acme.com",
+        "invoiceFrequency": "monthly",
+        "paymentMethod": "credit-card",
+        "taxId": "US-123456789"
+      }
+    },
+    {
+      "name": "notifications",
+      "type": "json",
+      "mode": "stored",
+      "description": "Tenant-wide notification preferences",
+      "example": {
+        "emailNotifications": true,
+        "securityAlerts": true,
+        "usageAlerts": true,
+        "billingAlerts": true,
+        "maintenanceNotifications": true
+      }
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional tenant-specific settings and custom configuration"
+    },
+    {
+      "name": "isFullyConfigured",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether all required settings have been configured for this tenant"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantSettings",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "authentication": {
+        "require2FA": true,
+        "allowedAuthMethods": ["password", "sso"],
+        "ssoProvider": "okta",
+        "sessionTimeout": 3600
+      },
+      "localization": {
+        "defaultTimezone": "America/New_York",
+        "defaultLocale": "en-US",
+        "defaultCurrency": "USD"
+      },
+      "features": {
+        "advancedReporting": true,
+        "apiAccess": true,
+        "whiteLabeling": true
+      },
+      "limits": {
+        "maxUsers": 100,
+        "maxStorage": 107374182400,
+        "maxApiCallsPerDay": 10000
+      }
+    },
+    {
+      "@type": "TenantSettings",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "authentication": {
+        "require2FA": false,
+        "allowedAuthMethods": ["password"],
+        "sessionTimeout": 7200
+      },
+      "localization": {
+        "defaultTimezone": "Europe/London",
+        "defaultLocale": "en-GB",
+        "defaultCurrency": "GBP"
+      },
+      "features": {
+        "advancedReporting": false,
+        "apiAccess": false
+      },
+      "limits": {
+        "maxUsers": 10,
+        "maxStorage": 5368709120,
+        "maxApiCallsPerDay": 1000
+      }
+    }
+  ]
+}
