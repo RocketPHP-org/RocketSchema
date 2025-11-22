@@ -2,29 +2,36 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "Permission",
-  "description": "Represents a granular authorization rule that grants the ability to perform a specific action on a specific resource within the system. Permissions are the atomic units of access control, typically following patterns like 'resource.action' (e.g., 'users.read', 'invoices.write', 'reports.delete'). This entity enables fine-grained access control, supports attribute-based access control (ABAC), and can be combined into roles or assigned directly to users. Permissions serve as the foundation for authorization policies across enterprise applications, APIs, multi-tenant SaaS platforms, and complex business systems.",
+  "description": "Represents a granular authorization rule that grants the ability to perform a specific action on a specific entity or resource within the system. Permissions are the atomic units of access control, typically following patterns like 'entity.action' (e.g., 'users.read', 'invoices.write', 'reports.delete'). This entity supports both entity-level permissions (applies to all instances of an entity type) and instance-level permissions (applies to a specific entity instance via entityId). It enables fine-grained access control, supports attribute-based access control (ABAC), row-level security, and can be assigned directly to users. Permissions serve as the foundation for authorization policies across enterprise applications, APIs, multi-tenant SaaS platforms, and complex business systems.",
   "properties": [
     {
-      "name": "resource",
+      "name": "entity",
       "type": "string",
       "mode": "stored",
-      "description": "The resource or entity type this permission applies to (e.g., 'users', 'invoices', 'reports')",
+      "description": "The entity type this permission applies to (e.g., 'users', 'invoices', 'reports', 'organizations')",
       "required": true,
       "example": "users"
+    },
+    {
+      "name": "entityId",
+      "type": "string",
+      "mode": "stored",
+      "description": "Optional specific entity instance ID for row-level permissions (null for entity-level permissions that apply to all instances)",
+      "example": "user_123"
     },
     {
       "name": "action",
       "type": "PermissionAction",
       "mode": "stored",
-      "description": "The action that can be performed on the resource (reference to PermissionAction entity)",
+      "description": "The action that can be performed on the entity (reference to PermissionAction entity)",
       "required": true
     },
     {
       "name": "name",
       "type": "string",
       "mode": "calculated",
-      "description": "Computed unique identifier in 'resource.action.name' format (e.g., 'users.read', 'invoices.approve')",
-      "formula": "CONCAT(resource, '.', action.name)"
+      "description": "Computed unique identifier in 'entity.action.name' format (e.g., 'users.read', 'invoices.approve') or 'entity.entityId.action.name' for instance-level permissions",
+      "formula": "IF(entityId, CONCAT(entity, '.', entityId, '.', action.name), CONCAT(entity, '.', action.name))"
     },
     {
       "name": "label",
@@ -85,7 +92,7 @@
   "examples": [
     {
       "@type": "Permission",
-      "resource": "users",
+      "entity": "users",
       "action": {
         "@type": "PermissionAction",
         "name": "read",
@@ -104,7 +111,7 @@
     },
     {
       "@type": "Permission",
-      "resource": "users",
+      "entity": "users",
       "action": {
         "@type": "PermissionAction",
         "name": "update",
@@ -123,7 +130,7 @@
     },
     {
       "@type": "Permission",
-      "resource": "invoices",
+      "entity": "invoices",
       "action": {
         "@type": "PermissionAction",
         "name": "approve",
@@ -146,7 +153,7 @@
     },
     {
       "@type": "Permission",
-      "resource": "reports",
+      "entity": "reports",
       "action": {
         "@type": "PermissionAction",
         "name": "read",
@@ -165,7 +172,7 @@
     },
     {
       "@type": "Permission",
-      "resource": "profile",
+      "entity": "profile",
       "action": {
         "@type": "PermissionAction",
         "name": "update",
@@ -180,6 +187,26 @@
         "@type": "PermissionCategory",
         "name": "user-management",
         "label": "User Management"
+      }
+    },
+    {
+      "@type": "Permission",
+      "entity": "invoices",
+      "entityId": "invoice_12345",
+      "action": {
+        "@type": "PermissionAction",
+        "name": "approve",
+        "label": "Approve"
+      },
+      "label": "Approve Specific Invoice",
+      "description": "Permission to approve a specific invoice (row-level security)",
+      "scope": "own",
+      "isSystem": false,
+      "isActive": true,
+      "category": {
+        "@type": "PermissionCategory",
+        "name": "financial",
+        "label": "Financial Operations"
       }
     }
   ]
