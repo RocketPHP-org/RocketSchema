@@ -39,6 +39,21 @@
     "order": 3
   },
   {
+    "name": "event",
+    "label": "Event Management",
+    "description": "Temporal event management - events with time periods, appointments, meetings, and scheduled activities",
+    "tags": [
+      "events",
+      "calendar",
+      "scheduling",
+      "temporal",
+      "appointments",
+      "meetings"
+    ],
+    "icon": "calendar",
+    "order": 4
+  },
+  {
     "name": "transverse",
     "label": "Transverse Entities",
     "description": "Universal entities that apply across all domains - audit trails, external references, consents, and cross-cutting concerns",
@@ -50,7 +65,7 @@
       "integrations"
     ],
     "icon": "git-branch",
-    "order": 4
+    "order": 5
   },
   {
     "name": "user-management",
@@ -64,7 +79,7 @@
       "security"
     ],
     "icon": "shield",
-    "order": 5
+    "order": 6
   },
   {
     "name": "role-management",
@@ -79,7 +94,7 @@
       "fine-grained"
     ],
     "icon": "key",
-    "order": 6
+    "order": 7
   },
   {
     "name": "tenant",
@@ -95,6 +110,6 @@
       "white-label"
     ],
     "icon": "building-2",
-    "order": 7
+    "order": 8
   }
 ]

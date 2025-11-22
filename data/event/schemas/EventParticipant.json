@@ -1,0 +1,257 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "EventParticipant",
+  "description": "Represents the participation relationship between a person and an event, tracking invitation status, response, attendance, and participation metadata. This junction entity enables detailed participant management for events, capturing whether invitations were sent, how participants responded (accepted, declined, tentative), whether they actually attended, check-in times, and reasons for absence. It supports RSVP workflows, attendance tracking, capacity management, reminder notifications, and participant-specific attributes such as role in the event (presenter, attendee, organizer). The entity enables scenarios such as requiring minimum attendees before confirming an event, tracking no-shows for billing purposes, sending targeted reminders to non-responders, and managing waitlists for capacity-limited events. It serves as the participant management layer for scheduling systems, event management platforms, and collaborative calendar applications across business meetings, webinars, conferences, appointments, and social events.",
+  "properties": [
+    {
+      "name": "event",
+      "type": "Event",
+      "mode": "stored",
+      "description": "Reference to the Event this participation relates to (can reference any entity extending Event)",
+      "required": true
+    },
+    {
+      "name": "participant",
+      "type": "Person",
+      "mode": "stored",
+      "description": "Reference to the Person participating in the event",
+      "required": true
+    },
+    {
+      "name": "invitationStatus",
+      "type": "string",
+      "mode": "stored",
+      "description": "Status of the invitation to this participant",
+      "required": true,
+      "enum": ["not-sent", "sent", "delivered", "opened", "bounced"],
+      "example": "delivered"
+    },
+    {
+      "name": "responseStatus",
+      "type": "string",
+      "mode": "stored",
+      "description": "Participant's response to the invitation (RSVP status)",
+      "required": true,
+      "enum": ["pending", "accepted", "declined", "tentative", "no-response"],
+      "example": "accepted"
+    },
+    {
+      "name": "respondedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the participant responded to the invitation",
+      "example": "2024-11-25T10:30:00Z"
+    },
+    {
+      "name": "attendanceStatus",
+      "type": "string",
+      "mode": "stored",
+      "description": "Actual attendance status for the event",
+      "required": true,
+      "enum": ["expected", "attended", "no-show", "late", "left-early", "excused"],
+      "example": "attended"
+    },
+    {
+      "name": "checkedInAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when participant checked in or arrived",
+      "example": "2024-12-01T13:55:00Z"
+    },
+    {
+      "name": "checkedOutAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when participant left the event",
+      "example": "2024-12-01T15:10:00Z"
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "mode": "stored",
+      "description": "Role or function of this participant in the event",
+      "enum": ["organizer", "presenter", "speaker", "moderator", "attendee", "observer", "required", "optional"],
+      "example": "attendee"
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this participant's attendance is required for the event to proceed",
+      "example": true
+    },
+    {
+      "name": "declineReason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason provided by participant for declining the invitation",
+      "example": "Schedule conflict with another meeting"
+    },
+    {
+      "name": "absenceReason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason for not attending (for no-shows or excused absences)",
+      "example": "Unexpected illness"
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "mode": "stored",
+      "description": "Additional notes about this participant's involvement",
+      "example": "Will join 15 minutes late due to previous commitment"
+    },
+    {
+      "name": "reminderSent",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether a reminder was sent to this participant",
+      "example": true
+    },
+    {
+      "name": "reminderSentAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the last reminder was sent",
+      "example": "2024-11-30T09:00:00Z"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional participant-specific metadata (dietary restrictions, accessibility needs, etc.)",
+      "example": {
+        "dietaryRestrictions": "vegetarian",
+        "accessibilityNeeds": "wheelchair access"
+      }
+    },
+    {
+      "name": "hasResponded",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the participant has responded to the invitation (responseStatus is not pending or no-response)"
+    },
+    {
+      "name": "willAttend",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the participant confirmed they will attend (responseStatus is accepted)"
+    },
+    {
+      "name": "didAttend",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the participant actually attended the event (attendanceStatus is attended)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "EventParticipant",
+      "event": {
+        "@type": "Meeting",
+        "title": "Q1 Planning Meeting"
+      },
+      "participant": {
+        "@type": "Person",
+        "givenName": "Jane",
+        "familyName": "Smith"
+      },
+      "invitationStatus": "delivered",
+      "responseStatus": "accepted",
+      "respondedAt": "2024-11-25T10:30:00Z",
+      "attendanceStatus": "attended",
+      "checkedInAt": "2024-12-01T13:58:00Z",
+      "role": "required",
+      "isRequired": true,
+      "reminderSent": true,
+      "reminderSentAt": "2024-11-30T09:00:00Z"
+    },
+    {
+      "@type": "EventParticipant",
+      "event": {
+        "@type": "Appointment",
+        "title": "Medical Consultation"
+      },
+      "participant": {
+        "@type": "Person",
+        "givenName": "John",
+        "familyName": "Doe"
+      },
+      "invitationStatus": "delivered",
+      "responseStatus": "accepted",
+      "respondedAt": "2024-11-20T14:00:00Z",
+      "attendanceStatus": "attended",
+      "checkedInAt": "2024-12-01T13:55:00Z",
+      "checkedOutAt": "2024-12-01T14:35:00Z",
+      "role": "attendee",
+      "isRequired": true,
+      "reminderSent": true,
+      "reminderSentAt": "2024-11-30T18:00:00Z"
+    },
+    {
+      "@type": "EventParticipant",
+      "event": {
+        "@type": "Meeting",
+        "title": "Team Standup"
+      },
+      "participant": {
+        "@type": "Person",
+        "givenName": "Bob",
+        "familyName": "Wilson"
+      },
+      "invitationStatus": "delivered",
+      "responseStatus": "declined",
+      "respondedAt": "2024-11-28T11:00:00Z",
+      "attendanceStatus": "excused",
+      "role": "optional",
+      "isRequired": false,
+      "declineReason": "Conflict with client meeting",
+      "absenceReason": "Prior commitment with external client"
+    },
+    {
+      "@type": "EventParticipant",
+      "event": {
+        "@type": "Meeting",
+        "title": "Board Meeting"
+      },
+      "participant": {
+        "@type": "Person",
+        "givenName": "Alice",
+        "familyName": "Brown"
+      },
+      "invitationStatus": "delivered",
+      "responseStatus": "accepted",
+      "respondedAt": "2024-11-15T09:00:00Z",
+      "attendanceStatus": "no-show",
+      "role": "required",
+      "isRequired": true,
+      "absenceReason": "Emergency - family situation",
+      "reminderSent": true,
+      "reminderSentAt": "2024-11-21T08:00:00Z"
+    },
+    {
+      "@type": "EventParticipant",
+      "event": {
+        "@type": "Meeting",
+        "title": "Webinar: Product Launch"
+      },
+      "participant": {
+        "@type": "Person",
+        "givenName": "Charlie",
+        "familyName": "Davis"
+      },
+      "invitationStatus": "delivered",
+      "responseStatus": "tentative",
+      "respondedAt": "2024-11-26T16:00:00Z",
+      "attendanceStatus": "expected",
+      "role": "presenter",
+      "isRequired": true,
+      "notes": "Preparing presentation slides, will confirm 2 days before",
+      "metadata": {
+        "presentationTopic": "New Feature Demo",
+        "estimatedDuration": "20 minutes"
+      }
+    }
+  ]
+}

@@ -56,7 +56,7 @@ export function SchemaSidebar({ categories, schemasByCategory, solutionName, act
   };
 
   // Separate business and foundation domains
-  const sharedDomains = ['support-types', 'reference-data', 'core-entities', 'transverse'];
+  const sharedDomains = ['support-types', 'reference-data', 'core-entities', 'transverse', 'event'];
   const businessCategories = categories.filter(cat => !sharedDomains.includes(cat.name));
   const foundationCategories = categories.filter(cat => sharedDomains.includes(cat.name));
 

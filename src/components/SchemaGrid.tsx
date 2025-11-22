@@ -59,7 +59,7 @@ export function SchemaGrid({ categories, schemasByCategory, solutions, solutionN
     : categories;
 
   // Separate shared/foundation domains from business domains
-  const sharedDomains = ['support-types', 'reference-data', 'core-entities', 'transverse'];
+  const sharedDomains = ['support-types', 'reference-data', 'core-entities', 'transverse', 'event'];
   const businessCategories = filteredCategories.filter(cat => !sharedDomains.includes(cat.name));
   const foundationCategories = filteredCategories.filter(cat => sharedDomains.includes(cat.name));
 
