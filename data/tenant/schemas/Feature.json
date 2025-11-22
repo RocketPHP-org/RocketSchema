@@ -1,0 +1,121 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Feature",
+  "description": "Represents a platform capability or feature that can be enabled or disabled for tenants, serving as the central feature catalog for subscription plans and tenant customization. Features define distinct functional capabilities such as advanced reporting, API access, SSO support, custom integrations, or white-labeling. This entity enables feature-based access control, progressive feature rollout, A/B testing, plan differentiation, and feature flag management across multi-tenant platforms. Each feature can be included in subscription plans, manually enabled for specific tenants, or used for gradual feature releases. The entity supports feature categorization, lifecycle management (beta, stable, deprecated), and platform-wide feature availability tracking. It serves as the foundation for feature gating, entitlement management, and product capability management across SaaS platforms and enterprise applications.",
+  "properties": [
+    {
+      "name": "key",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique identifier key for the feature (kebab-case, e.g., 'advanced-reporting', 'sso-support')",
+      "required": true,
+      "example": "advanced-reporting"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable display name for the feature",
+      "required": true,
+      "example": "Advanced Reporting"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of what this feature provides",
+      "example": "Access to advanced reporting dashboards, custom report builder, and scheduled report exports"
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "mode": "stored",
+      "description": "Feature category for organization",
+      "enum": ["analytics", "integration", "security", "customization", "collaboration", "support", "compliance"],
+      "example": "analytics"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current lifecycle status of the feature",
+      "required": true,
+      "enum": ["beta", "stable", "deprecated", "disabled"],
+      "example": "stable"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this feature is currently available platform-wide",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "mode": "stored",
+      "description": "Icon identifier for UI display",
+      "example": "bar-chart"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional feature metadata (documentation links, video tutorials, etc.)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Feature",
+      "key": "advanced-reporting",
+      "label": "Advanced Reporting",
+      "description": "Access to advanced analytics dashboards and custom report builder",
+      "category": "analytics",
+      "status": "stable",
+      "isActive": true,
+      "icon": "bar-chart"
+    },
+    {
+      "@type": "Feature",
+      "key": "sso-support",
+      "label": "SSO Support",
+      "description": "Single Sign-On integration with SAML and OIDC providers",
+      "category": "security",
+      "status": "stable",
+      "isActive": true,
+      "icon": "shield-check"
+    },
+    {
+      "@type": "Feature",
+      "key": "api-access",
+      "label": "API Access",
+      "description": "Programmatic access via REST API with rate limiting",
+      "category": "integration",
+      "status": "stable",
+      "isActive": true,
+      "icon": "code"
+    },
+    {
+      "@type": "Feature",
+      "key": "white-labeling",
+      "label": "White Labeling",
+      "description": "Custom branding with your logo, colors, and domain",
+      "category": "customization",
+      "status": "stable",
+      "isActive": true,
+      "icon": "palette"
+    },
+    {
+      "@type": "Feature",
+      "key": "priority-support",
+      "label": "Priority Support",
+      "description": "24/7 priority support with dedicated account manager",
+      "category": "support",
+      "status": "stable",
+      "isActive": true,
+      "icon": "headphones"
+    }
+  ]
+}

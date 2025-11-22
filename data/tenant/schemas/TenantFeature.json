@@ -1,0 +1,159 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantFeature",
+  "description": "Junction entity representing the enablement of a specific feature for a tenant workspace, tracking when features were enabled, by whom, with what configuration, and with optional expiration for trial features. This entity enables feature-based access control where tenants can have features enabled beyond their subscription plan (for trials, promotions, or custom agreements) or features disabled despite being in their plan (for gradual rollout or support issues). It supports feature lifecycle management, A/B testing, progressive feature rollout, temporary feature trials, and feature-specific configuration. The entity tracks the complete audit trail of feature enablement including who enabled the feature, when it was enabled, expiration dates for trial features, and custom configuration parameters for each feature. It serves as the foundation for feature gating, entitlement management, and flexible feature access control across multi-tenant SaaS platforms.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant for which this feature is configured",
+      "required": true
+    },
+    {
+      "name": "feature",
+      "type": "Feature",
+      "mode": "stored",
+      "description": "Reference to the Feature being enabled or configured for this tenant",
+      "required": true
+    },
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this feature is currently enabled for the tenant",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "enabledAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this feature was enabled for the tenant",
+      "example": "2024-01-15T10:30:00Z"
+    },
+    {
+      "name": "enabledBy",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who enabled this feature (admin, support, system)"
+    },
+    {
+      "name": "expiresAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this feature access expires (null for permanent access)",
+      "example": "2025-01-15T10:30:00Z"
+    },
+    {
+      "name": "configuration",
+      "type": "json",
+      "mode": "stored",
+      "description": "Feature-specific configuration settings (e.g., API rate limits for api-access, max reports for advanced-reporting)",
+      "example": {
+        "maxReports": 100,
+        "exportFormats": ["pdf", "xlsx", "csv"]
+      }
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "mode": "stored",
+      "description": "Source of this feature enablement",
+      "enum": ["subscription-plan", "manual-override", "trial", "promotion"],
+      "example": "subscription-plan"
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason or notes for enabling this feature",
+      "example": "Included in Enterprise plan subscription"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this feature is currently active (enabled and not expired and base Feature is active)"
+    },
+    {
+      "name": "isExpired",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this feature access has expired"
+    },
+    {
+      "name": "daysUntilExpiration",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days until this feature expires (null if no expiration)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantFeature",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "feature": {
+        "@type": "Feature",
+        "key": "advanced-reporting",
+        "label": "Advanced Reporting"
+      },
+      "enabled": true,
+      "enabledAt": "2024-01-01T00:00:00Z",
+      "source": "subscription-plan",
+      "reason": "Included in Enterprise plan"
+    },
+    {
+      "@type": "TenantFeature",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "feature": {
+        "@type": "Feature",
+        "key": "api-access",
+        "label": "API Access"
+      },
+      "enabled": true,
+      "enabledAt": "2024-11-20T09:00:00Z",
+      "enabledBy": {
+        "@type": "User",
+        "username": "admin"
+      },
+      "expiresAt": "2024-12-20T23:59:59Z",
+      "source": "trial",
+      "reason": "30-day trial of API access",
+      "configuration": {
+        "maxApiCallsPerDay": 1000,
+        "rateLimit": "100/hour"
+      }
+    },
+    {
+      "@type": "TenantFeature",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "small-biz",
+        "name": "Small Business Co"
+      },
+      "feature": {
+        "@type": "Feature",
+        "key": "white-labeling",
+        "label": "White Labeling"
+      },
+      "enabled": true,
+      "enabledAt": "2024-06-01T10:00:00Z",
+      "enabledBy": {
+        "@type": "User",
+        "username": "sales.admin"
+      },
+      "source": "manual-override",
+      "reason": "Custom agreement - promotional white-labeling"
+    }
+  ]
+}

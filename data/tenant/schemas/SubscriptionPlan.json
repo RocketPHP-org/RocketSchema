@@ -50,20 +50,6 @@
       "description": "Price per unit (for per-user or per-feature pricing models)"
     },
     {
-      "name": "features",
-      "type": "json",
-      "mode": "stored",
-      "description": "Features included in this plan",
-      "example": {
-        "advancedReporting": true,
-        "apiAccess": true,
-        "customIntegrations": true,
-        "whiteLabeling": false,
-        "prioritySupport": true,
-        "ssoSupport": true
-      }
-    },
-    {
       "name": "limits",
       "type": "json",
       "mode": "stored",
