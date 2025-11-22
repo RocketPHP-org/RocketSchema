@@ -1,0 +1,229 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "BankAccount",
+  "description": "Bank account information with IBAN, SWIFT/BIC, and account details - supports international banking standards and multiple account types",
+  "properties": [
+    {
+      "name": "accountNumber",
+      "type": "string",
+      "mode": "stored",
+      "description": "Bank account number (domestic format)",
+      "example": "12345678901234"
+    },
+    {
+      "name": "iban",
+      "type": "string",
+      "mode": "stored",
+      "description": "International Bank Account Number (IBAN) - ISO 13616 standard",
+      "example": "FR7630006000011234567890189"
+    },
+    {
+      "name": "swift",
+      "type": "string",
+      "mode": "stored",
+      "description": "SWIFT/BIC code of the bank - ISO 9362 standard (8 or 11 characters)",
+      "example": "BNPAFRPPXXX"
+    },
+    {
+      "name": "bankName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Name of the bank or financial institution",
+      "example": "BNP Paribas"
+    },
+    {
+      "name": "accountName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Name of the account holder",
+      "example": "ACME Corporation"
+    },
+    {
+      "name": "accountType",
+      "type": "string",
+      "mode": "enum",
+      "description": "Type of bank account",
+      "enum": ["checking", "savings", "business", "payroll", "international", "escrow", "other"],
+      "example": "business"
+    },
+    {
+      "name": "currency",
+      "type": "Currency",
+      "mode": "stored",
+      "description": "Primary currency of the account (reference to Currency entity)",
+      "example": {
+        "@type": "Currency",
+        "code": "EUR",
+        "name": "Euro"
+      }
+    },
+    {
+      "name": "country",
+      "type": "Country",
+      "mode": "stored",
+      "description": "Country where the bank account is domiciled (reference to Country entity)",
+      "example": {
+        "@type": "Country",
+        "code": "FR",
+        "name": "France"
+      }
+    },
+    {
+      "name": "branchCode",
+      "type": "string",
+      "mode": "stored",
+      "description": "Bank branch code or sort code (country-specific)",
+      "example": "30006"
+    },
+    {
+      "name": "routingNumber",
+      "type": "string",
+      "mode": "stored",
+      "description": "Routing number (US) or similar domestic routing identifier",
+      "example": "021000021"
+    },
+    {
+      "name": "use",
+      "type": "string",
+      "mode": "enum",
+      "description": "Primary use or purpose of this account",
+      "enum": ["main", "payroll", "tax", "international", "backup", "specific-purpose"],
+      "example": "main"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable label for this account",
+      "example": "Main Business Account - EUR"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this account is currently active",
+      "example": true
+    },
+    {
+      "name": "isPrimary",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is the primary/default account",
+      "example": true
+    },
+    {
+      "name": "period",
+      "type": "Period",
+      "mode": "stored",
+      "description": "Period during which this account is valid for use"
+    },
+    {
+      "name": "mandateReference",
+      "type": "string",
+      "mode": "stored",
+      "description": "SEPA mandate reference for direct debit (EU)",
+      "example": "MANDATE-2024-001"
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "mode": "stored",
+      "description": "Additional notes or instructions for this account",
+      "example": "Use only for international transfers"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "BankAccount",
+      "iban": "FR7630006000011234567890189",
+      "swift": "BNPAFRPPXXX",
+      "bankName": "BNP Paribas",
+      "accountName": "ACME Corporation",
+      "accountType": "business",
+      "currency": {
+        "@type": "Currency",
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "country": {
+        "@type": "Country",
+        "code": "FR",
+        "name": "France"
+      },
+      "use": "main",
+      "label": "Main Business Account - EUR",
+      "isActive": true,
+      "isPrimary": true
+    },
+    {
+      "@type": "BankAccount",
+      "accountNumber": "123456789",
+      "routingNumber": "021000021",
+      "swift": "CHASUS33XXX",
+      "bankName": "JPMorgan Chase Bank",
+      "accountName": "ACME Corporation",
+      "accountType": "checking",
+      "currency": {
+        "@type": "Currency",
+        "code": "USD",
+        "name": "US Dollar"
+      },
+      "country": {
+        "@type": "Country",
+        "code": "US",
+        "name": "United States of America"
+      },
+      "use": "international",
+      "label": "US Dollar Account",
+      "isActive": true,
+      "isPrimary": false
+    },
+    {
+      "@type": "BankAccount",
+      "iban": "DE89370400440532013000",
+      "swift": "COBADEFFXXX",
+      "bankName": "Commerzbank",
+      "accountName": "ACME GmbH",
+      "accountType": "payroll",
+      "currency": {
+        "@type": "Currency",
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "country": {
+        "@type": "Country",
+        "code": "DE",
+        "name": "Germany"
+      },
+      "use": "payroll",
+      "label": "Payroll Account - Germany",
+      "isActive": true,
+      "isPrimary": false,
+      "mandateReference": "SEPA-PAYROLL-2024"
+    },
+    {
+      "@type": "BankAccount",
+      "iban": "GB29NWBK60161331926819",
+      "swift": "NWBKGB2L",
+      "bankName": "NatWest",
+      "accountName": "ACME Ltd",
+      "accountType": "business",
+      "currency": {
+        "@type": "Currency",
+        "code": "GBP",
+        "name": "British Pound Sterling"
+      },
+      "country": {
+        "@type": "Country",
+        "code": "GB",
+        "name": "United Kingdom"
+      },
+      "branchCode": "601613",
+      "use": "main",
+      "label": "UK Main Account",
+      "isActive": true,
+      "isPrimary": false
+    }
+  ]
+}
