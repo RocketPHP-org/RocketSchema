@@ -5,6 +5,12 @@
   "description": "Represents the base abstract entity for temporal occurrences or happenings, serving as the universal foundation for all time-bound events across domains. This is an abstract base entity that MUST be extended by concrete event types (Appointment, Meeting, Delivery, Shift, etc.) which add a Period field to define when the event occurs. Event provides common properties for all temporal occurrences including title, description, status, location, organizer, and participants. Concrete event types extending this entity must include a Period property to define their temporal boundaries (start and end times). This pattern enables scheduling, calendar integration, timeline visualization, conflict detection, and temporal queries across healthcare appointments, business meetings, logistics deliveries, maintenance schedules, and any time-based activity. The entity serves as the extensible foundation for event management and temporal data modeling across all industries and domains.",
   "properties": [
     {
+      "name": "period",
+      "type": "Period",
+      "mode": "stored",
+      "description": "Temporal boundaries (start and end) defining when this event occurs."
+    },
+    {
       "name": "title",
       "type": "string",
       "mode": "stored",
@@ -29,44 +35,17 @@
       "example": "scheduled"
     },
     {
-      "name": "actuallyOccurred",
-      "type": "boolean",
-      "mode": "stored",
-      "description": "Whether the event actually took place as planned (false if cancelled, no-show, or did not happen)",
-      "example": true
-    },
-    {
-      "name": "completedAt",
-      "type": "datetime",
-      "mode": "stored",
-      "description": "Date/time when the event was actually completed",
-      "example": "2024-12-01T15:05:00Z"
-    },
-    {
       "name": "cancellationReason",
       "type": "string",
       "mode": "stored",
-      "description": "Reason why the event was cancelled",
+      "description": "Reason why the event was cancelled (if status is cancelled)",
       "example": "Insufficient number of participants"
-    },
-    {
-      "name": "cancelledAt",
-      "type": "datetime",
-      "mode": "stored",
-      "description": "Date/time when the event was cancelled",
-      "example": "2024-11-30T10:00:00Z"
-    },
-    {
-      "name": "cancelledBy",
-      "type": "Person",
-      "mode": "stored",
-      "description": "Reference to the Person who cancelled the event"
     },
     {
       "name": "nonOccurrenceReason",
       "type": "string",
       "mode": "stored",
-      "description": "Reason why the event did not occur (for no-shows, failures, or other non-completion reasons)",
+      "description": "Reason why the event did not occur (for no-shows or other non-completion reasons)",
       "example": "All participants failed to attend"
     },
     {
@@ -94,20 +73,6 @@
       "mode": "stored",
       "description": "Whether this is an all-day event (ignores specific times)",
       "example": false
-    },
-    {
-      "name": "isRecurring",
-      "type": "boolean",
-      "mode": "stored",
-      "description": "Whether this event recurs on a schedule",
-      "example": false
-    },
-    {
-      "name": "recurrenceRule",
-      "type": "string",
-      "mode": "stored",
-      "description": "Recurrence rule in iCalendar RRULE format (RFC 5545)",
-      "example": "FREQ=WEEKLY;BYDAY=MO,WE,FR"
     },
     {
       "name": "timezone",
