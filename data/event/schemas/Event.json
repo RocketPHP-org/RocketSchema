@@ -50,10 +50,9 @@
     },
     {
       "name": "location",
-      "type": "string",
+      "type": "Location",
       "mode": "stored",
-      "description": "Location where the event takes place (can be physical address, room name, or virtual meeting link)",
-      "example": "Conference Room A"
+      "description": "Reference to the Location where this event takes place (physical or virtual)"
     },
     {
       "name": "organizer",

@@ -2,6 +2,317 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "Department",
-  "description": "An organizational unit or division within an organization",
-  "properties": []
+  "description": "Represents an organizational unit, division, or subdivision within an organization. Department serves as the foundational entity for organizational structure management across all industries - from corporate divisions (Sales, Marketing, IT) to hospital departments (Emergency, Radiology), government agencies (Parks, Public Works), fleet management divisions (Maintenance, Operations, Dispatch), and any structured organization. The entity supports hierarchical structures enabling nested departments, allowing organizations to model their complete org chart at any granularity. Each department can track its leadership, location, and operational status. Departments serve as organizing units for employees, resources, permissions, and workflows. The entity integrates with Organization for ownership, Person for leadership, and Location for workspace allocation. This universal department model enables comprehensive organizational management across corporate enterprises, healthcare systems, government bodies, logistics companies, and any structured organization.",
+  "properties": [
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "stored",
+      "description": "Official name of the department",
+      "required": true,
+      "example": "Operations"
+    },
+    {
+      "name": "shortName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Abbreviated or short name for the department",
+      "example": "Ops"
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique identifier or code for the department used in systems and reporting",
+      "unique": true,
+      "example": "OPS-001"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of the department's purpose and functions"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "mode": "stored",
+      "description": "Classification or category of the department",
+      "example": "operational"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current operational status of the department",
+      "required": true,
+      "enum": ["active", "inactive", "reorganizing", "closed"],
+      "example": "active"
+    },
+    {
+      "name": "organization",
+      "type": "Organization",
+      "mode": "stored",
+      "description": "Reference to the Organization that this department belongs to",
+      "required": true
+    },
+    {
+      "name": "parentDepartment",
+      "type": "Department",
+      "mode": "stored",
+      "description": "Reference to the parent department for hierarchical structures (null for top-level departments)"
+    },
+    {
+      "name": "head",
+      "type": "Person",
+      "mode": "stored",
+      "description": "Reference to the Person who leads or manages this department"
+    },
+    {
+      "name": "headTitle",
+      "type": "string",
+      "mode": "stored",
+      "description": "Title of the department head",
+      "example": "Director of Operations"
+    },
+    {
+      "name": "location",
+      "type": "Location",
+      "mode": "stored",
+      "description": "Primary location where this department operates"
+    },
+    {
+      "name": "contacts",
+      "type": "ContactPoint[]",
+      "mode": "stored",
+      "description": "Contact points for the department"
+    },
+    {
+      "name": "tags",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Searchable tags for categorization and filtering"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional department-specific data for extensibility"
+    },
+    {
+      "name": "isTopLevel",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this is a top-level department (has no parent)"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the department is currently active"
+    },
+    {
+      "name": "hasHead",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether a department head has been assigned"
+    },
+    {
+      "name": "departmentPath",
+      "type": "string",
+      "mode": "calculated",
+      "description": "Complete hierarchical path (e.g., 'Corporate > Operations > Logistics')"
+    },
+    {
+      "name": "departmentLevel",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Depth level in the hierarchy (0 for top-level)"
+    },
+    {
+      "name": "subDepartments",
+      "type": "Department[]",
+      "mode": "calculated",
+      "description": "All direct child departments under this department"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Department",
+      "name": "Operations",
+      "shortName": "Ops",
+      "code": "OPS-001",
+      "description": "Oversees all operational activities including logistics, maintenance, and daily business functions",
+      "type": "operational",
+      "status": "active",
+      "organization": {
+        "@type": "Organization",
+        "name": "Acme Logistics"
+      },
+      "head": {
+        "@type": "Person",
+        "givenName": "Sarah",
+        "familyName": "Johnson"
+      },
+      "headTitle": "VP of Operations",
+      "location": {
+        "@type": "Location",
+        "name": "Operations Center",
+        "type": "physical"
+      },
+      "contacts": [
+        {
+          "@type": "ContactPoint",
+          "system": "email",
+          "value": "operations@acmelogistics.com",
+          "use": "work"
+        }
+      ],
+      "tags": ["operations", "logistics", "core"]
+    },
+    {
+      "@type": "Department",
+      "name": "Fleet Maintenance",
+      "shortName": "Maintenance",
+      "code": "OPS-MAINT-001",
+      "description": "Responsible for vehicle maintenance, repairs, inspections, and fleet upkeep",
+      "type": "operational",
+      "status": "active",
+      "organization": {
+        "@type": "Organization",
+        "name": "Acme Logistics"
+      },
+      "parentDepartment": {
+        "@type": "Department",
+        "name": "Operations",
+        "code": "OPS-001"
+      },
+      "head": {
+        "@type": "Person",
+        "givenName": "Mike",
+        "familyName": "Chen"
+      },
+      "headTitle": "Fleet Maintenance Manager",
+      "location": {
+        "@type": "Location",
+        "name": "Main Garage",
+        "type": "physical"
+      },
+      "contacts": [
+        {
+          "@type": "ContactPoint",
+          "system": "phone",
+          "value": "+1-555-0150",
+          "use": "work",
+          "label": "Maintenance Desk"
+        }
+      ],
+      "tags": ["maintenance", "fleet", "vehicles"]
+    },
+    {
+      "@type": "Department",
+      "name": "Emergency Department",
+      "shortName": "ED",
+      "code": "MED-ED-001",
+      "description": "24/7 emergency medical services providing immediate care for acute illnesses and injuries",
+      "type": "clinical",
+      "status": "active",
+      "organization": {
+        "@type": "Organization",
+        "name": "City General Hospital"
+      },
+      "head": {
+        "@type": "Person",
+        "givenName": "Michael",
+        "familyName": "Chen",
+        "prefix": "Dr."
+      },
+      "headTitle": "Medical Director",
+      "location": {
+        "@type": "Location",
+        "name": "Emergency Department - Ground Floor",
+        "type": "physical"
+      },
+      "contacts": [
+        {
+          "@type": "ContactPoint",
+          "system": "phone",
+          "value": "+1-555-0911",
+          "use": "work",
+          "label": "Emergency Line"
+        }
+      ],
+      "tags": ["medical", "emergency", "24-7"]
+    },
+    {
+      "@type": "Department",
+      "name": "Parks and Recreation",
+      "shortName": "Parks",
+      "code": "GOV-PR-100",
+      "description": "Manages public parks, recreational facilities, and community programs",
+      "type": "public-services",
+      "status": "active",
+      "organization": {
+        "@type": "Organization",
+        "name": "City of Springfield"
+      },
+      "head": {
+        "@type": "Person",
+        "givenName": "Leslie",
+        "familyName": "Knope"
+      },
+      "headTitle": "Director",
+      "location": {
+        "@type": "Location",
+        "name": "City Hall - Parks Office",
+        "type": "physical"
+      },
+      "contacts": [
+        {
+          "@type": "ContactPoint",
+          "system": "email",
+          "value": "parks@springfield.gov",
+          "use": "work"
+        }
+      ],
+      "tags": ["government", "public-services", "recreation"]
+    },
+    {
+      "@type": "Department",
+      "name": "Customer Experience",
+      "shortName": "CX",
+      "code": "RET-CX-200",
+      "description": "Manages customer service, returns, satisfaction programs, and support across all retail channels",
+      "type": "support",
+      "status": "active",
+      "organization": {
+        "@type": "Organization",
+        "name": "RetailCorp"
+      },
+      "head": {
+        "@type": "Person",
+        "givenName": "Amanda",
+        "familyName": "Rodriguez"
+      },
+      "headTitle": "Director of Customer Experience",
+      "location": {
+        "@type": "Location",
+        "name": "Corporate HQ - 5th Floor",
+        "type": "physical"
+      },
+      "contacts": [
+        {
+          "@type": "ContactPoint",
+          "system": "email",
+          "value": "cx@retailcorp.com",
+          "use": "work"
+        }
+      ],
+      "tags": ["customer-service", "retail", "support"],
+      "metadata": {
+        "costCenter": "CC-4500",
+        "budgetCategory": "operational-support"
+      }
+    }
+  ]
 }

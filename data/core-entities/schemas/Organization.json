@@ -134,6 +134,12 @@
       "description": "Professional contacts within the organization (sales representatives, managers, support agents, etc.)"
     },
     {
+      "name": "locations",
+      "type": "Location[]",
+      "mode": "stored",
+      "description": "Physical and virtual locations owned or operated by this organization"
+    },
+    {
       "name": "slug",
       "type": "string",
       "mode": "stored",
