@@ -15,6 +15,7 @@
       "role-management",
       "tenant",
       "dms",
+      "survey",
       "kernel"
     ],
     "features": [

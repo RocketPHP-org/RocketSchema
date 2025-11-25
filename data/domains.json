@@ -140,5 +140,20 @@
     ],
     "icon": "file-text",
     "order": 9
+  },
+  {
+    "name": "survey",
+    "label": "Survey",
+    "description": "Transverse survey and feedback collection system - surveys, questions, and responses that can be attached to any entity via KernelModel references",
+    "tags": [
+      "survey",
+      "feedback",
+      "questionnaire",
+      "forms",
+      "transverse",
+      "polls"
+    ],
+    "icon": "clipboard-list",
+    "order": 10
   }
 ]

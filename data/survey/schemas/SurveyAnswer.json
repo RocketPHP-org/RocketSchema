@@ -1,0 +1,97 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "SurveyAnswer",
+  "description": "Represents a single answer to a survey question within a response. SurveyAnswer stores the actual value provided by the respondent, which can be text, a selected option, a rating value, or any other data type depending on the question type. The entity links the answer to both the question and the response, enabling detailed analysis of individual answers and aggregation across all responses.",
+  "properties": [
+    {
+      "name": "response",
+      "type": "SurveyResponse",
+      "mode": "stored",
+      "description": "Reference to the response this answer belongs to",
+      "required": true
+    },
+    {
+      "name": "question",
+      "type": "SurveyQuestion",
+      "mode": "stored",
+      "description": "Reference to the question being answered",
+      "required": true
+    },
+    {
+      "name": "value",
+      "type": "json",
+      "mode": "stored",
+      "description": "The answer value (string, number, array of selections, boolean, etc.)",
+      "required": true
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional answer metadata (time spent on question, etc.)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "SurveyAnswer",
+      "response": {
+        "@type": "SurveyResponse",
+        "survey": {
+          "@type": "Survey",
+          "title": "Customer Satisfaction Survey"
+        }
+      },
+      "question": {
+        "@type": "SurveyQuestion",
+        "text": "How satisfied are you with our service?"
+      },
+      "value": 4
+    },
+    {
+      "@type": "SurveyAnswer",
+      "response": {
+        "@type": "SurveyResponse",
+        "survey": {
+          "@type": "Survey",
+          "title": "Customer Satisfaction Survey"
+        }
+      },
+      "question": {
+        "@type": "SurveyQuestion",
+        "text": "What aspects of our service did you like?"
+      },
+      "value": ["Speed", "Quality", "Customer Support"]
+    },
+    {
+      "@type": "SurveyAnswer",
+      "response": {
+        "@type": "SurveyResponse",
+        "survey": {
+          "@type": "Survey",
+          "title": "Employee Engagement Survey"
+        }
+      },
+      "question": {
+        "@type": "SurveyQuestion",
+        "text": "How likely are you to recommend our company as a place to work?"
+      },
+      "value": 8
+    },
+    {
+      "@type": "SurveyAnswer",
+      "response": {
+        "@type": "SurveyResponse",
+        "survey": {
+          "@type": "Survey",
+          "title": "Vehicle Inspection Checklist"
+        }
+      },
+      "question": {
+        "@type": "SurveyQuestion",
+        "text": "Are the brake lights functioning?"
+      },
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "SurveyQuestion",
+  "description": "Represents a single question within a survey, supporting multiple question types including text input, single choice, multiple choice, rating scales, and more. SurveyQuestion defines the question text, type, available options for choice-based questions, validation rules, and display order. Questions can be marked as required and include help text for respondents. The entity supports conditional display logic via metadata for creating dynamic surveys where questions appear based on previous answers.",
+  "properties": [
+    {
+      "name": "survey",
+      "type": "Survey",
+      "mode": "stored",
+      "description": "Reference to the survey this question belongs to",
+      "required": true
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "mode": "stored",
+      "description": "The question text displayed to respondents",
+      "required": true,
+      "example": "How satisfied are you with our service?"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "mode": "stored",
+      "description": "Type of question determining the input method",
+      "required": true,
+      "enum": ["text", "textarea", "single-choice", "multiple-choice", "rating", "scale", "date", "number", "boolean", "file"],
+      "example": "rating"
+    },
+    {
+      "name": "options",
+      "type": "json",
+      "mode": "stored",
+      "description": "Available options for choice-based questions (single-choice, multiple-choice)",
+      "example": ["Very Satisfied", "Satisfied", "Neutral", "Dissatisfied", "Very Dissatisfied"]
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this question must be answered",
+      "example": true
+    },
+    {
+      "name": "order",
+      "type": "number",
+      "mode": "stored",
+      "description": "Display order of the question within the survey",
+      "example": 1
+    },
+    {
+      "name": "helpText",
+      "type": "string",
+      "mode": "stored",
+      "description": "Additional help or instructions for the respondent"
+    },
+    {
+      "name": "validation",
+      "type": "json",
+      "mode": "stored",
+      "description": "Validation rules for the answer (min/max values, patterns, etc.)"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional question configuration including conditional logic"
+    },
+    {
+      "name": "answers",
+      "type": "SurveyAnswer[]",
+      "mode": "calculated",
+      "description": "List of answers submitted for this question"
+    },
+    {
+      "name": "answerCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of answers received for this question"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "SurveyQuestion",
+      "survey": {
+        "@type": "Survey",
+        "title": "Customer Satisfaction Survey"
+      },
+      "text": "How satisfied are you with our service?",
+      "type": "rating",
+      "required": true,
+      "order": 1,
+      "helpText": "Rate from 1 (very dissatisfied) to 5 (very satisfied)",
+      "validation": {
+        "min": 1,
+        "max": 5
+      }
+    },
+    {
+      "@type": "SurveyQuestion",
+      "survey": {
+        "@type": "Survey",
+        "title": "Customer Satisfaction Survey"
+      },
+      "text": "What aspects of our service did you like?",
+      "type": "multiple-choice",
+      "options": ["Speed", "Quality", "Price", "Customer Support", "Ease of Use"],
+      "required": false,
+      "order": 2
+    },
+    {
+      "@type": "SurveyQuestion",
+      "survey": {
+        "@type": "Survey",
+        "title": "Employee Engagement Survey"
+      },
+      "text": "How likely are you to recommend our company as a place to work?",
+      "type": "scale",
+      "required": true,
+      "order": 1,
+      "helpText": "0 = Not at all likely, 10 = Extremely likely",
+      "validation": {
+        "min": 0,
+        "max": 10
+      }
+    },
+    {
+      "@type": "SurveyQuestion",
+      "survey": {
+        "@type": "Survey",
+        "title": "Vehicle Inspection Checklist"
+      },
+      "text": "Are the brake lights functioning?",
+      "type": "boolean",
+      "required": true,
+      "order": 5
+    }
+  ]
+}
