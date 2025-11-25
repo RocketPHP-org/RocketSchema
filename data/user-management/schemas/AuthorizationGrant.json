@@ -1,0 +1,336 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "AuthorizationGrant",
+  "description": "Represents an OAuth 2.0 authorization grant enabling delegated access to protected resources. Manages authorization codes, client credentials, refresh tokens, and consent with granted scopes and lifecycle tracking. Supports fine-grained consent management and scope-based access control for OAuth 2.0 and OpenID Connect flows.",
+  "properties": [
+    {
+      "name": "user",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User (resource owner) who authorized this grant"
+    },
+    {
+      "name": "client",
+      "type": "OAuthClient",
+      "mode": "stored",
+      "description": "Reference to the OAuthClient application that received this authorization grant",
+      "required": true
+    },
+    {
+      "name": "grantType",
+      "type": "string",
+      "mode": "stored",
+      "description": "OAuth 2.0 grant type used for this authorization",
+      "required": true,
+      "enum": ["authorization_code", "client_credentials", "refresh_token", "implicit", "password", "device_code"],
+      "example": "authorization_code"
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "mode": "stored",
+      "description": "Authorization code issued (for authorization_code grant type) - short-lived and single-use",
+      "example": "auth_code_a1b2c3d4e5f6g7h8i9j0"
+    },
+    {
+      "name": "codeChallenge",
+      "type": "string",
+      "mode": "stored",
+      "description": "PKCE code challenge for enhanced security (prevents authorization code interception)",
+      "example": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+    },
+    {
+      "name": "codeChallengeMethod",
+      "type": "string",
+      "mode": "stored",
+      "description": "Method used for PKCE code challenge",
+      "enum": ["plain", "S256"],
+      "example": "S256"
+    },
+    {
+      "name": "scopes",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "OAuth scopes granted by the user for this authorization",
+      "required": true,
+      "example": ["openid", "profile", "email", "api:read"]
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of this authorization grant",
+      "required": true,
+      "enum": ["pending", "active", "consumed", "expired", "revoked"],
+      "example": "active"
+    },
+    {
+      "name": "redirectUri",
+      "type": "string",
+      "mode": "stored",
+      "description": "Redirect URI used during authorization (must match client's registered URIs)",
+      "example": "https://app.example.com/callback"
+    },
+    {
+      "name": "consentedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the user granted consent for this authorization",
+      "example": "2024-11-22T08:10:00Z"
+    },
+    {
+      "name": "issuedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this grant was issued by the authorization server",
+      "required": true,
+      "example": "2024-11-22T08:10:15Z"
+    },
+    {
+      "name": "expiresAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this grant expires (authorization codes expire quickly, typically 10 minutes)",
+      "required": true,
+      "example": "2024-11-22T08:20:15Z"
+    },
+    {
+      "name": "consumedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this grant was exchanged for tokens (authorization codes are single-use)",
+      "example": "2024-11-22T08:11:00Z"
+    },
+    {
+      "name": "revokedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this grant was revoked (user consent withdrawal or security incident)",
+      "example": "2024-11-23T10:00:00Z"
+    },
+    {
+      "name": "revokeReason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason for grant revocation",
+      "enum": ["user-request", "admin-revoke", "security-incident", "client-deactivated", "scope-change"],
+      "example": "user-request"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "mode": "stored",
+      "description": "OAuth state parameter for CSRF protection (opaque value from client)",
+      "example": "state_x1y2z3a4b5c6d7e8f9g0"
+    },
+    {
+      "name": "nonce",
+      "type": "string",
+      "mode": "stored",
+      "description": "OpenID Connect nonce for replay protection (included in ID token)",
+      "example": "nonce_a1b2c3d4e5f6g7h8i9j0"
+    },
+    {
+      "name": "audience",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Target audience/resource servers for this grant (OAuth 2.0 Resource Indicators)",
+      "example": ["https://api.example.com", "https://data.example.com"]
+    },
+    {
+      "name": "authenticationMethod",
+      "type": "AuthenticationMethod",
+      "mode": "stored",
+      "description": "Reference to AuthenticationMethod used when establishing this grant"
+    },
+    {
+      "name": "consentDecision",
+      "type": "json",
+      "mode": "stored",
+      "description": "User's consent decisions for individual scopes and optional claims including approved scopes, denied scopes, remember consent flag"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional grant metadata including device info, IP address, protocol details, or custom attributes"
+    },
+    {
+      "name": "isExpired",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this grant has expired based on expiresAt timestamp"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this grant is currently active and can be used"
+    },
+    {
+      "name": "durationMinutes",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Grant lifetime in minutes from issuance to expiration"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "AuthorizationGrant",
+      "user": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "client": {
+        "@type": "OAuthClient",
+        "clientId": "webapp_abc123"
+      },
+      "grantType": "authorization_code",
+      "code": "auth_code_a1b2c3d4e5f6g7h8i9j0",
+      "codeChallenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+      "codeChallengeMethod": "S256",
+      "scopes": ["openid", "profile", "email", "api:read", "api:write"],
+      "status": "consumed",
+      "redirectUri": "https://app.example.com/callback",
+      "consentedAt": "2024-11-22T08:10:00Z",
+      "issuedAt": "2024-11-22T08:10:15Z",
+      "expiresAt": "2024-11-22T08:20:15Z",
+      "consumedAt": "2024-11-22T08:11:00Z",
+      "state": "state_x1y2z3a4b5c6d7e8f9g0",
+      "nonce": "nonce_a1b2c3d4e5f6g7h8i9j0",
+      "audience": ["https://api.example.com"],
+      "authenticationMethod": {
+        "@type": "AuthenticationMethod",
+        "name": "password-mfa"
+      },
+      "consentDecision": {
+        "approvedScopes": ["openid", "profile", "email", "api:read", "api:write"],
+        "deniedScopes": [],
+        "rememberConsent": true
+      },
+      "metadata": {
+        "ipAddress": "203.0.113.45",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+      }
+    },
+    {
+      "@type": "AuthorizationGrant",
+      "client": {
+        "@type": "OAuthClient",
+        "clientId": "service_xyz789"
+      },
+      "grantType": "client_credentials",
+      "scopes": ["api:read", "api:write", "data:import"],
+      "status": "active",
+      "issuedAt": "2024-11-22T00:00:00Z",
+      "expiresAt": "2024-11-23T00:00:00Z",
+      "audience": ["https://api.example.com"],
+      "metadata": {
+        "ipAddress": "10.0.1.50",
+        "clientType": "backend-service"
+      }
+    },
+    {
+      "@type": "AuthorizationGrant",
+      "user": {
+        "@type": "User",
+        "username": "jane.smith"
+      },
+      "client": {
+        "@type": "OAuthClient",
+        "clientId": "mobile_def456"
+      },
+      "grantType": "authorization_code",
+      "code": "auth_code_b2c3d4e5f6g7h8i9j0k1",
+      "codeChallenge": "F9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cN",
+      "codeChallengeMethod": "S256",
+      "scopes": ["openid", "profile", "email", "offline_access"],
+      "status": "consumed",
+      "redirectUri": "com.example.app://callback",
+      "consentedAt": "2024-11-21T16:40:00Z",
+      "issuedAt": "2024-11-21T16:40:30Z",
+      "expiresAt": "2024-11-21T16:50:30Z",
+      "consumedAt": "2024-11-21T16:41:00Z",
+      "state": "state_y2z3a4b5c6d7e8f9g0h1",
+      "nonce": "nonce_b2c3d4e5f6g7h8i9j0k1",
+      "authenticationMethod": {
+        "@type": "AuthenticationMethod",
+        "name": "federated-oidc"
+      },
+      "consentDecision": {
+        "approvedScopes": ["openid", "profile", "email", "offline_access"],
+        "deniedScopes": [],
+        "rememberConsent": false
+      },
+      "metadata": {
+        "ipAddress": "198.51.100.78",
+        "userAgent": "MyApp/2.1.0 (iPhone; iOS 17.0)",
+        "deviceId": "device_abc123"
+      }
+    },
+    {
+      "@type": "AuthorizationGrant",
+      "user": {
+        "@type": "User",
+        "username": "bob.wilson"
+      },
+      "client": {
+        "@type": "OAuthClient",
+        "clientId": "partner_ghi789"
+      },
+      "grantType": "authorization_code",
+      "scopes": ["openid", "profile", "api:read"],
+      "status": "revoked",
+      "redirectUri": "https://partner.example.com/oauth/callback",
+      "consentedAt": "2024-11-15T10:00:00Z",
+      "issuedAt": "2024-11-15T10:00:30Z",
+      "expiresAt": "2024-11-15T10:10:30Z",
+      "consumedAt": "2024-11-15T10:01:00Z",
+      "revokedAt": "2024-11-20T14:30:00Z",
+      "revokeReason": "user-request",
+      "state": "state_z3a4b5c6d7e8f9g0h1i2",
+      "consentDecision": {
+        "approvedScopes": ["openid", "profile", "api:read"],
+        "deniedScopes": ["api:write"],
+        "rememberConsent": true
+      }
+    },
+    {
+      "@type": "AuthorizationGrant",
+      "user": {
+        "@type": "User",
+        "username": "alice.brown"
+      },
+      "client": {
+        "@type": "OAuthClient",
+        "clientId": "spa_jkl012"
+      },
+      "grantType": "authorization_code",
+      "code": "auth_code_c3d4e5f6g7h8i9j0k1l2",
+      "codeChallenge": "G9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cO",
+      "codeChallengeMethod": "S256",
+      "scopes": ["openid", "email"],
+      "status": "expired",
+      "redirectUri": "https://spa.example.com/auth/callback",
+      "consentedAt": "2024-11-22T07:00:00Z",
+      "issuedAt": "2024-11-22T07:00:15Z",
+      "expiresAt": "2024-11-22T07:10:15Z",
+      "state": "state_a4b5c6d7e8f9g0h1i2j3",
+      "nonce": "nonce_c3d4e5f6g7h8i9j0k1l2",
+      "authenticationMethod": {
+        "@type": "AuthenticationMethod",
+        "name": "social-google"
+      },
+      "consentDecision": {
+        "approvedScopes": ["openid", "email"],
+        "deniedScopes": ["profile"],
+        "rememberConsent": false
+      },
+      "metadata": {
+        "ipAddress": "198.18.0.45",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
+      }
+    }
+  ]
+}
