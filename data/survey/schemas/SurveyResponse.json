@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "SurveyResponse",
-  "description": "Represents a complete response submission to a survey by a respondent. SurveyResponse groups all individual answers from a single submission, tracking when it was submitted, by whom (unless anonymous), and completion status. It enables analyzing response patterns, calculating completion rates, and linking feedback to specific respondents when not anonymous. The entity supports partial submissions (started but not completed) and tracks submission metadata like device type or location if needed.",
+  "description": "Represents a complete response submission to a survey by a person or organization. Tracks submission timing, completion status, and links all individual answers together. Supports both anonymous and identified responses.",
   "properties": [
     {
       "name": "survey",
