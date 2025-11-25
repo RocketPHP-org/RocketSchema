@@ -1,0 +1,109 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Compliance",
+  "description": "Represents administrative deadlines and regulatory compliance tracking for documents, certificates, or authorizations that have expiration dates and require renewal or verification. Compliance is a reusable entity that can be referenced by any document type (identity documents, driving licenses, professional certifications, permits, contracts) to centralize expiration tracking and audit trails. This design enables unified compliance dashboards across all types of administrative obligations without requiring inheritance. Each compliance record tracks validity periods, issuing authority, and lifecycle status independently.",
+  "properties": [
+    {
+      "name": "reference",
+      "type": "string",
+      "mode": "stored",
+      "description": "Official reference number or identifier of the document/certificate",
+      "example": "DL-2024-123456"
+    },
+    {
+      "name": "issueDate",
+      "type": "Date",
+      "mode": "stored",
+      "description": "Date when the document/certificate was issued",
+      "example": "2020-01-15"
+    },
+    {
+      "name": "expirationDate",
+      "type": "Date",
+      "mode": "stored",
+      "description": "Date when the document/certificate expires and requires renewal",
+      "example": "2030-01-14"
+    },
+    {
+      "name": "issuingAuthority",
+      "type": "string",
+      "mode": "stored",
+      "description": "Name of the authority or organization that issued the document",
+      "example": "Department of Motor Vehicles"
+    },
+    {
+      "name": "issuingCountry",
+      "type": "Country",
+      "mode": "stored",
+      "description": "Country where the document was issued"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current lifecycle status of the compliance item",
+      "enum": ["active", "expired", "pending-renewal", "revoked", "suspended"],
+      "example": "active"
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "mode": "stored",
+      "description": "Additional notes or comments about this compliance item"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional structured data specific to the compliance type"
+    },
+    {
+      "name": "isExpired",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the document has passed its expiration date"
+    },
+    {
+      "name": "daysUntilExpiration",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days remaining until expiration (negative if expired)"
+    },
+    {
+      "name": "isValid",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the document is currently valid (issued and not expired)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Compliance",
+      "reference": "PASS-533456789",
+      "issueDate": "2020-01-15",
+      "expirationDate": "2030-01-14",
+      "issuingAuthority": "HM Passport Office",
+      "issuingCountry": {
+        "@type": "Country",
+        "code": "GB",
+        "name": "United Kingdom"
+      },
+      "status": "active"
+    },
+    {
+      "@type": "Compliance",
+      "reference": "CDL-987654321",
+      "issueDate": "2022-03-01",
+      "expirationDate": "2025-03-01",
+      "issuingAuthority": "Department of Motor Vehicles",
+      "issuingCountry": {
+        "@type": "Country",
+        "code": "US",
+        "name": "United States"
+      },
+      "status": "active",
+      "notes": "Commercial driver license - medical certificate required"
+    }
+  ]
+}
