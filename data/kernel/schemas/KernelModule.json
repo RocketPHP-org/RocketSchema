@@ -1,0 +1,148 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "KernelModule",
+  "description": "Represents a functional module within the solution, grouping related entities and features into cohesive units. KernelModule serves as a registry for organizing the solution architecture, tracking which modules are installed, enabled, and their dependencies. Each module encapsulates a specific domain or feature set and can be independently enabled or disabled. Modules define their relationships through dependencies, allowing the system to ensure proper initialization order and validate that required modules are present before activation. This entity enables plugin-based architectures where functionality can be added, removed, or upgraded without affecting the core system. It supports feature toggling for gradual rollouts, A/B testing, and tenant-specific customization. KernelModule is applicable across industries: e-commerce platforms use it for catalog, cart, and checkout modules; healthcare systems for patient records, scheduling, and billing; SaaS applications for subscription tiers and feature packages. The dependency graph ensures modules load in correct order and prevents activation of modules with missing prerequisites.",
+  "properties": [
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique technical name of the module used for identification and references",
+      "required": true,
+      "example": "dms"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable display name of the module",
+      "required": true,
+      "example": "Document Management"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of the module purpose and capabilities"
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current version of the module following semantic versioning",
+      "example": "1.0.0"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of the module in the solution",
+      "required": true,
+      "enum": ["active", "inactive", "deprecated"],
+      "example": "active"
+    },
+    {
+      "name": "dependencies",
+      "type": "KernelModule[]",
+      "mode": "stored",
+      "description": "List of modules that this module depends on"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "mode": "stored",
+      "description": "Icon identifier for visual representation",
+      "example": "file-text"
+    },
+    {
+      "name": "order",
+      "type": "number",
+      "mode": "stored",
+      "description": "Display order for sorting modules in UI",
+      "example": 9
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional module configuration and metadata"
+    },
+    {
+      "name": "models",
+      "type": "KernelModel[]",
+      "mode": "calculated",
+      "description": "List of entity models that belong to this module"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the module is currently active (status is active)"
+    },
+    {
+      "name": "modelCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of entity models in this module"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "KernelModule",
+      "name": "kernel",
+      "label": "Kernel",
+      "description": "Core system primitives and base abstractions - modules and models registry",
+      "version": "1.0.0",
+      "status": "active",
+      "icon": "cpu",
+      "order": 0
+    },
+    {
+      "@type": "KernelModule",
+      "name": "catalog",
+      "label": "Product Catalog",
+      "description": "Product and inventory management for e-commerce and retail",
+      "version": "2.1.0",
+      "status": "active",
+      "dependencies": [
+        {
+          "@type": "KernelModule",
+          "name": "core"
+        }
+      ],
+      "icon": "package",
+      "order": 10
+    },
+    {
+      "@type": "KernelModule",
+      "name": "billing",
+      "label": "Billing & Invoicing",
+      "description": "Subscription management, invoicing, and payment processing",
+      "version": "1.5.0",
+      "status": "active",
+      "dependencies": [
+        {
+          "@type": "KernelModule",
+          "name": "core"
+        },
+        {
+          "@type": "KernelModule",
+          "name": "tenant"
+        }
+      ],
+      "icon": "credit-card",
+      "order": 15
+    },
+    {
+      "@type": "KernelModule",
+      "name": "legacy-reports",
+      "label": "Legacy Reports",
+      "description": "Deprecated reporting module - use analytics module instead",
+      "version": "1.0.0",
+      "status": "deprecated",
+      "icon": "file-chart",
+      "order": 99
+    }
+  ]
+}

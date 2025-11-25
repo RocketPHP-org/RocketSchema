@@ -1,5 +1,18 @@
 [
   {
+    "name": "kernel",
+    "label": "Kernel",
+    "description": "Core system primitives and base abstractions - fundamental building blocks that all other domains depend on",
+    "tags": [
+      "kernel",
+      "base",
+      "primitives",
+      "system"
+    ],
+    "icon": "cpu",
+    "order": 0
+  },
+  {
     "name": "support-types",
     "label": "Support Types",
     "description": "Supporting data types and utilities - addresses, measurements, values",
@@ -111,5 +124,21 @@
     ],
     "icon": "building-2",
     "order": 8
+  },
+  {
+    "name": "dms",
+    "label": "Document Management",
+    "description": "Document Management System (GED) - documents, folders, versions, metadata, permissions, workflows, and digital asset management across all industries",
+    "tags": [
+      "documents",
+      "dms",
+      "ged",
+      "files",
+      "versions",
+      "folders",
+      "digital-assets"
+    ],
+    "icon": "file-text",
+    "order": 9
   }
 ]

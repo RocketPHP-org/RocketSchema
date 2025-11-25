@@ -1,0 +1,326 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Document",
+  "description": "Represents a digital document or file that can be attached to any entity in the system. Document provides a universal attachment mechanism through polymorphic references (entity + entityId), enabling documents to be linked to any record type - contracts attached to Organizations, invoices to Orders, medical records to Patients, maintenance logs to Vehicles, or certificates to Employees. This entity supports comprehensive document management including file metadata (MIME type, size), storage backend configuration, classification via categories and tags, and integrity verification via checksum. Documents track ownership and reference their storage location through DocumentStorage. Access control is handled by the permission domain. The entity is designed for enterprise content management, compliance documentation, digital asset management, and any scenario requiring file attachments across all industries and domains.",
+  "properties": [
+    {
+      "name": "title",
+      "type": "string",
+      "mode": "stored",
+      "description": "Display name or title of the document",
+      "required": true,
+      "example": "Service Agreement - Acme Corp"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of the document content and purpose"
+    },
+    {
+      "name": "entity",
+      "type": "KernelModel",
+      "mode": "stored",
+      "description": "Reference to the entity type this document is attached to",
+      "required": true
+    },
+    {
+      "name": "entityId",
+      "type": "string",
+      "mode": "stored",
+      "description": "Identifier of the specific entity record this document is attached to",
+      "required": true,
+      "example": "org-12345"
+    },
+    {
+      "name": "category",
+      "type": "DocumentCategory",
+      "mode": "stored",
+      "description": "Reference to the category for classification and organization"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of the document",
+      "required": true,
+      "enum": ["draft", "active", "archived", "deleted"],
+      "example": "active"
+    },
+    {
+      "name": "storage",
+      "type": "DocumentStorage",
+      "mode": "stored",
+      "description": "Reference to the storage backend where this document is stored",
+      "required": true
+    },
+    {
+      "name": "storagePath",
+      "type": "string",
+      "mode": "stored",
+      "description": "Path to the file within the storage backend (relative to storage basePath)",
+      "required": true,
+      "example": "contracts/2024/service-agreement-acme.pdf"
+    },
+    {
+      "name": "mimeType",
+      "type": "string",
+      "mode": "stored",
+      "description": "MIME type of the file",
+      "required": true,
+      "example": "application/pdf"
+    },
+    {
+      "name": "fileSize",
+      "type": "number",
+      "mode": "stored",
+      "description": "File size in bytes",
+      "required": true,
+      "example": 1453200
+    },
+    {
+      "name": "checksum",
+      "type": "string",
+      "mode": "stored",
+      "description": "Hash checksum for integrity verification",
+      "example": "e4d909c290d0fb1ca068ffaddf22cbd0"
+    },
+    {
+      "name": "checksumAlgorithm",
+      "type": "string",
+      "mode": "stored",
+      "description": "Algorithm used for checksum (MD5, SHA-256, etc.)",
+      "example": "SHA-256"
+    },
+    {
+      "name": "owner",
+      "type": "Person",
+      "mode": "stored",
+      "description": "Person who owns or uploaded this document",
+      "required": true
+    },
+    {
+      "name": "organization",
+      "type": "Organization",
+      "mode": "stored",
+      "description": "Organization that owns this document"
+    },
+    {
+      "name": "tags",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Tags for search and filtering",
+      "example": ["contract", "2024", "signed"]
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "mode": "stored",
+      "description": "Document language (ISO 639-1 code)",
+      "example": "en"
+    },
+    {
+      "name": "expirationDate",
+      "type": "Date",
+      "mode": "stored",
+      "description": "Date when this document expires or becomes invalid"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional metadata for extensibility"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the document is active (status is active)"
+    },
+    {
+      "name": "isArchived",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the document is archived"
+    },
+    {
+      "name": "hasExpired",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the document has passed its expiration date"
+    },
+    {
+      "name": "isImage",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the document is an image file (based on mimeType)"
+    },
+    {
+      "name": "isPdf",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the document is a PDF file (based on mimeType)"
+    },
+    {
+      "name": "fileExtension",
+      "type": "string",
+      "mode": "calculated",
+      "description": "File extension derived from storagePath"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Document",
+      "title": "Service Agreement - Acme Corp",
+      "description": "Annual service agreement for cloud infrastructure",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Organization"
+      },
+      "entityId": "org-acme-001",
+      "category": {
+        "@type": "DocumentCategory",
+        "name": "Contracts"
+      },
+            "status": "active",
+      "storage": {
+        "@type": "DocumentStorage",
+        "name": "Primary S3 Storage"
+      },
+      "storagePath": "contracts/2024/service-agreement-acme.pdf",
+      "mimeType": "application/pdf",
+      "fileSize": 1453200,
+      "checksum": "e4d909c290d0fb1ca068ffaddf22cbd0",
+      "checksumAlgorithm": "MD5",
+      "owner": {
+        "@type": "Person",
+        "givenName": "Sarah",
+        "familyName": "Johnson"
+      },
+      "organization": {
+        "@type": "Organization",
+        "name": "Acme Corporation"
+      },
+      "tags": ["contract", "acme", "2024", "signed"],
+      "language": "en",
+      "expirationDate": "2025-12-31",
+      "metadata": {
+        "contractValue": 250000,
+        "signedDate": "2024-01-15"
+      }
+    },
+    {
+      "@type": "Document",
+      "title": "Employee ID Card",
+      "description": "Digital copy of employee identification card",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Employee"
+      },
+      "entityId": "emp-2024-001234",
+      "category": {
+        "@type": "DocumentCategory",
+        "name": "HR Documents"
+      },
+            "status": "active",
+      "storage": {
+        "@type": "DocumentStorage",
+        "name": "Primary S3 Storage"
+      },
+      "storagePath": "employees/id-cards/emp-001234.jpg",
+      "mimeType": "image/jpeg",
+      "fileSize": 245000,
+      "checksum": "a1b2c3d4e5f6a7b8c9d0e1f2",
+      "checksumAlgorithm": "SHA-256",
+      "owner": {
+        "@type": "Person",
+        "givenName": "Michael",
+        "familyName": "Chen"
+      },
+      "tags": ["id-card", "employee", "identification"],
+      "language": "en"
+    },
+    {
+      "@type": "Document",
+      "title": "Vehicle Inspection Report",
+      "description": "Annual safety inspection report for delivery truck",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Vehicle"
+      },
+      "entityId": "veh-truck-042",
+      "category": {
+        "@type": "DocumentCategory",
+        "name": "Fleet Documents"
+      },
+            "status": "active",
+      "storage": {
+        "@type": "DocumentStorage",
+        "name": "Primary S3 Storage"
+      },
+      "storagePath": "fleet/inspections/truck-042-2024.pdf",
+      "mimeType": "application/pdf",
+      "fileSize": 892000,
+      "checksum": "f3e2d1c0b9a8f7e6d5c4b3a2",
+      "checksumAlgorithm": "SHA-256",
+      "owner": {
+        "@type": "Person",
+        "givenName": "James",
+        "familyName": "Rodriguez"
+      },
+      "organization": {
+        "@type": "Organization",
+        "name": "Express Logistics Inc"
+      },
+      "tags": ["inspection", "safety", "2024", "truck"],
+      "language": "en",
+      "expirationDate": "2025-11-15",
+      "metadata": {
+        "inspectionDate": "2024-11-15",
+        "inspector": "DOT Certified Inspector",
+        "result": "passed"
+      }
+    },
+    {
+      "@type": "Document",
+      "title": "Invoice #INV-2024-0042",
+      "description": "Monthly subscription invoice",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Order"
+      },
+      "entityId": "order-2024-0042",
+      "category": {
+        "@type": "DocumentCategory",
+        "name": "Invoices"
+      },
+            "status": "active",
+      "storage": {
+        "@type": "DocumentStorage",
+        "name": "Primary S3 Storage"
+      },
+      "storagePath": "invoices/2024/INV-2024-0042.pdf",
+      "mimeType": "application/pdf",
+      "fileSize": 324800,
+      "checksum": "b2a3f1c9d8e7f6a5b4c3d2e1",
+      "checksumAlgorithm": "MD5",
+      "owner": {
+        "@type": "Person",
+        "givenName": "Emily",
+        "familyName": "Davis"
+      },
+      "organization": {
+        "@type": "Organization",
+        "name": "TechStart SARL"
+      },
+      "tags": ["invoice", "november", "2024"],
+      "language": "fr",
+      "metadata": {
+        "invoiceNumber": "INV-2024-0042",
+        "amount": 4999.99,
+        "currency": "EUR"
+      }
+    }
+  ]
+}

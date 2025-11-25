@@ -13,7 +13,9 @@
       "transverse",
       "user-management",
       "role-management",
-      "tenant"
+      "tenant",
+      "dms",
+      "kernel"
     ],
     "features": [
       "Address Management",
@@ -30,7 +32,8 @@
       "Subscription & Billing",
       "Audit Trail",
       "External References",
-      "Consent Management"
+      "Consent Management",
+      "Document Management (GED)"
     ],
     "useCases": [
       "Application Foundation",
