@@ -7,7 +7,7 @@
     {
       "name": "name",
       "type": "string",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Unique technical name of the module used for identification and references",
       "required": true,
       "example": "dms"
@@ -15,7 +15,7 @@
     {
       "name": "label",
       "type": "string",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Human-readable display name of the module",
       "required": true,
       "example": "Document Management"
@@ -23,49 +23,33 @@
     {
       "name": "description",
       "type": "string",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Detailed description of the module purpose and capabilities"
     },
     {
       "name": "version",
       "type": "string",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Current version of the module following semantic versioning",
       "example": "1.0.0"
     },
     {
-      "name": "status",
-      "type": "string",
-      "mode": "stored",
-      "description": "Current status of the module in the solution",
-      "required": true,
-      "enum": ["active", "inactive", "deprecated"],
-      "example": "active"
-    },
-    {
       "name": "dependencies",
       "type": "KernelModule[]",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "List of modules that this module depends on"
-    },
-    {
-      "name": "icon",
-      "type": "string",
-      "mode": "stored",
-      "description": "Icon identifier for visual representation",
-      "example": "file-text"
     },
     {
       "name": "order",
       "type": "number",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Display order for sorting modules in UI",
       "example": 9
     },
     {
       "name": "metadata",
       "type": "json",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Additional module configuration and metadata"
     },
     {
@@ -73,12 +57,6 @@
       "type": "KernelModel[]",
       "mode": "calculated",
       "description": "List of entity models that belong to this module"
-    },
-    {
-      "name": "isActive",
-      "type": "boolean",
-      "mode": "calculated",
-      "description": "Whether the module is currently active (status is active)"
     },
     {
       "name": "modelCount",
@@ -94,8 +72,6 @@
       "label": "Kernel",
       "description": "Core system primitives and base abstractions - modules and models registry",
       "version": "1.0.0",
-      "status": "active",
-      "icon": "cpu",
       "order": 0
     },
     {
@@ -104,7 +80,6 @@
       "label": "Product Catalog",
       "description": "Product and inventory management for e-commerce and retail",
       "version": "2.1.0",
-      "status": "active",
       "dependencies": [
         {
           "@type": "KernelModule",
@@ -120,7 +95,6 @@
       "label": "Billing & Invoicing",
       "description": "Subscription management, invoicing, and payment processing",
       "version": "1.5.0",
-      "status": "active",
       "dependencies": [
         {
           "@type": "KernelModule",
@@ -140,8 +114,6 @@
       "label": "Legacy Reports",
       "description": "Deprecated reporting module - use analytics module instead",
       "version": "1.0.0",
-      "status": "deprecated",
-      "icon": "file-chart",
       "order": 99
     }
   ]

@@ -7,7 +7,7 @@
     {
       "name": "name",
       "type": "string",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Unique name of the entity",
       "required": true,
       "example": "Document"
@@ -15,50 +15,35 @@
     {
       "name": "module",
       "type": "KernelModule",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Module that this entity belongs to",
       "required": true
     },
     {
       "name": "description",
       "type": "string",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Description of the entity purpose and usage"
     },
     {
       "name": "namespace",
       "type": "string",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Fully qualified namespace or path for this entity within the solution",
       "example": "dms.Document"
     },
     {
-      "name": "status",
-      "type": "string",
-      "mode": "stored",
-      "description": "Current status of the entity in the solution",
-      "required": true,
-      "enum": ["active", "inactive", "deprecated"],
-      "example": "active"
-    },
-    {
       "name": "abstract",
       "type": "boolean",
-      "mode": "stored",
+      "mode": "calculated",
       "description": "Whether this entity is abstract and cannot be instantiated directly",
       "example": false
     },
     {
       "name": "metadata",
       "type": "json",
-      "mode": "stored",
-      "description": "Additional entity configuration and metadata"
-    },
-    {
-      "name": "isActive",
-      "type": "boolean",
       "mode": "calculated",
-      "description": "Whether the entity is currently active (status is active)"
+      "description": "Additional entity configuration and metadata"
     }
   ],
   "examples": [
@@ -71,7 +56,6 @@
       },
       "description": "Abstract base for all party types (Person, Organization) defining shared properties",
       "namespace": "core.BaseParty",
-      "status": "active",
       "abstract": true
     },
     {
@@ -83,7 +67,6 @@
       },
       "description": "Represents an individual human being with personal and contact information",
       "namespace": "core.Person",
-      "status": "active",
       "abstract": false
     },
     {
@@ -95,7 +78,6 @@
       },
       "description": "Represents a sellable item in the product catalog",
       "namespace": "catalog.Product",
-      "status": "active",
       "abstract": false
     },
     {
@@ -107,7 +89,6 @@
       },
       "description": "Represents a billing document for goods or services rendered",
       "namespace": "billing.Invoice",
-      "status": "active",
       "abstract": false
     }
   ]
