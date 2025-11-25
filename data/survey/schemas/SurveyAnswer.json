@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "SurveyAnswer",
-  "description": "Represents a single answer to a survey question within a response. SurveyAnswer stores the actual value provided by the respondent, which can be text, a selected option, a rating value, or any other data type depending on the question type. The entity links the answer to both the question and the response, enabling detailed analysis of individual answers and aggregation across all responses.",
+  "description": "Represents a single answer to a survey question within a response. Stores the value provided by the respondent (text, number, selections, boolean) and links it to both the question and the response.",
   "properties": [
     {
       "name": "response",

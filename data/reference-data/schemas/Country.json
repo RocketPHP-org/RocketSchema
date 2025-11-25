@@ -46,7 +46,7 @@
     {
       "name": "region",
       "type": "string",
-      "mode": "enum",
+      "mode": "stored",
       "description": "Geographic region",
       "enum": ["Europe", "Asia", "Americas", "Africa", "Oceania"],
       "example": "Americas"

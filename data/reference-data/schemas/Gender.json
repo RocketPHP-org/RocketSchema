@@ -7,7 +7,7 @@
     {
       "name": "code",
       "type": "string",
-      "mode": "enum",
+      "mode": "stored",
       "description": "Gender code",
       "enum": ["M", "F", "O", "U"],
       "required": true,

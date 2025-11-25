@@ -11,7 +11,7 @@
 
 ### *A Modern Approach to Business Data Modeling*
 
-**Stop reinventing the wheel. Start building on proven foundations.**
+**Your starting point, not your constraint. Take, adapt, and share back.**
 
 [Explore Schemas](https://rocketschema.org) • [View Examples](#-ready-made-examples) • [Contribute](#-contributing) • [Join Community](#-community)
 
@@ -21,13 +21,13 @@
 
 ## 💡 What is RocketSchema?
 
-RocketSchema is a **comprehensive library of battle-tested entity schemas** for building modern business applications. Think of it as a collaborative blueprint that helps developers skip the tedious work of designing common data structures and jump straight to building features that matter.
+RocketSchema is an **open collection of entity schemas** built by the community, for the community. It's not a standard, not a framework — just a starting point. A place where developers share ideas about data modeling so we can all learn from each other.
 
-Rather than being a rigid standard, RocketSchema is a **flexible proposal** — a curated collection of well-thought-out schemas that you can adopt, adapt, or use as inspiration for your own projects.
+Take what works for you, improve what doesn't, and if you have better ideas — share them back! We don't claim to have all the answers. We're just trying to make data modeling a bit less painful by pooling our collective experience.
 
 ### 🎯 The Vision
 
-We believe that every developer shouldn't have to redesign what "User", "Invoice", "Product", or "Order" means. These concepts are universal, yet every project starts from scratch. RocketSchema changes that.
+We believe in collaboration over competition. Every project has unique needs, but many concepts are universal. By sharing our approaches openly, we hope to spark conversations, inspire better designs, and save everyone some time along the way.
 
 ## ✨ What's Inside?
 
@@ -83,21 +83,14 @@ Pre-configured bundles combining multiple domains for specific use cases:
 | 🚛 **Fleet Management** | 10 domains | Logistics, delivery services, transportation |
 | 📚 **Knowledge Base** | 8 domains | Documentation portals, internal wikis |
 
-## 🌟 Why Choose RocketSchema?
+## 🌟 Why Explore RocketSchema?
 
 ### For Developers
 
-```diff
-- ❌ Spending weeks designing basic entities
-- ❌ Debating "should it be userId or user_id?"
-- ❌ Missing critical fields discovered in production
-- ❌ Rebuilding the same structures across projects
-
-+ ✅ Start with 100+ production-ready entities
-+ ✅ Follow proven naming conventions
-+ ✅ Benefit from community best practices
-+ ✅ Focus on your unique business logic
-```
+- 💡 **Get inspired** — See how others have solved similar problems
+- 🔍 **Compare approaches** — Maybe you'll find a better way and share it back
+- ⏱️ **Save some time** — Use as a starting point, not as gospel
+- 🤝 **Join the conversation** — Help us all get better at this
 
 ### Core Principles
 
@@ -204,7 +197,7 @@ RocketSchema/
 
 ## 🤝 Contributing
 
-We'd love your help making RocketSchema even better! Whether you're fixing a typo or adding an entire domain, every contribution matters.
+This project only makes sense if people contribute. Your ideas, critiques, and improvements are what make this valuable. Disagree with something? Tell us why — we'd love to learn from your perspective.
 
 ### Ways to Contribute
 
@@ -244,15 +237,13 @@ We'd love your help making RocketSchema even better! Whether you're fixing a typ
 
 ### Quality Guidelines
 
-We maintain high standards to ensure schemas are useful across industries:
+We try to follow some basic principles, but we're open to discussion:
 
-✅ **Full normalization** (3NF minimum)
-✅ **Domain-agnostic naming** (no vendor-specific terms)
-✅ **Comprehensive documentation** (800-1200 char descriptions)
-✅ **Real-world examples** (at least 2 per entity)
-✅ **Consistent structure** (follow RocketSchema conventions)
-
-Our automated review tools help ensure every contribution meets these standards.
+✅ **Normalize when it makes sense** — but pragmatism over dogma
+✅ **Keep it domain-agnostic** — so anyone can adapt it
+✅ **Document your thinking** — help others understand your choices
+✅ **Share real examples** — abstract schemas are hard to evaluate
+✅ **Be open to feedback** — none of us have all the answers
 
 ## 🛠️ Built With Modern Tools
 
@@ -261,22 +252,12 @@ Our automated review tools help ensure every contribution meets these standards.
 - **Tailwind CSS** — Beautiful, responsive UI
 - **JSON** — Simple, portable schema format
 
-## 🌍 Real-World Impact
+## 📊 What's Here
 
-<div align="center">
-
-### "RocketSchema saved us 3 months of data modeling work"
-*— Coming soon from early adopters*
-
-</div>
-
-## 📊 By the Numbers
-
-- **100+** production-ready entities
+- **100+** entity schemas to explore
 - **21** domain categories
-- **8** pre-configured examples
-- **1000s** of hours of design work captured
-- **0** vendor lock-in
+- **8** example configurations
+- **∞** room for improvement — help us make it better!
 
 ## 🎓 Learn More
 

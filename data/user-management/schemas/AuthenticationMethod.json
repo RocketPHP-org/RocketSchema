@@ -1,0 +1,296 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "AuthenticationMethod",
+  "description": "Defines authentication mechanisms available for identity verification including password, MFA, passwordless, biometric, and hardware tokens. Encapsulates security policies, enrollment rules, and availability conditions for each method. Enables adaptive authentication strategies based on security requirements, risk context, and user populations.",
+  "properties": [
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique identifier name for this authentication method",
+      "required": true,
+      "example": "password-mfa"
+    },
+    {
+      "name": "displayName",
+      "type": "string",
+      "mode": "stored",
+      "description": "User-facing display name shown in authentication UI",
+      "required": true,
+      "example": "Password + Two-Factor Authentication"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "mode": "stored",
+      "description": "Category of authentication method",
+      "required": true,
+      "enum": ["password", "mfa", "passwordless", "biometric", "social", "federated", "certificate", "hardware-token"],
+      "example": "mfa"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Operational status of this authentication method",
+      "required": true,
+      "enum": ["enabled", "disabled", "beta", "deprecated"],
+      "example": "enabled"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of what this authentication method does and when it should be used",
+      "example": "Combines password authentication with a second factor for enhanced security"
+    },
+    {
+      "name": "configuration",
+      "type": "json",
+      "mode": "stored",
+      "description": "Method-specific configuration parameters including provider details, authentication flows, security settings, and integration requirements",
+      "required": true
+    },
+    {
+      "name": "securityLevel",
+      "type": "string",
+      "mode": "stored",
+      "description": "Security assurance level provided by this method",
+      "required": true,
+      "enum": ["low", "medium", "high", "very-high"],
+      "example": "high"
+    },
+    {
+      "name": "requiresEnrollment",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether users must explicitly enroll before using this method",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "allowedUserTypes",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Types of users allowed to use this method (e.g., employee, customer, partner, admin)",
+      "example": ["employee", "admin"]
+    },
+    {
+      "name": "isPrimary",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is a primary authentication method (first factor)",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "isStepUp",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this method can be used for step-up authentication (re-authentication for sensitive operations)",
+      "example": false
+    },
+    {
+      "name": "priority",
+      "type": "number",
+      "mode": "stored",
+      "description": "Display priority/order in authentication method selection UI (lower number = higher priority)",
+      "example": 10
+    },
+    {
+      "name": "constraints",
+      "type": "json",
+      "mode": "stored",
+      "description": "Access constraints and conditions for this method (e.g., {allowedIpRanges: [], allowedCountries: [], allowedDeviceTypes: [], timeRestrictions: {}})"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional metadata including integration details, compliance certifications, supported standards"
+    },
+    {
+      "name": "enrolledUsersCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of users who have enrolled in this authentication method"
+    },
+    {
+      "name": "activeUsersCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of users actively using this method for authentication"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "AuthenticationMethod",
+      "name": "password-basic",
+      "displayName": "Password",
+      "type": "password",
+      "status": "enabled",
+      "description": "Traditional username and password authentication",
+      "configuration": {
+        "minLength": 12,
+        "requireUppercase": true,
+        "requireLowercase": true,
+        "requireNumbers": true,
+        "requireSpecialChars": true,
+        "passwordExpirationDays": 90,
+        "preventReuseCount": 5
+      },
+      "securityLevel": "medium",
+      "requiresEnrollment": false,
+      "allowedUserTypes": ["employee", "customer", "partner"],
+      "isPrimary": true,
+      "isStepUp": false,
+      "priority": 10
+    },
+    {
+      "@type": "AuthenticationMethod",
+      "name": "webauthn-passkey",
+      "displayName": "Passkey",
+      "type": "passwordless",
+      "status": "enabled",
+      "description": "FIDO2 WebAuthn passwordless authentication using biometrics or security keys",
+      "configuration": {
+        "attestation": "none",
+        "authenticatorAttachment": "platform",
+        "requireResidentKey": true,
+        "userVerification": "required",
+        "timeout": 60000
+      },
+      "securityLevel": "very-high",
+      "requiresEnrollment": true,
+      "allowedUserTypes": ["employee", "customer"],
+      "isPrimary": true,
+      "isStepUp": true,
+      "priority": 5
+    },
+    {
+      "@type": "AuthenticationMethod",
+      "name": "totp-mfa",
+      "displayName": "Authenticator App",
+      "type": "mfa",
+      "status": "enabled",
+      "description": "Time-based one-time password (TOTP) using authenticator apps",
+      "configuration": {
+        "algorithm": "SHA1",
+        "digits": 6,
+        "period": 30,
+        "window": 1,
+        "allowedApps": ["any-totp-compatible-app"]
+      },
+      "securityLevel": "high",
+      "requiresEnrollment": true,
+      "allowedUserTypes": ["employee", "admin"],
+      "isPrimary": false,
+      "isStepUp": true,
+      "priority": 20
+    },
+    {
+      "@type": "AuthenticationMethod",
+      "name": "sms-otp",
+      "displayName": "SMS Code",
+      "type": "mfa",
+      "status": "enabled",
+      "description": "One-time code sent via SMS to registered mobile phone",
+      "configuration": {
+        "codeLength": 6,
+        "codeValiditySeconds": 300,
+        "maxAttemptsPerCode": 3,
+        "rateLimitPerHour": 5,
+        "allowedCountryCodes": ["+1", "+33", "+44", "+49"]
+      },
+      "securityLevel": "medium",
+      "requiresEnrollment": true,
+      "allowedUserTypes": ["customer", "partner"],
+      "isPrimary": false,
+      "isStepUp": false,
+      "priority": 30
+    },
+    {
+      "@type": "AuthenticationMethod",
+      "name": "federated-oidc",
+      "displayName": "Enterprise Single Sign-On",
+      "type": "federated",
+      "status": "enabled",
+      "description": "OpenID Connect federation with corporate identity provider",
+      "configuration": {
+        "protocol": "oidc",
+        "autoProvision": true,
+        "requiredClaims": ["email", "name"],
+        "sessionDurationMinutes": 480
+      },
+      "securityLevel": "high",
+      "requiresEnrollment": false,
+      "allowedUserTypes": ["employee"],
+      "isPrimary": true,
+      "isStepUp": false,
+      "priority": 1,
+      "constraints": {
+        "allowedDomains": ["corp.example.com"],
+        "requiresManagedDevice": true
+      }
+    },
+    {
+      "@type": "AuthenticationMethod",
+      "name": "social-login",
+      "displayName": "Sign in with Social Provider",
+      "type": "social",
+      "status": "enabled",
+      "description": "Social login using external social provider credentials",
+      "configuration": {
+        "provider": "social-provider-a",
+        "scopes": ["openid", "email", "profile"],
+        "autoLinkByEmail": true
+      },
+      "securityLevel": "medium",
+      "requiresEnrollment": false,
+      "allowedUserTypes": ["customer"],
+      "isPrimary": true,
+      "isStepUp": false,
+      "priority": 15
+    },
+    {
+      "@type": "AuthenticationMethod",
+      "name": "biometric-face",
+      "displayName": "Face Recognition",
+      "type": "biometric",
+      "status": "beta",
+      "description": "Biometric authentication using facial recognition",
+      "configuration": {
+        "livenessDetection": true,
+        "matchingThreshold": 0.95,
+        "allowedDevices": ["ios", "android"],
+        "requiresSecureEnclave": true
+      },
+      "securityLevel": "high",
+      "requiresEnrollment": true,
+      "allowedUserTypes": ["employee"],
+      "isPrimary": true,
+      "isStepUp": true,
+      "priority": 8
+    },
+    {
+      "@type": "AuthenticationMethod",
+      "name": "hardware-security-key",
+      "displayName": "Hardware Security Key",
+      "type": "hardware-token",
+      "status": "enabled",
+      "description": "Hardware security key authentication using FIDO2-compatible devices",
+      "configuration": {
+        "protocol": "fido2",
+        "requiredFirmwareVersion": "5.0.0",
+        "supportedTransports": ["usb", "nfc", "ble"]
+      },
+      "securityLevel": "very-high",
+      "requiresEnrollment": true,
+      "allowedUserTypes": ["admin", "privileged-user"],
+      "isPrimary": false,
+      "isStepUp": true,
+      "priority": 2
+    }
+  ]
+}

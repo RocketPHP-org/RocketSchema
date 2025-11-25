@@ -7,7 +7,7 @@
     {
       "name": "code",
       "type": "string",
-      "mode": "enum",
+      "mode": "stored",
       "description": "Marital status code",
       "enum": ["S", "M", "D", "W", "P", "U"],
       "required": true,

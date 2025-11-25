@@ -1,0 +1,446 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "OAuthClient",
+  "description": "Represents an OAuth 2.0 client application requesting access to protected resources. Manages client credentials, allowed grant types, redirect URIs, permitted scopes, and security policies. Supports confidential clients, public clients with PKCE, and service accounts for enterprise, mobile, and API platforms.",
+  "properties": [
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable name for this OAuth client application",
+      "required": true,
+      "example": "Partner Portal Web App"
+    },
+    {
+      "name": "clientId",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique public identifier for this OAuth client (used in authorization requests)",
+      "required": true,
+      "unique": true,
+      "example": "client_a1b2c3d4e5f6g7h8"
+    },
+    {
+      "name": "clientSecret",
+      "type": "string",
+      "mode": "stored",
+      "description": "Confidential secret for client authentication (only for confidential clients)",
+      "example": "secret_x1y2z3w4v5u6t7s8r9q0p1o2n3m4l5k6"
+    },
+    {
+      "name": "clientType",
+      "type": "string",
+      "mode": "stored",
+      "description": "Type of OAuth client based on its ability to maintain credential confidentiality",
+      "required": true,
+      "enum": ["confidential", "public", "service"],
+      "example": "confidential"
+    },
+    {
+      "name": "applicationType",
+      "type": "string",
+      "mode": "stored",
+      "description": "Application platform type",
+      "required": true,
+      "enum": ["web", "spa", "mobile", "native", "service", "device"],
+      "example": "web"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current operational status of this client",
+      "required": true,
+      "enum": ["active", "inactive", "suspended", "revoked"],
+      "example": "active"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of the client application and its purpose",
+      "example": "Partner integration web application for accessing customer data"
+    },
+    {
+      "name": "owner",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User or service account who registered/owns this client"
+    },
+    {
+      "name": "organization",
+      "type": "Organization",
+      "mode": "stored",
+      "description": "Reference to the Organization that owns this client application"
+    },
+    {
+      "name": "allowedGrantTypes",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "OAuth 2.0 grant types permitted for this client",
+      "required": true,
+      "example": ["authorization_code", "refresh_token", "client_credentials"]
+    },
+    {
+      "name": "redirectUris",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Whitelisted redirect URIs where authorization responses can be sent (must match exactly during authorization)",
+      "required": true,
+      "example": ["https://app.example.com/callback", "https://app.example.com/oauth/callback"]
+    },
+    {
+      "name": "allowedScopes",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "OAuth scopes this client is authorized to request",
+      "required": true,
+      "example": ["openid", "profile", "email", "api:read", "api:write"]
+    },
+    {
+      "name": "defaultScopes",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Default scopes granted if no specific scopes are requested",
+      "example": ["openid", "profile"]
+    },
+    {
+      "name": "audience",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Target resource servers/APIs this client can access (OAuth 2.0 Resource Indicators)",
+      "example": ["https://api.example.com", "https://data.example.com"]
+    },
+    {
+      "name": "tokenEndpointAuthMethod",
+      "type": "string",
+      "mode": "stored",
+      "description": "Authentication method used at the token endpoint",
+      "required": true,
+      "enum": ["client_secret_basic", "client_secret_post", "client_secret_jwt", "private_key_jwt", "none"],
+      "example": "client_secret_basic"
+    },
+    {
+      "name": "requirePkce",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether PKCE (Proof Key for Code Exchange) is required for authorization code flows",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "requireConsent",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether user consent screen must be shown (false for first-party trusted clients)",
+      "required": true,
+      "example": false
+    },
+    {
+      "name": "isFirstParty",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is a first-party trusted application (owned by the same organization as the authorization server)",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "accessTokenLifetimeSeconds",
+      "type": "number",
+      "mode": "stored",
+      "description": "Lifetime of access tokens issued to this client (in seconds)",
+      "example": 3600
+    },
+    {
+      "name": "refreshTokenLifetimeSeconds",
+      "type": "number",
+      "mode": "stored",
+      "description": "Lifetime of refresh tokens issued to this client (in seconds, null for no refresh tokens)",
+      "example": 2592000
+    },
+    {
+      "name": "idTokenLifetimeSeconds",
+      "type": "number",
+      "mode": "stored",
+      "description": "Lifetime of OpenID Connect ID tokens issued to this client (in seconds)",
+      "example": 3600
+    },
+    {
+      "name": "allowRefreshToken",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether refresh tokens can be issued to this client",
+      "example": true
+    },
+    {
+      "name": "allowOfflineAccess",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this client can request offline_access scope (long-lived refresh tokens)",
+      "example": true
+    },
+    {
+      "name": "logoUri",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL to client application logo (displayed during consent)",
+      "example": "https://app.example.com/logo.png"
+    },
+    {
+      "name": "homepageUri",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL to client application homepage",
+      "example": "https://app.example.com"
+    },
+    {
+      "name": "privacyPolicyUri",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL to privacy policy (required for consent screen)",
+      "example": "https://app.example.com/privacy"
+    },
+    {
+      "name": "termsOfServiceUri",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL to terms of service (required for consent screen)",
+      "example": "https://app.example.com/terms"
+    },
+    {
+      "name": "allowedOrigins",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Allowed CORS origins for this client (for SPAs making direct token requests)",
+      "example": ["https://app.example.com", "https://staging.app.example.com"]
+    },
+    {
+      "name": "postLogoutRedirectUris",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Whitelisted URIs where user can be redirected after logout (OIDC RP-initiated logout)",
+      "example": ["https://app.example.com/logout", "https://app.example.com/goodbye"]
+    },
+    {
+      "name": "registeredAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this client was registered",
+      "required": true,
+      "example": "2024-01-15T10:00:00Z"
+    },
+    {
+      "name": "lastUsedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this client was last used for authentication/authorization",
+      "example": "2024-11-22T14:30:00Z"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional client metadata including custom attributes, integration details, or environment-specific settings"
+    },
+    {
+      "name": "activeGrantsCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of active authorization grants for this client (via AuthorizationGrant)"
+    },
+    {
+      "name": "activeSessionsCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of active authentication sessions using this client"
+    },
+    {
+      "name": "totalUsersCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Total number of unique users who have authorized this client"
+    },
+    {
+      "name": "daysSinceLastUse",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days since this client was last used"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "OAuthClient",
+      "name": "Main Web Application",
+      "clientId": "webapp_abc123def456",
+      "clientSecret": "secret_confidential_x1y2z3w4v5u6t7s8",
+      "clientType": "confidential",
+      "applicationType": "web",
+      "status": "active",
+      "description": "Primary web application for customer portal access",
+      "owner": {
+        "@type": "User",
+        "username": "system.admin"
+      },
+      "allowedGrantTypes": ["authorization_code", "refresh_token"],
+      "redirectUris": [
+        "https://app.example.com/auth/callback",
+        "https://app.example.com/oauth/callback"
+      ],
+      "allowedScopes": ["openid", "profile", "email", "api:read", "api:write", "offline_access"],
+      "defaultScopes": ["openid", "profile", "email"],
+      "audience": ["https://api.example.com"],
+      "tokenEndpointAuthMethod": "client_secret_post",
+      "requirePkce": true,
+      "requireConsent": false,
+      "isFirstParty": true,
+      "accessTokenLifetimeSeconds": 3600,
+      "refreshTokenLifetimeSeconds": 2592000,
+      "idTokenLifetimeSeconds": 3600,
+      "allowRefreshToken": true,
+      "allowOfflineAccess": true,
+      "logoUri": "https://app.example.com/logo.png",
+      "homepageUri": "https://app.example.com",
+      "privacyPolicyUri": "https://app.example.com/privacy",
+      "termsOfServiceUri": "https://app.example.com/terms",
+      "postLogoutRedirectUris": ["https://app.example.com/logout"],
+      "registeredAt": "2024-01-15T10:00:00Z",
+      "lastUsedAt": "2024-11-22T14:30:00Z"
+    },
+    {
+      "@type": "OAuthClient",
+      "name": "Mobile App iOS",
+      "clientId": "mobile_ios_xyz789",
+      "clientType": "public",
+      "applicationType": "mobile",
+      "status": "active",
+      "description": "iOS mobile application for customer access",
+      "allowedGrantTypes": ["authorization_code", "refresh_token"],
+      "redirectUris": ["com.example.app://callback", "com.example.app://oauth/callback"],
+      "allowedScopes": ["openid", "profile", "email", "api:read", "offline_access"],
+      "defaultScopes": ["openid", "profile", "email"],
+      "audience": ["https://api.example.com"],
+      "tokenEndpointAuthMethod": "none",
+      "requirePkce": true,
+      "requireConsent": false,
+      "isFirstParty": true,
+      "accessTokenLifetimeSeconds": 3600,
+      "refreshTokenLifetimeSeconds": 7776000,
+      "idTokenLifetimeSeconds": 3600,
+      "allowRefreshToken": true,
+      "allowOfflineAccess": true,
+      "logoUri": "https://cdn.example.com/mobile-logo.png",
+      "homepageUri": "https://example.com/mobile",
+      "privacyPolicyUri": "https://example.com/privacy",
+      "termsOfServiceUri": "https://example.com/terms",
+      "registeredAt": "2024-02-01T14:00:00Z",
+      "lastUsedAt": "2024-11-22T15:10:00Z",
+      "metadata": {
+        "appStoreId": "123456789",
+        "bundleId": "com.example.app",
+        "minimumVersion": "2.0.0"
+      }
+    },
+    {
+      "@type": "OAuthClient",
+      "name": "Backend Data Sync Service",
+      "clientId": "service_datasync_def789",
+      "clientSecret": "secret_service_a9b8c7d6e5f4g3h2",
+      "clientType": "service",
+      "applicationType": "service",
+      "status": "active",
+      "description": "Background service for data synchronization with partner systems",
+      "allowedGrantTypes": ["client_credentials"],
+      "redirectUris": [],
+      "allowedScopes": ["api:read", "api:write", "data:sync"],
+      "defaultScopes": ["api:read"],
+      "audience": ["https://api.example.com"],
+      "tokenEndpointAuthMethod": "client_secret_basic",
+      "requirePkce": false,
+      "requireConsent": false,
+      "isFirstParty": true,
+      "accessTokenLifetimeSeconds": 7200,
+      "refreshTokenLifetimeSeconds": null,
+      "allowRefreshToken": false,
+      "allowOfflineAccess": false,
+      "registeredAt": "2024-03-10T09:00:00Z",
+      "lastUsedAt": "2024-11-22T15:45:00Z",
+      "metadata": {
+        "serviceType": "background-worker",
+        "environment": "production"
+      }
+    },
+    {
+      "@type": "OAuthClient",
+      "name": "Partner Integration - Acme Corp",
+      "clientId": "partner_acme_ghi012",
+      "clientSecret": "secret_partner_z1y2x3w4v5u6t7s8",
+      "clientType": "confidential",
+      "applicationType": "web",
+      "status": "active",
+      "description": "Third-party partner application for Acme Corp integration",
+      "organization": {
+        "@type": "Organization",
+        "name": "Acme Corporation"
+      },
+      "allowedGrantTypes": ["authorization_code", "refresh_token"],
+      "redirectUris": ["https://acme.com/oauth/callback"],
+      "allowedScopes": ["openid", "profile", "email", "api:read"],
+      "defaultScopes": ["openid", "profile"],
+      "audience": ["https://api.example.com"],
+      "tokenEndpointAuthMethod": "client_secret_post",
+      "requirePkce": true,
+      "requireConsent": true,
+      "isFirstParty": false,
+      "accessTokenLifetimeSeconds": 1800,
+      "refreshTokenLifetimeSeconds": 604800,
+      "idTokenLifetimeSeconds": 1800,
+      "allowRefreshToken": true,
+      "allowOfflineAccess": false,
+      "logoUri": "https://acme.com/logo.png",
+      "homepageUri": "https://acme.com",
+      "privacyPolicyUri": "https://acme.com/privacy",
+      "termsOfServiceUri": "https://acme.com/terms",
+      "postLogoutRedirectUris": ["https://acme.com/logout"],
+      "registeredAt": "2024-05-20T11:30:00Z",
+      "lastUsedAt": "2024-11-21T10:15:00Z",
+      "metadata": {
+        "partnerType": "reseller",
+        "partnerId": "ACME-001"
+      }
+    },
+    {
+      "@type": "OAuthClient",
+      "name": "Single Page App - Dashboard",
+      "clientId": "spa_dashboard_jkl345",
+      "clientType": "public",
+      "applicationType": "spa",
+      "status": "active",
+      "description": "Single-page application for analytics dashboard",
+      "allowedGrantTypes": ["authorization_code"],
+      "redirectUris": ["https://dashboard.example.com/callback"],
+      "allowedScopes": ["openid", "profile", "email", "analytics:read"],
+      "defaultScopes": ["openid", "profile"],
+      "audience": ["https://api.example.com"],
+      "tokenEndpointAuthMethod": "none",
+      "requirePkce": true,
+      "requireConsent": false,
+      "isFirstParty": true,
+      "accessTokenLifetimeSeconds": 900,
+      "refreshTokenLifetimeSeconds": null,
+      "idTokenLifetimeSeconds": 900,
+      "allowRefreshToken": false,
+      "allowOfflineAccess": false,
+      "logoUri": "https://dashboard.example.com/logo.svg",
+      "homepageUri": "https://dashboard.example.com",
+      "allowedOrigins": ["https://dashboard.example.com"],
+      "postLogoutRedirectUris": ["https://dashboard.example.com/"],
+      "registeredAt": "2024-06-15T13:00:00Z",
+      "lastUsedAt": "2024-11-22T15:20:00Z",
+      "metadata": {
+        "frameworkVersion": "React 18.2.0",
+        "deploymentType": "static-hosting"
+      }
+    }
+  ]
+}

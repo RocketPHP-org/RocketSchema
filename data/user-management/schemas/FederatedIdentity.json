@@ -1,0 +1,278 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "FederatedIdentity",
+  "description": "Links a local user account to an external identity in a federated authentication system. Captures provider subject identifier, authentication claims, linking metadata, and trust status. Supports multiple federated identities per user for enterprise SSO, B2B collaboration, and social login scenarios.",
+  "properties": [
+    {
+      "name": "user",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the local User account linked to this external identity",
+      "required": true
+    },
+    {
+      "name": "identityProvider",
+      "type": "IdentityProvider",
+      "mode": "stored",
+      "description": "Reference to the IdentityProvider through which this identity was authenticated",
+      "required": true
+    },
+    {
+      "name": "providerSubject",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique identifier for the user in the external identity provider's namespace (OIDC 'sub', SAML NameID, OAuth user_id)",
+      "required": true,
+      "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    },
+    {
+      "name": "providerUsername",
+      "type": "string",
+      "mode": "stored",
+      "description": "Username or identifier in the external provider (may differ from providerSubject)",
+      "example": "john.doe@corp.example.com"
+    },
+    {
+      "name": "claims",
+      "type": "json",
+      "mode": "stored",
+      "description": "Claims or attributes received from the identity provider during authentication (email, name, groups, roles, custom attributes)",
+      "required": true
+    },
+    {
+      "name": "linkedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this federated identity was linked to the user account",
+      "required": true,
+      "example": "2024-01-15T10:30:00Z"
+    },
+    {
+      "name": "lastAuthenticatedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time of the most recent successful authentication using this federated identity",
+      "example": "2024-11-22T08:15:00Z"
+    },
+    {
+      "name": "linkMethod",
+      "type": "string",
+      "mode": "stored",
+      "description": "Method used to establish the link between external identity and local user",
+      "required": true,
+      "enum": ["auto-provision", "email-match", "manual-link", "admin-link", "self-service"],
+      "example": "email-match"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of this federated identity link",
+      "required": true,
+      "enum": ["active", "suspended", "revoked", "pending-verification"],
+      "example": "active"
+    },
+    {
+      "name": "isPrimary",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is the primary/preferred federated identity for the user",
+      "example": true
+    },
+    {
+      "name": "isVerified",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this federated identity has been verified through email confirmation or admin approval",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "verifiedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this federated identity was verified",
+      "example": "2024-01-15T10:35:00Z"
+    },
+    {
+      "name": "authenticationCount",
+      "type": "number",
+      "mode": "stored",
+      "description": "Number of times this federated identity has been used for authentication",
+      "example": 147
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional metadata including provider-specific data, linking context, or audit information"
+    },
+    {
+      "name": "daysSinceLastAuth",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days since this identity was last used for authentication"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "FederatedIdentity",
+      "user": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "identityProvider": {
+        "@type": "IdentityProvider",
+        "name": "Enterprise OIDC Provider",
+        "protocol": "oidc"
+      },
+      "providerSubject": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "providerUsername": "john.doe@enterprise-a.example",
+      "claims": {
+        "email": "john.doe@enterprise-a.example",
+        "name": "John Doe",
+        "given_name": "John",
+        "family_name": "Doe",
+        "groups": ["Engineering", "Developers", "Full-Time"],
+        "department": "Engineering",
+        "employee_id": "EMP-12345"
+      },
+      "linkedAt": "2024-01-15T10:30:00Z",
+      "lastAuthenticatedAt": "2024-11-22T08:15:00Z",
+      "linkMethod": "auto-provision",
+      "status": "active",
+      "isPrimary": true,
+      "isVerified": true,
+      "verifiedAt": "2024-01-15T10:30:00Z",
+      "authenticationCount": 147
+    },
+    {
+      "@type": "FederatedIdentity",
+      "user": {
+        "@type": "User",
+        "username": "jane.smith"
+      },
+      "identityProvider": {
+        "@type": "IdentityProvider",
+        "name": "Social Provider A",
+        "protocol": "oidc"
+      },
+      "providerSubject": "109876543210987654321",
+      "providerUsername": "jane.smith@example.com",
+      "claims": {
+        "email": "jane.smith@example.com",
+        "email_verified": true,
+        "name": "Jane Smith",
+        "given_name": "Jane",
+        "family_name": "Smith",
+        "picture": "https://cdn.social-provider-a.example/avatars/default-user.png",
+        "locale": "en"
+      },
+      "linkedAt": "2024-03-10T14:20:00Z",
+      "lastAuthenticatedAt": "2024-11-21T16:45:00Z",
+      "linkMethod": "email-match",
+      "status": "active",
+      "isPrimary": false,
+      "isVerified": true,
+      "verifiedAt": "2024-03-10T14:20:00Z",
+      "authenticationCount": 89
+    },
+    {
+      "@type": "FederatedIdentity",
+      "user": {
+        "@type": "User",
+        "username": "bob.wilson"
+      },
+      "identityProvider": {
+        "@type": "IdentityProvider",
+        "name": "Corporate SAML IdP",
+        "protocol": "saml2"
+      },
+      "providerSubject": "bob.wilson@corp.example.com",
+      "providerUsername": "bwilson",
+      "claims": {
+        "email": "bob.wilson@corp.example.com",
+        "givenName": "Bob",
+        "surname": "Wilson",
+        "department": "Sales",
+        "title": "Sales Manager",
+        "office": "New York",
+        "groups": "CN=Sales-Team,OU=Groups,DC=corp,DC=example,DC=com"
+      },
+      "linkedAt": "2024-02-01T09:00:00Z",
+      "lastAuthenticatedAt": "2024-11-22T07:30:00Z",
+      "linkMethod": "auto-provision",
+      "status": "active",
+      "isPrimary": true,
+      "isVerified": true,
+      "verifiedAt": "2024-02-01T09:00:00Z",
+      "authenticationCount": 234,
+      "metadata": {
+        "saml_session_index": "s2a1b2c3d4e5f6g7h8i9j0",
+        "assertion_id": "_a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+      }
+    },
+    {
+      "@type": "FederatedIdentity",
+      "user": {
+        "@type": "User",
+        "username": "alice.brown"
+      },
+      "identityProvider": {
+        "@type": "IdentityProvider",
+        "name": "Developer Platform OAuth",
+        "protocol": "oauth2"
+      },
+      "providerSubject": "12345678",
+      "providerUsername": "alicebrown",
+      "claims": {
+        "login": "alicebrown",
+        "id": 12345678,
+        "email": "alice.brown@example.com",
+        "name": "Alice Brown",
+        "avatar_url": "https://avatars.devplatform.example/u/12345678",
+        "company": "Example Corp",
+        "bio": "Software Engineer"
+      },
+      "linkedAt": "2024-06-15T11:00:00Z",
+      "lastAuthenticatedAt": "2024-11-20T13:22:00Z",
+      "linkMethod": "self-service",
+      "status": "active",
+      "isPrimary": false,
+      "isVerified": true,
+      "verifiedAt": "2024-06-15T11:05:00Z",
+      "authenticationCount": 42
+    },
+    {
+      "@type": "FederatedIdentity",
+      "user": {
+        "@type": "User",
+        "username": "charlie.davis"
+      },
+      "identityProvider": {
+        "@type": "IdentityProvider",
+        "name": "Partner IdP - Acme Corp",
+        "protocol": "oidc"
+      },
+      "providerSubject": "ext-user-9876",
+      "providerUsername": "charlie.davis@acme.com",
+      "claims": {
+        "email": "charlie.davis@acme.com",
+        "name": "Charlie Davis",
+        "organization": "Acme Corp",
+        "partner_id": "ACME-001"
+      },
+      "linkedAt": "2024-09-01T15:30:00Z",
+      "linkMethod": "admin-link",
+      "status": "pending-verification",
+      "isPrimary": true,
+      "isVerified": false,
+      "authenticationCount": 0,
+      "metadata": {
+        "linked_by_admin": "admin@example.com",
+        "verification_email_sent": "2024-09-01T15:35:00Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "AuthenticationSession",
+  "description": "Represents an active authentication session after successful user login, managing security tokens, session state, and device context. Supports OAuth 2.0, OpenID Connect, and SAML protocols with token refresh, expiration policies, and session revocation. Enables session management across web, mobile, and API clients with security monitoring and audit capabilities.",
+  "properties": [
+    {
+      "name": "user",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who owns this authentication session",
+      "required": true
+    },
+    {
+      "name": "sessionId",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique identifier for this session (used in cookies or session stores)",
+      "required": true,
+      "example": "sess_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of this session",
+      "required": true,
+      "enum": ["active", "expired", "revoked", "terminated"],
+      "example": "active"
+    },
+    {
+      "name": "accessToken",
+      "type": "string",
+      "mode": "stored",
+      "description": "JWT or opaque access token for API authorization",
+      "required": true
+    },
+    {
+      "name": "refreshToken",
+      "type": "string",
+      "mode": "stored",
+      "description": "Long-lived token used to obtain new access tokens"
+    },
+    {
+      "name": "idToken",
+      "type": "string",
+      "mode": "stored",
+      "description": "OpenID Connect ID token containing user identity claims (JWT format)"
+    },
+    {
+      "name": "tokenType",
+      "type": "string",
+      "mode": "stored",
+      "description": "Type of token issued (typically 'Bearer' for OAuth 2.0)",
+      "example": "Bearer"
+    },
+    {
+      "name": "scopes",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "OAuth scopes granted in this session (defines access permissions)",
+      "example": ["openid", "profile", "email", "api:read", "api:write"]
+    },
+    {
+      "name": "initiatedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this session was initiated (login time)",
+      "required": true,
+      "example": "2024-11-22T08:15:00Z"
+    },
+    {
+      "name": "expiresAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this session expires and must be renewed or re-authenticated",
+      "required": true,
+      "example": "2024-11-22T16:15:00Z"
+    },
+    {
+      "name": "lastActivityAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time of the most recent activity in this session (for idle timeout)",
+      "required": true,
+      "example": "2024-11-22T14:30:00Z"
+    },
+    {
+      "name": "refreshTokenExpiresAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the refresh token expires (longer than access token)",
+      "example": "2024-11-29T08:15:00Z"
+    },
+    {
+      "name": "deviceInfo",
+      "type": "json",
+      "mode": "stored",
+      "description": "Information about the device used for this session including userAgent, deviceType, osName, osVersion, browserName, browserVersion",
+      "required": true
+    },
+    {
+      "name": "ipAddress",
+      "type": "string",
+      "mode": "stored",
+      "description": "IP address from which this session was initiated",
+      "example": "203.0.113.45"
+    },
+    {
+      "name": "location",
+      "type": "json",
+      "mode": "stored",
+      "description": "Geographic location derived from IP address including country, region, city (for security monitoring)"
+    },
+    {
+      "name": "authenticationMethod",
+      "type": "AuthenticationMethod",
+      "mode": "stored",
+      "description": "Reference to the AuthenticationMethod used to establish this session"
+    },
+    {
+      "name": "identityProvider",
+      "type": "IdentityProvider",
+      "mode": "stored",
+      "description": "Reference to IdentityProvider if this session was established via federated authentication"
+    },
+    {
+      "name": "isMfaVerified",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether multi-factor authentication was completed for this session",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "mfaVerifiedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when MFA was verified in this session",
+      "example": "2024-11-22T08:15:30Z"
+    },
+    {
+      "name": "deviceTrustLevel",
+      "type": "string",
+      "mode": "stored",
+      "description": "Trust level of the device used for this session",
+      "enum": ["trusted", "recognized", "unknown", "suspicious"],
+      "example": "trusted"
+    },
+    {
+      "name": "revokedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this session was manually revoked (logout or security event)",
+      "example": "2024-11-22T15:00:00Z"
+    },
+    {
+      "name": "revokeReason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason for session revocation (user-logout, admin-revoke, security-incident, password-change)",
+      "enum": ["user-logout", "admin-revoke", "security-incident", "password-change", "idle-timeout", "token-expired"],
+      "example": "user-logout"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional session metadata including protocol-specific data, security flags, or custom attributes"
+    },
+    {
+      "name": "isExpired",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this session has expired based on expiresAt timestamp"
+    },
+    {
+      "name": "durationMinutes",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Session duration in minutes from creation to current time or expiration"
+    },
+    {
+      "name": "idleMinutes",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Minutes since last activity in this session"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "AuthenticationSession",
+      "user": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "sessionId": "sess_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6",
+      "status": "active",
+      "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "refreshToken": "rt_9x8y7z6w5v4u3t2s1r0q9p8o7n6m5l4k3j2i1h",
+      "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0...",
+      "tokenType": "Bearer",
+      "scopes": ["openid", "profile", "email", "api:read", "api:write"],
+      "initiatedAt": "2024-11-22T08:15:00Z",
+      "expiresAt": "2024-11-22T16:15:00Z",
+      "lastActivityAt": "2024-11-22T14:30:00Z",
+      "refreshTokenExpiresAt": "2024-11-29T08:15:00Z",
+      "deviceInfo": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "deviceType": "desktop",
+        "osName": "Windows",
+        "osVersion": "10",
+        "browserName": "Chrome",
+        "browserVersion": "119.0.0.0"
+      },
+      "ipAddress": "203.0.113.45",
+      "location": {
+        "country": "United States",
+        "region": "California",
+        "city": "San Francisco"
+      },
+      "authenticationMethod": {
+        "@type": "AuthenticationMethod",
+        "name": "password-mfa"
+      },
+      "isMfaVerified": true,
+      "mfaVerifiedAt": "2024-11-22T08:15:30Z",
+      "deviceTrustLevel": "trusted"
+    },
+    {
+      "@type": "AuthenticationSession",
+      "user": {
+        "@type": "User",
+        "username": "jane.smith"
+      },
+      "sessionId": "sess_b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7",
+      "status": "active",
+      "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "refreshToken": "rt_8w7x6y5z4a3b2c1d0e9f8g7h6i5j4k3l2m",
+      "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTk4NzYifQ...",
+      "tokenType": "Bearer",
+      "scopes": ["openid", "profile", "email"],
+      "initiatedAt": "2024-11-21T16:45:00Z",
+      "expiresAt": "2024-11-22T00:45:00Z",
+      "lastActivityAt": "2024-11-21T23:20:00Z",
+      "refreshTokenExpiresAt": "2024-11-28T16:45:00Z",
+      "deviceInfo": {
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
+        "deviceType": "mobile",
+        "osName": "iOS",
+        "osVersion": "17.0",
+        "browserName": "Safari",
+        "browserVersion": "17.0"
+      },
+      "ipAddress": "198.51.100.78",
+      "location": {
+        "country": "France",
+        "region": "Île-de-France",
+        "city": "Paris"
+      },
+      "identityProvider": {
+        "@type": "IdentityProvider",
+        "name": "Enterprise OIDC Provider",
+        "protocol": "oidc"
+      },
+      "isMfaVerified": false,
+      "deviceTrustLevel": "recognized"
+    },
+    {
+      "@type": "AuthenticationSession",
+      "user": {
+        "@type": "User",
+        "username": "bob.wilson"
+      },
+      "sessionId": "sess_c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8",
+      "status": "revoked",
+      "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "tokenType": "Bearer",
+      "scopes": ["openid", "profile", "email", "api:read"],
+      "initiatedAt": "2024-11-22T07:30:00Z",
+      "expiresAt": "2024-11-22T15:30:00Z",
+      "lastActivityAt": "2024-11-22T12:15:00Z",
+      "deviceInfo": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+        "deviceType": "desktop",
+        "osName": "macOS",
+        "osVersion": "10.15.7",
+        "browserName": "Safari",
+        "browserVersion": "16.6"
+      },
+      "ipAddress": "192.0.2.123",
+      "location": {
+        "country": "United States",
+        "region": "New York",
+        "city": "New York"
+      },
+      "identityProvider": {
+        "@type": "IdentityProvider",
+        "name": "Corporate SAML IdP",
+        "protocol": "saml2"
+      },
+      "isMfaVerified": true,
+      "mfaVerifiedAt": "2024-11-22T07:30:45Z",
+      "deviceTrustLevel": "trusted",
+      "revokedAt": "2024-11-22T13:00:00Z",
+      "revokeReason": "user-logout",
+      "metadata": {
+        "saml_session_index": "s2a1b2c3d4e5f6g7h8i9j0"
+      }
+    },
+    {
+      "@type": "AuthenticationSession",
+      "user": {
+        "@type": "User",
+        "username": "alice.brown"
+      },
+      "sessionId": "sess_d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9",
+      "status": "expired",
+      "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "tokenType": "Bearer",
+      "scopes": ["api:read"],
+      "initiatedAt": "2024-11-15T10:00:00Z",
+      "expiresAt": "2024-11-15T18:00:00Z",
+      "lastActivityAt": "2024-11-15T17:45:00Z",
+      "deviceInfo": {
+        "userAgent": "MyApp/1.2.3 (Android 13; Pixel 7)",
+        "deviceType": "mobile",
+        "osName": "Android",
+        "osVersion": "13",
+        "appName": "MyApp",
+        "appVersion": "1.2.3"
+      },
+      "ipAddress": "198.18.0.45",
+      "location": {
+        "country": "Japan",
+        "region": "Tokyo",
+        "city": "Tokyo"
+      },
+      "authenticationMethod": {
+        "@type": "AuthenticationMethod",
+        "name": "password-basic"
+      },
+      "isMfaVerified": false,
+      "deviceTrustLevel": "unknown"
+    },
+    {
+      "@type": "AuthenticationSession",
+      "user": {
+        "@type": "User",
+        "username": "api.service.1"
+      },
+      "sessionId": "sess_e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0",
+      "status": "active",
+      "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "tokenType": "Bearer",
+      "scopes": ["api:read", "api:write", "admin:read"],
+      "initiatedAt": "2024-11-01T00:00:00Z",
+      "expiresAt": "2025-11-01T00:00:00Z",
+      "lastActivityAt": "2024-11-22T15:45:00Z",
+      "deviceInfo": {
+        "userAgent": "ServiceClient/2.0.0",
+        "deviceType": "server",
+        "runtime": "Node.js",
+        "runtimeVersion": "20.10.0"
+      },
+      "ipAddress": "10.0.1.50",
+      "authenticationMethod": {
+        "@type": "AuthenticationMethod",
+        "name": "certificate"
+      },
+      "isMfaVerified": false,
+      "deviceTrustLevel": "trusted",
+      "metadata": {
+        "clientType": "service-account",
+        "apiKeyId": "key_abc123"
+      }
+    }
+  ]
+}

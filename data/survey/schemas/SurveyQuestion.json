@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "SurveyQuestion",
-  "description": "Represents a single question within a survey, supporting multiple question types including text input, single choice, multiple choice, rating scales, and more. SurveyQuestion defines the question text, type, available options for choice-based questions, validation rules, and display order. Questions can be marked as required and include help text for respondents. The entity supports conditional display logic via metadata for creating dynamic surveys where questions appear based on previous answers.",
+  "description": "Represents a single question within a survey with support for multiple input types (text, choice, rating, scale, boolean). Includes validation rules, display ordering, and conditional logic for dynamic survey flows.",
   "properties": [
     {
       "name": "survey",

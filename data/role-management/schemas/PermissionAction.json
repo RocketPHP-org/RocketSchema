@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "PermissionAction",
-  "description": "Represents a standardized action that can be performed on resources within the system, serving as the atomic operation unit for permission definitions. Actions define what operations are possible (read, write, create, update, delete, execute, approve, etc.) and provide a controlled vocabulary for authorization rules. This entity enables consistent action naming across all resources, supports action metadata such as risk levels and audit requirements, and facilitates permission policy management. The entity serves as a reusable catalog of operations that can be applied to different resource types, ensuring consistency in authorization models across enterprise applications, APIs, and multi-tenant platforms.",
+  "description": "Represents a standardized action (read, write, create, update, delete, execute, approve) that can be performed on resources. Provides a controlled vocabulary for authorization rules with risk levels and audit requirements.",
   "properties": [
     {
       "name": "name",
@@ -50,13 +50,6 @@
       "example": false
     },
     {
-      "name": "icon",
-      "type": "string",
-      "mode": "stored",
-      "description": "Icon identifier for UI display",
-      "example": "eye"
-    },
-    {
       "name": "order",
       "type": "number",
       "mode": "stored",
@@ -73,7 +66,6 @@
       "riskLevel": "low",
       "requiresAudit": false,
       "isDestructive": false,
-      "icon": "eye",
       "order": 1
     },
     {
@@ -84,7 +76,6 @@
       "riskLevel": "medium",
       "requiresAudit": true,
       "isDestructive": false,
-      "icon": "plus",
       "order": 2
     },
     {
@@ -95,7 +86,6 @@
       "riskLevel": "medium",
       "requiresAudit": true,
       "isDestructive": true,
-      "icon": "edit",
       "order": 3
     },
     {
@@ -106,7 +96,6 @@
       "riskLevel": "high",
       "requiresAudit": true,
       "isDestructive": true,
-      "icon": "trash",
       "order": 4
     },
     {
@@ -117,7 +106,6 @@
       "riskLevel": "medium",
       "requiresAudit": true,
       "isDestructive": false,
-      "icon": "play",
       "order": 5
     },
     {
@@ -128,7 +116,6 @@
       "riskLevel": "high",
       "requiresAudit": true,
       "isDestructive": false,
-      "icon": "check-circle",
       "order": 6
     },
     {
@@ -139,7 +126,6 @@
       "riskLevel": "critical",
       "requiresAudit": true,
       "isDestructive": true,
-      "icon": "settings",
       "order": 7
     }
   ]

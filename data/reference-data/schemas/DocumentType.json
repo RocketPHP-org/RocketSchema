@@ -52,7 +52,7 @@
     {
       "@type": "DocumentType",
       "code": "QUOTE",
-      "label": "Quote / Estimate / Devis",
+      "label": "Quote",
       "description": "Proposal document with no legal value until accepted",
       "isAccountingDocument": false,
       "requiresSignature": false,
@@ -61,7 +61,7 @@
     {
       "@type": "DocumentType",
       "code": "ORDER",
-      "label": "Purchase Order / Bon de Commande",
+      "label": "Purchase Order",
       "description": "Commitment to purchase, legally binding when accepted",
       "isAccountingDocument": false,
       "requiresSignature": true,
@@ -70,7 +70,7 @@
     {
       "@type": "DocumentType",
       "code": "DELIVERY",
-      "label": "Delivery Note / Bon de Livraison",
+      "label": "Delivery Note",
       "description": "Proof of delivery, no pricing",
       "isAccountingDocument": false,
       "requiresSignature": true,
@@ -79,7 +79,7 @@
     {
       "@type": "DocumentType",
       "code": "INVOICE",
-      "label": "Invoice / Facture",
+      "label": "Invoice",
       "description": "Accounting and fiscal document requesting payment",
       "isAccountingDocument": true,
       "requiresSignature": false,
@@ -88,7 +88,7 @@
     {
       "@type": "DocumentType",
       "code": "CREDIT_NOTE",
-      "label": "Credit Note / Avoir",
+      "label": "Credit Note",
       "description": "Document to cancel or adjust an invoice",
       "isAccountingDocument": true,
       "requiresSignature": false,
@@ -97,7 +97,7 @@
     {
       "@type": "DocumentType",
       "code": "RECEIPT",
-      "label": "Receipt / Reçu",
+      "label": "Receipt",
       "description": "Proof of payment",
       "isAccountingDocument": true,
       "requiresSignature": false,

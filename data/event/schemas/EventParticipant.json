@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "EventParticipant",
-  "description": "Represents the participation relationship between a person and an event, tracking invitation status, response, attendance, and participation metadata. This junction entity enables detailed participant management for events, capturing whether invitations were sent, how participants responded (accepted, declined, tentative), whether they actually attended, check-in times, and reasons for absence. It supports RSVP workflows, attendance tracking, capacity management, reminder notifications, and participant-specific attributes such as role in the event (presenter, attendee, organizer). The entity enables scenarios such as requiring minimum attendees before confirming an event, tracking no-shows for billing purposes, sending targeted reminders to non-responders, and managing waitlists for capacity-limited events. It serves as the participant management layer for scheduling systems, event management platforms, and collaborative calendar applications across business meetings, webinars, conferences, appointments, and social events.",
+  "description": "Tracks a person's participation in an event including invitation delivery, RSVP response, and actual attendance. Supports role assignment, check-in/check-out times, and absence tracking.",
   "properties": [
     {
       "name": "event",
@@ -149,7 +149,7 @@
     {
       "@type": "EventParticipant",
       "event": {
-        "@type": "Meeting",
+        "@type": "Event",
         "title": "Q1 Planning Meeting"
       },
       "participant": {
@@ -170,7 +170,7 @@
     {
       "@type": "EventParticipant",
       "event": {
-        "@type": "Appointment",
+        "@type": "Event",
         "title": "Medical Consultation"
       },
       "participant": {
@@ -192,7 +192,7 @@
     {
       "@type": "EventParticipant",
       "event": {
-        "@type": "Meeting",
+        "@type": "Event",
         "title": "Team Standup"
       },
       "participant": {
@@ -212,7 +212,7 @@
     {
       "@type": "EventParticipant",
       "event": {
-        "@type": "Meeting",
+        "@type": "Event",
         "title": "Board Meeting"
       },
       "participant": {
@@ -233,7 +233,7 @@
     {
       "@type": "EventParticipant",
       "event": {
-        "@type": "Meeting",
+        "@type": "Event",
         "title": "Webinar: Product Launch"
       },
       "participant": {

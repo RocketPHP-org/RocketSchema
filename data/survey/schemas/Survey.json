@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "Survey",
-  "description": "Represents a survey or questionnaire that can be attached to any entity in the system via polymorphic reference (entity + entityId). Survey enables collecting structured feedback, assessments, evaluations, or data from users across any domain. It can be linked to Products for customer satisfaction, to Employees for performance reviews, to Events for attendee feedback, to Orders for post-purchase surveys, or to any custom entity. Surveys support multiple question types, conditional logic, and can be time-bounded with start and end dates. The entity is designed for customer feedback systems, employee engagement surveys, market research, quality assessments, compliance audits, and any scenario requiring structured data collection across all industries.",
+  "description": "Represents a survey or questionnaire that can be attached to any entity via polymorphic reference (entity + entityId). Supports structured data collection through questions, responses, and answers with configurable time boundaries and anonymity settings.",
   "properties": [
     {
       "name": "title",
