@@ -12,10 +12,16 @@
       "required": true
     },
     {
-      "name": "respondent",
+      "name": "respondentPerson",
       "type": "Person",
       "mode": "stored",
-      "description": "Person who submitted this response (null for anonymous surveys)"
+      "description": "Person who submitted this response (null for anonymous surveys or organization respondents)"
+    },
+    {
+      "name": "respondentOrganization",
+      "type": "Organization",
+      "mode": "stored",
+      "description": "Organization that submitted this response (for B2B surveys where the organization is the respondent)"
     },
     {
       "name": "submittedAt",
@@ -70,7 +76,7 @@
         "@type": "Survey",
         "title": "Customer Satisfaction Survey"
       },
-      "respondent": {
+      "respondentPerson": {
         "@type": "Person",
         "givenName": "Jean",
         "familyName": "Martin"
@@ -99,7 +105,7 @@
         "@type": "Survey",
         "title": "Vehicle Inspection Checklist"
       },
-      "respondent": {
+      "respondentPerson": {
         "@type": "Person",
         "givenName": "Pierre",
         "familyName": "Durand"
@@ -111,6 +117,20 @@
         "device": "mobile",
         "location": "Parking Lot A"
       }
+    },
+    {
+      "@type": "SurveyResponse",
+      "survey": {
+        "@type": "Survey",
+        "title": "Supplier Evaluation Survey"
+      },
+      "respondentOrganization": {
+        "@type": "Organization",
+        "name": "Acme Supplies Ltd"
+      },
+      "submittedAt": "2024-11-18T11:00:00Z",
+      "startedAt": "2024-11-18T10:45:00Z",
+      "isComplete": true
     }
   ]
 }

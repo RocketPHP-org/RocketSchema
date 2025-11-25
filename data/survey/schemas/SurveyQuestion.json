@@ -62,10 +62,22 @@
       "description": "Validation rules for the answer (min/max values, patterns, etc.)"
     },
     {
+      "name": "condition",
+      "type": "json",
+      "mode": "stored",
+      "description": "Conditional display rules determining when this question is shown based on previous answers",
+      "example": {
+        "questionOrder": 5,
+        "operator": "equals",
+        "value": false,
+        "action": "hide"
+      }
+    },
+    {
       "name": "metadata",
       "type": "json",
       "mode": "stored",
-      "description": "Additional question configuration including conditional logic"
+      "description": "Additional question configuration"
     },
     {
       "name": "answers",
@@ -135,6 +147,41 @@
       "type": "boolean",
       "required": true,
       "order": 5
+    },
+    {
+      "@type": "SurveyQuestion",
+      "survey": {
+        "@type": "Survey",
+        "title": "Vehicle Inspection Checklist"
+      },
+      "text": "Describe the brake light issue",
+      "type": "textarea",
+      "required": true,
+      "order": 6,
+      "helpText": "Please describe the malfunction in detail",
+      "condition": {
+        "questionOrder": 5,
+        "operator": "equals",
+        "value": false,
+        "action": "show"
+      }
+    },
+    {
+      "@type": "SurveyQuestion",
+      "survey": {
+        "@type": "Survey",
+        "title": "Customer Satisfaction Survey"
+      },
+      "text": "What could we improve?",
+      "type": "textarea",
+      "required": false,
+      "order": 3,
+      "condition": {
+        "questionOrder": 1,
+        "operator": "lessThan",
+        "value": 4,
+        "action": "show"
+      }
     }
   ]
 }
