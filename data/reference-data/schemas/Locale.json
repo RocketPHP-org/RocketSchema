@@ -1,0 +1,179 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Locale",
+  "description": "Represents a locale identifier following the BCP 47 standard (language tag), enabling proper internationalization and localization of user interfaces, content, and regional conventions. A locale combines language, country, and optional script/variant information (e.g., 'en-US', 'fr-FR', 'zh-Hans-CN') to define how text should be displayed, dates formatted, numbers presented, and content translated. This entity provides a standardized reference for locale identifiers, ensuring consistent localization across user preferences, tenant configurations, content management, and UI rendering. It supports locale metadata such as display names, language direction (LTR/RTL), number formats, and date conventions. The entity serves as the foundation for i18n/l10n systems, multi-language applications, regional content delivery, and culturally-aware user experiences across global SaaS platforms and international enterprises.",
+  "properties": [
+    {
+      "name": "code",
+      "type": "string",
+      "mode": "stored",
+      "description": "BCP 47 language tag (e.g., 'en-US', 'fr-FR', 'es-MX', 'zh-Hans-CN')",
+      "required": true,
+      "example": "en-US"
+    },
+    {
+      "name": "displayName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable display name for the locale",
+      "required": true,
+      "example": "English (United States)"
+    },
+    {
+      "name": "nativeName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Display name in the locale's own language",
+      "example": "English (United States)"
+    },
+    {
+      "name": "language",
+      "type": "Language",
+      "mode": "stored",
+      "description": "Reference to the base Language for this locale",
+      "required": true
+    },
+    {
+      "name": "country",
+      "type": "Country",
+      "mode": "stored",
+      "description": "Reference to the Country for regional variants (null for language-only locales)"
+    },
+    {
+      "name": "textDirection",
+      "type": "string",
+      "mode": "stored",
+      "description": "Text reading direction",
+      "required": true,
+      "enum": ["ltr", "rtl"],
+      "example": "ltr"
+    },
+    {
+      "name": "dateFormatPattern",
+      "type": "string",
+      "mode": "stored",
+      "description": "Common date format pattern for this locale",
+      "example": "MM/DD/YYYY"
+    },
+    {
+      "name": "timeFormatPattern",
+      "type": "string",
+      "mode": "stored",
+      "description": "Common time format pattern for this locale",
+      "example": "12h"
+    },
+    {
+      "name": "decimalSeparator",
+      "type": "string",
+      "mode": "stored",
+      "description": "Decimal separator character",
+      "example": "."
+    },
+    {
+      "name": "thousandsSeparator",
+      "type": "string",
+      "mode": "stored",
+      "description": "Thousands separator character",
+      "example": ","
+    },
+    {
+      "name": "firstDayOfWeek",
+      "type": "string",
+      "mode": "stored",
+      "description": "First day of the week for this locale",
+      "enum": ["sunday", "monday"],
+      "example": "sunday"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Locale",
+      "code": "en-US",
+      "displayName": "English (United States)",
+      "nativeName": "English (United States)",
+      "language": {
+        "@type": "Language",
+        "code": "en",
+        "name": "English"
+      },
+      "country": {
+        "@type": "Country",
+        "code": "US",
+        "name": "United States"
+      },
+      "textDirection": "ltr",
+      "dateFormatPattern": "MM/DD/YYYY",
+      "timeFormatPattern": "12h",
+      "decimalSeparator": ".",
+      "thousandsSeparator": ",",
+      "firstDayOfWeek": "sunday"
+    },
+    {
+      "@type": "Locale",
+      "code": "fr-FR",
+      "displayName": "French (France)",
+      "nativeName": "Français (France)",
+      "language": {
+        "@type": "Language",
+        "code": "fr",
+        "name": "French"
+      },
+      "country": {
+        "@type": "Country",
+        "code": "FR",
+        "name": "France"
+      },
+      "textDirection": "ltr",
+      "dateFormatPattern": "DD/MM/YYYY",
+      "timeFormatPattern": "24h",
+      "decimalSeparator": ",",
+      "thousandsSeparator": " ",
+      "firstDayOfWeek": "monday"
+    },
+    {
+      "@type": "Locale",
+      "code": "ar-SA",
+      "displayName": "Arabic (Saudi Arabia)",
+      "nativeName": "العربية (المملكة العربية السعودية)",
+      "language": {
+        "@type": "Language",
+        "code": "ar",
+        "name": "Arabic"
+      },
+      "country": {
+        "@type": "Country",
+        "code": "SA",
+        "name": "Saudi Arabia"
+      },
+      "textDirection": "rtl",
+      "dateFormatPattern": "DD/MM/YYYY",
+      "timeFormatPattern": "12h",
+      "decimalSeparator": ".",
+      "thousandsSeparator": ",",
+      "firstDayOfWeek": "sunday"
+    },
+    {
+      "@type": "Locale",
+      "code": "de-DE",
+      "displayName": "German (Germany)",
+      "nativeName": "Deutsch (Deutschland)",
+      "language": {
+        "@type": "Language",
+        "code": "de",
+        "name": "German"
+      },
+      "country": {
+        "@type": "Country",
+        "code": "DE",
+        "name": "Germany"
+      },
+      "textDirection": "ltr",
+      "dateFormatPattern": "DD.MM.YYYY",
+      "timeFormatPattern": "24h",
+      "decimalSeparator": ",",
+      "thousandsSeparator": ".",
+      "firstDayOfWeek": "monday"
+    }
+  ]
+}

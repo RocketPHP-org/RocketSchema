@@ -1,0 +1,123 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantAuthenticationConfig",
+  "description": "Authentication configuration and requirements for a tenant workspace, defining which authentication methods are allowed, whether multi-factor authentication is required, session management policies, and login restrictions. This entity enables tenant-specific authentication policies where different organizations can enforce different security standards based on their risk profile and compliance requirements. It supports multiple authentication methods (password, SSO, SAML, OIDC, magic links), mandatory 2FA enforcement, session timeout policies, and authentication method restrictions. The entity works in conjunction with TenantSSOProvider for SSO configurations and TenantPasswordPolicy for password requirements. It serves as the authentication policy layer for multi-tenant platforms, enabling flexible authentication strategies across healthcare (HIPAA), finance (PCI-DSS), government, and enterprise applications.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant this authentication configuration applies to",
+      "required": true
+    },
+    {
+      "name": "require2FA",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether two-factor authentication is mandatory for all users in this tenant",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "allowPasswordLogin",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether password-based login is allowed (some tenants may require SSO-only)",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "allowedAuthMethods",
+      "type": "string[]",
+      "mode": "stored",
+      "description": "Allowed authentication methods for this tenant",
+      "enum": ["password", "sso", "saml", "oidc", "oauth", "magic-link", "biometric"],
+      "example": ["password", "sso"]
+    },
+    {
+      "name": "sessionTimeoutSeconds",
+      "type": "number",
+      "mode": "stored",
+      "description": "Session timeout in seconds (user is logged out after this period of inactivity)",
+      "required": true,
+      "example": 3600
+    },
+    {
+      "name": "absoluteSessionTimeoutSeconds",
+      "type": "number",
+      "mode": "stored",
+      "description": "Absolute session timeout in seconds (user must re-authenticate after this period regardless of activity)",
+      "example": 28800
+    },
+    {
+      "name": "allowMultipleSessions",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether users can have multiple active sessions simultaneously",
+      "example": true
+    },
+    {
+      "name": "maxConcurrentSessions",
+      "type": "number",
+      "mode": "stored",
+      "description": "Maximum number of concurrent sessions per user (null for unlimited)",
+      "example": 3
+    },
+    {
+      "name": "requireEmailVerification",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether email verification is required for new user accounts",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "requirePhoneVerification",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether phone verification is required for new user accounts",
+      "example": false
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional authentication configuration metadata"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantAuthenticationConfig",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "require2FA": true,
+      "allowPasswordLogin": true,
+      "allowedAuthMethods": ["password", "sso", "saml"],
+      "sessionTimeoutSeconds": 3600,
+      "absoluteSessionTimeoutSeconds": 28800,
+      "allowMultipleSessions": true,
+      "maxConcurrentSessions": 5,
+      "requireEmailVerification": true,
+      "requirePhoneVerification": false
+    },
+    {
+      "@type": "TenantAuthenticationConfig",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "require2FA": false,
+      "allowPasswordLogin": true,
+      "allowedAuthMethods": ["password"],
+      "sessionTimeoutSeconds": 7200,
+      "allowMultipleSessions": true,
+      "requireEmailVerification": true,
+      "requirePhoneVerification": false
+    }
+  ]
+}

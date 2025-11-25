@@ -1,0 +1,136 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "SurveyResponse",
+  "description": "Represents a complete response submission to a survey by a respondent. SurveyResponse groups all individual answers from a single submission, tracking when it was submitted, by whom (unless anonymous), and completion status. It enables analyzing response patterns, calculating completion rates, and linking feedback to specific respondents when not anonymous. The entity supports partial submissions (started but not completed) and tracks submission metadata like device type or location if needed.",
+  "properties": [
+    {
+      "name": "survey",
+      "type": "Survey",
+      "mode": "stored",
+      "description": "Reference to the survey being responded to",
+      "required": true
+    },
+    {
+      "name": "respondentPerson",
+      "type": "Person",
+      "mode": "stored",
+      "description": "Person who submitted this response (null for anonymous surveys or organization respondents)"
+    },
+    {
+      "name": "respondentOrganization",
+      "type": "Organization",
+      "mode": "stored",
+      "description": "Organization that submitted this response (for B2B surveys where the organization is the respondent)"
+    },
+    {
+      "name": "submittedAt",
+      "type": "DateTime",
+      "mode": "stored",
+      "description": "Date and time when the response was submitted",
+      "required": true
+    },
+    {
+      "name": "startedAt",
+      "type": "DateTime",
+      "mode": "stored",
+      "description": "Date and time when the respondent started the survey"
+    },
+    {
+      "name": "isComplete",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether all required questions have been answered",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional response metadata (device, location, user agent, etc.)"
+    },
+    {
+      "name": "answers",
+      "type": "SurveyAnswer[]",
+      "mode": "calculated",
+      "description": "List of individual answers in this response"
+    },
+    {
+      "name": "answerCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of answers provided in this response"
+    },
+    {
+      "name": "completionTime",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Time taken to complete the survey in seconds (submittedAt - startedAt)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "SurveyResponse",
+      "survey": {
+        "@type": "Survey",
+        "title": "Customer Satisfaction Survey"
+      },
+      "respondentPerson": {
+        "@type": "Person",
+        "givenName": "Jean",
+        "familyName": "Martin"
+      },
+      "submittedAt": "2024-11-20T14:30:00Z",
+      "startedAt": "2024-11-20T14:25:00Z",
+      "isComplete": true
+    },
+    {
+      "@type": "SurveyResponse",
+      "survey": {
+        "@type": "Survey",
+        "title": "Employee Engagement Survey Q4 2024"
+      },
+      "submittedAt": "2024-10-15T09:45:00Z",
+      "startedAt": "2024-10-15T09:30:00Z",
+      "isComplete": true,
+      "metadata": {
+        "device": "desktop",
+        "browser": "Chrome"
+      }
+    },
+    {
+      "@type": "SurveyResponse",
+      "survey": {
+        "@type": "Survey",
+        "title": "Vehicle Inspection Checklist"
+      },
+      "respondentPerson": {
+        "@type": "Person",
+        "givenName": "Pierre",
+        "familyName": "Durand"
+      },
+      "submittedAt": "2024-11-25T07:15:00Z",
+      "startedAt": "2024-11-25T07:00:00Z",
+      "isComplete": true,
+      "metadata": {
+        "device": "mobile",
+        "location": "Parking Lot A"
+      }
+    },
+    {
+      "@type": "SurveyResponse",
+      "survey": {
+        "@type": "Survey",
+        "title": "Supplier Evaluation Survey"
+      },
+      "respondentOrganization": {
+        "@type": "Organization",
+        "name": "Acme Supplies Ltd"
+      },
+      "submittedAt": "2024-11-18T11:00:00Z",
+      "startedAt": "2024-11-18T10:45:00Z",
+      "isComplete": true
+    }
+  ]
+}

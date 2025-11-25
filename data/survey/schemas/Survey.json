@@ -1,0 +1,178 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Survey",
+  "description": "Represents a survey or questionnaire that can be attached to any entity in the system via polymorphic reference (entity + entityId). Survey enables collecting structured feedback, assessments, evaluations, or data from users across any domain. It can be linked to Products for customer satisfaction, to Employees for performance reviews, to Events for attendee feedback, to Orders for post-purchase surveys, or to any custom entity. Surveys support multiple question types, conditional logic, and can be time-bounded with start and end dates. The entity is designed for customer feedback systems, employee engagement surveys, market research, quality assessments, compliance audits, and any scenario requiring structured data collection across all industries.",
+  "properties": [
+    {
+      "name": "title",
+      "type": "string",
+      "mode": "stored",
+      "description": "Title of the survey displayed to respondents",
+      "required": true,
+      "example": "Customer Satisfaction Survey"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description explaining the purpose of the survey"
+    },
+    {
+      "name": "entity",
+      "type": "KernelModel",
+      "mode": "stored",
+      "description": "Reference to the entity type this survey is attached to",
+      "required": true
+    },
+    {
+      "name": "entityId",
+      "type": "string",
+      "mode": "stored",
+      "description": "Identifier of the specific entity record this survey is attached to",
+      "required": true,
+      "example": "order-2024-001"
+    },
+    {
+      "name": "startDate",
+      "type": "DateTime",
+      "mode": "stored",
+      "description": "Date when the survey becomes available for responses"
+    },
+    {
+      "name": "endDate",
+      "type": "DateTime",
+      "mode": "stored",
+      "description": "Date when the survey closes and no longer accepts responses"
+    },
+    {
+      "name": "isAnonymous",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether responses are collected anonymously without tracking respondent identity",
+      "example": false
+    },
+    {
+      "name": "allowMultipleResponses",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether the same respondent can submit multiple responses",
+      "example": false
+    },
+    {
+      "name": "owner",
+      "type": "Person",
+      "mode": "stored",
+      "description": "Person who created or owns this survey"
+    },
+    {
+      "name": "organization",
+      "type": "Organization",
+      "mode": "stored",
+      "description": "Organization that owns this survey"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional survey configuration and metadata"
+    },
+    {
+      "name": "questions",
+      "type": "SurveyQuestion[]",
+      "mode": "calculated",
+      "description": "List of questions in this survey"
+    },
+    {
+      "name": "responses",
+      "type": "SurveyResponse[]",
+      "mode": "calculated",
+      "description": "List of responses submitted for this survey"
+    },
+    {
+      "name": "questionCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of questions in this survey"
+    },
+    {
+      "name": "responseCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of responses received"
+    },
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the survey is currently open for responses (within date range)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Survey",
+      "title": "Customer Satisfaction Survey",
+      "description": "Help us improve by sharing your experience with your recent order",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Order"
+      },
+      "entityId": "order-2024-001",
+      "startDate": "2024-11-01T00:00:00Z",
+      "endDate": "2024-12-31T23:59:59Z",
+      "isAnonymous": false,
+      "allowMultipleResponses": false,
+      "owner": {
+        "@type": "Person",
+        "givenName": "Marie",
+        "familyName": "Dupont"
+      },
+      "organization": {
+        "@type": "Organization",
+        "name": "Acme Commerce"
+      }
+    },
+    {
+      "@type": "Survey",
+      "title": "Employee Engagement Survey Q4 2024",
+      "description": "Annual survey to measure employee satisfaction and engagement",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Organization"
+      },
+      "entityId": "org-acme-001",
+      "startDate": "2024-10-01T00:00:00Z",
+      "endDate": "2024-10-31T23:59:59Z",
+      "isAnonymous": true,
+      "allowMultipleResponses": false,
+      "organization": {
+        "@type": "Organization",
+        "name": "Acme Corporation"
+      }
+    },
+    {
+      "@type": "Survey",
+      "title": "Event Feedback",
+      "description": "Share your thoughts on the conference",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Event"
+      },
+      "entityId": "event-conf-2024",
+      "isAnonymous": false,
+      "allowMultipleResponses": false
+    },
+    {
+      "@type": "Survey",
+      "title": "Vehicle Inspection Checklist",
+      "description": "Pre-trip safety inspection form",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Vehicle"
+      },
+      "entityId": "veh-truck-042",
+      "isAnonymous": false,
+      "allowMultipleResponses": true
+    }
+  ]
+}

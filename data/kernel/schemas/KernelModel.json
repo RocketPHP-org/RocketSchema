@@ -1,0 +1,95 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "KernelModel",
+  "description": "Represents an entity definition registered in the solution, serving as a metadata registry for all available entities. KernelModel stores information about each entity schema including its name, module membership, properties, and relationships. This enables runtime introspection of the data model, dynamic UI generation, validation, and schema-driven development. Each KernelModel entry corresponds to one entity definition and tracks which module it belongs to. The entity powers schema-driven architectures where forms, APIs, and database schemas are generated dynamically from model definitions. It supports abstract entities that define shared properties inherited by concrete entities, enabling clean hierarchies without code duplication. KernelModel is essential for NoCode/LowCode platforms, API generators, GraphQL schema builders, and multi-tenant systems where each tenant may have customized entity structures. It enables schema evolution tracking, migration planning, and runtime validation across any industry vertical.",
+  "properties": [
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "calculated",
+      "description": "Unique name of the entity",
+      "required": true,
+      "example": "Document"
+    },
+    {
+      "name": "module",
+      "type": "KernelModule",
+      "mode": "calculated",
+      "description": "Module that this entity belongs to",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "calculated",
+      "description": "Description of the entity purpose and usage"
+    },
+    {
+      "name": "namespace",
+      "type": "string",
+      "mode": "calculated",
+      "description": "Fully qualified namespace or path for this entity within the solution",
+      "example": "dms.Document"
+    },
+    {
+      "name": "abstract",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this entity is abstract and cannot be instantiated directly",
+      "example": false
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "calculated",
+      "description": "Additional entity configuration and metadata"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "KernelModel",
+      "name": "BaseParty",
+      "module": {
+        "@type": "KernelModule",
+        "name": "core"
+      },
+      "description": "Abstract base for all party types (Person, Organization) defining shared properties",
+      "namespace": "core.BaseParty",
+      "abstract": true
+    },
+    {
+      "@type": "KernelModel",
+      "name": "Person",
+      "module": {
+        "@type": "KernelModule",
+        "name": "core"
+      },
+      "description": "Represents an individual human being with personal and contact information",
+      "namespace": "core.Person",
+      "abstract": false
+    },
+    {
+      "@type": "KernelModel",
+      "name": "Product",
+      "module": {
+        "@type": "KernelModule",
+        "name": "catalog"
+      },
+      "description": "Represents a sellable item in the product catalog",
+      "namespace": "catalog.Product",
+      "abstract": false
+    },
+    {
+      "@type": "KernelModel",
+      "name": "Invoice",
+      "module": {
+        "@type": "KernelModule",
+        "name": "billing"
+      },
+      "description": "Represents a billing document for goods or services rendered",
+      "namespace": "billing.Invoice",
+      "abstract": false
+    }
+  ]
+}

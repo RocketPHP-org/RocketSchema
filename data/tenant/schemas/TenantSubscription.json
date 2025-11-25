@@ -1,0 +1,321 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantSubscription",
+  "description": "Represents a subscription plan and billing arrangement for a tenant workspace in a multi-tenant SaaS platform. This entity manages the commercial relationship between the platform and tenant, tracking subscription tiers, billing cycles, payment status, usage quotas, and plan changes. It enables subscription lifecycle management including trials, upgrades, downgrades, cancellations, and renewals. The entity supports multiple pricing models (per-user, per-feature, usage-based, flat-rate), billing frequencies (monthly, annual, custom), and payment methods. It tracks subscription status, billing period boundaries, upcoming renewals, payment method details, and discount codes while enforcing plan-based feature access and usage limits defined in TenantSettings. The entity serves as the foundation for monetization, revenue recognition, and commercial operations in B2B SaaS platforms, enabling flexible pricing strategies and subscription management.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant that holds this subscription",
+      "required": true
+    },
+    {
+      "name": "plan",
+      "type": "SubscriptionPlan",
+      "mode": "stored",
+      "description": "Subscription plan tier that defines features, limits, and pricing for this subscription",
+      "required": true
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of the subscription",
+      "required": true,
+      "enum": ["trial", "active", "past-due", "cancelled", "suspended", "expired"],
+      "example": "active"
+    },
+    {
+      "name": "billingCycle",
+      "type": "string",
+      "mode": "stored",
+      "description": "Billing frequency for this subscription",
+      "required": true,
+      "enum": ["monthly", "quarterly", "annual", "biennial", "custom"],
+      "example": "annual"
+    },
+    {
+      "name": "price",
+      "type": "MonetaryAmount",
+      "mode": "stored",
+      "description": "Subscription price per billing cycle (combines amount and currency)",
+      "required": true
+    },
+    {
+      "name": "startedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the subscription started",
+      "required": true,
+      "example": "2024-01-01T00:00:00Z"
+    },
+    {
+      "name": "trialEndsAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the trial period ends (null if not a trial)",
+      "example": "2024-01-15T23:59:59Z"
+    },
+    {
+      "name": "currentPeriodStart",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Start date/time of the current billing period",
+      "required": true,
+      "example": "2024-11-01T00:00:00Z"
+    },
+    {
+      "name": "currentPeriodEnd",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "End date/time of the current billing period",
+      "required": true,
+      "example": "2024-12-01T00:00:00Z"
+    },
+    {
+      "name": "renewsAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the subscription renews",
+      "example": "2024-12-01T00:00:00Z"
+    },
+    {
+      "name": "cancelledAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the subscription was cancelled (null if not cancelled)"
+    },
+    {
+      "name": "cancelAtPeriodEnd",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether to cancel the subscription at the end of the current billing period",
+      "example": false
+    },
+    {
+      "name": "autoRenew",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether the subscription automatically renews",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "quantity",
+      "type": "number",
+      "mode": "stored",
+      "description": "Quantity or number of units (e.g., number of seats/users for per-user pricing)",
+      "example": 25
+    },
+    {
+      "name": "paymentMethod",
+      "type": "PaymentMethod",
+      "mode": "stored",
+      "description": "Payment method used for billing this subscription"
+    },
+    {
+      "name": "billingContact",
+      "type": "Person",
+      "mode": "stored",
+      "description": "Reference to the Person responsible for billing"
+    },
+    {
+      "name": "discountCode",
+      "type": "string",
+      "mode": "stored",
+      "description": "Applied discount or promo code",
+      "example": "LAUNCH2024"
+    },
+    {
+      "name": "discountPercentage",
+      "type": "number",
+      "mode": "stored",
+      "description": "Discount percentage applied to the subscription",
+      "example": 20
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "mode": "stored",
+      "description": "Internal notes about this subscription"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional subscription metadata (e.g., external payment provider IDs, custom fields)"
+    },
+    {
+      "name": "isTrial",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this subscription is currently in trial period"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this subscription is currently active and in good standing"
+    },
+    {
+      "name": "isPastDue",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this subscription has overdue payment"
+    },
+    {
+      "name": "daysUntilRenewal",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days until the subscription renews"
+    },
+    {
+      "name": "daysInTrial",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days remaining in trial period (null if not in trial)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantSubscription",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "plan": {
+        "@type": "SubscriptionPlan",
+        "name": "enterprise",
+        "label": "Enterprise Plan"
+      },
+      "status": "active",
+      "billingCycle": "annual",
+      "price": {
+        "@type": "MonetaryAmount",
+        "amount": 11999.99,
+        "currency": {
+          "@type": "Currency",
+          "code": "USD"
+        }
+      },
+      "startedAt": "2024-01-01T00:00:00Z",
+      "currentPeriodStart": "2024-01-01T00:00:00Z",
+      "currentPeriodEnd": "2025-01-01T00:00:00Z",
+      "renewsAt": "2025-01-01T00:00:00Z",
+      "autoRenew": true,
+      "quantity": 100,
+      "paymentMethod": {
+        "@type": "PaymentMethod",
+        "type": "credit-card",
+        "last4": "4242",
+        "brand": "Visa"
+      },
+      "billingContact": {
+        "@type": "Person",
+        "givenName": "John",
+        "familyName": "Doe"
+      }
+    },
+    {
+      "@type": "TenantSubscription",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "plan": {
+        "@type": "SubscriptionPlan",
+        "name": "starter",
+        "label": "Starter Plan"
+      },
+      "status": "trial",
+      "billingCycle": "monthly",
+      "price": {
+        "@type": "MonetaryAmount",
+        "amount": 49.99,
+        "currency": {
+          "@type": "Currency",
+          "code": "USD"
+        }
+      },
+      "startedAt": "2024-11-15T10:00:00Z",
+      "trialEndsAt": "2024-11-29T23:59:59Z",
+      "currentPeriodStart": "2024-11-15T10:00:00Z",
+      "currentPeriodEnd": "2024-11-29T23:59:59Z",
+      "autoRenew": false,
+      "quantity": 5
+    },
+    {
+      "@type": "TenantSubscription",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "small-biz",
+        "name": "Small Business Co"
+      },
+      "plan": {
+        "@type": "SubscriptionPlan",
+        "name": "professional",
+        "label": "Professional Plan"
+      },
+      "status": "past-due",
+      "billingCycle": "monthly",
+      "price": {
+        "@type": "MonetaryAmount",
+        "amount": 199.99,
+        "currency": {
+          "@type": "Currency",
+          "code": "EUR"
+        }
+      },
+      "startedAt": "2024-06-01T00:00:00Z",
+      "currentPeriodStart": "2024-11-01T00:00:00Z",
+      "currentPeriodEnd": "2024-12-01T00:00:00Z",
+      "renewsAt": "2024-12-01T00:00:00Z",
+      "autoRenew": true,
+      "quantity": 15,
+      "paymentMethod": {
+        "@type": "PaymentMethod",
+        "type": "credit-card",
+        "last4": "1234",
+        "brand": "Mastercard"
+      }
+    },
+    {
+      "@type": "TenantSubscription",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "consulting-partners",
+        "name": "Consulting Partners LLC"
+      },
+      "plan": {
+        "@type": "SubscriptionPlan",
+        "name": "professional",
+        "label": "Professional Plan"
+      },
+      "status": "cancelled",
+      "billingCycle": "annual",
+      "price": {
+        "@type": "MonetaryAmount",
+        "amount": 1999.99,
+        "currency": {
+          "@type": "Currency",
+          "code": "USD"
+        }
+      },
+      "startedAt": "2023-01-01T00:00:00Z",
+      "currentPeriodStart": "2024-01-01T00:00:00Z",
+      "currentPeriodEnd": "2025-01-01T00:00:00Z",
+      "cancelledAt": "2024-10-15T14:30:00Z",
+      "cancelAtPeriodEnd": true,
+      "autoRenew": false,
+      "quantity": 50,
+      "paymentMethod": {
+        "@type": "PaymentMethod",
+        "type": "invoice"
+      }
+    }
+  ]
+}

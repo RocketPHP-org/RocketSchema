@@ -1,0 +1,115 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "AccessDecisionStrategy",
+  "description": "Represents a strategy for combining multiple access control voters to make final authorization decisions in a multi-voter access control system. This entity defines how individual voter decisions (allow, deny, abstain) are aggregated into a final access decision, similar to Symfony's AccessDecisionManager or Spring Security's AccessDecisionVoter pattern. Strategies include affirmative (allow if any voter allows), consensus (allow if majority allows), unanimous (allow only if all voters allow), and custom decision logic. The entity enables sophisticated access control scenarios where multiple factors (user permissions, resource ownership, time restrictions, IP location, business rules) are evaluated independently by voters and then combined according to the strategy. It supports use cases such as requiring both role-based permission AND resource ownership, allowing access during business hours OR from whitelisted IPs, and implementing defense-in-depth security through multiple independent checks.",
+  "properties": [
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique identifier for the strategy",
+      "required": true,
+      "example": "affirmative"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable display name for the strategy",
+      "required": true,
+      "example": "Affirmative (Allow if Any Allows)"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed explanation of how this strategy combines voter decisions",
+      "example": "Grants access if at least one voter votes to allow access. Voters that abstain are ignored."
+    },
+    {
+      "name": "strategy",
+      "type": "string",
+      "mode": "stored",
+      "description": "The decision-making strategy type",
+      "required": true,
+      "enum": ["affirmative", "consensus", "unanimous", "deny-unless-allow", "allow-unless-deny", "priority", "custom"],
+      "example": "affirmative"
+    },
+    {
+      "name": "allowOnTie",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "For consensus strategy: whether to allow access when votes are tied (equal allow and deny votes)",
+      "example": false
+    },
+    {
+      "name": "allowOnAbstain",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether to allow access when all voters abstain (no definitive decision)",
+      "example": false
+    },
+    {
+      "name": "isDefault",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is the default strategy used when no specific strategy is configured",
+      "example": true
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional strategy configuration (custom logic rules, priority ordering, etc.)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "AccessDecisionStrategy",
+      "name": "affirmative",
+      "label": "Affirmative (Allow if Any Allows)",
+      "description": "Grants access if at least one voter votes to allow. Denies if all voters deny or abstain.",
+      "strategy": "affirmative",
+      "allowOnAbstain": false,
+      "isDefault": true
+    },
+    {
+      "@type": "AccessDecisionStrategy",
+      "name": "unanimous",
+      "label": "Unanimous (Allow Only if All Allow)",
+      "description": "Grants access only if all voters vote to allow. Denies if any voter denies or all abstain.",
+      "strategy": "unanimous",
+      "allowOnAbstain": false,
+      "isDefault": false
+    },
+    {
+      "@type": "AccessDecisionStrategy",
+      "name": "consensus",
+      "label": "Consensus (Allow if Majority Allows)",
+      "description": "Grants access if majority of voters allow. Uses allowOnTie to break ties.",
+      "strategy": "consensus",
+      "allowOnTie": false,
+      "allowOnAbstain": false,
+      "isDefault": false
+    },
+    {
+      "@type": "AccessDecisionStrategy",
+      "name": "deny-unless-allow",
+      "label": "Deny Unless Allow (Default Deny)",
+      "description": "Denies access by default unless at least one voter explicitly allows. Most secure strategy.",
+      "strategy": "deny-unless-allow",
+      "allowOnAbstain": false,
+      "isDefault": false
+    },
+    {
+      "@type": "AccessDecisionStrategy",
+      "name": "allow-unless-deny",
+      "label": "Allow Unless Deny (Default Allow)",
+      "description": "Allows access by default unless at least one voter explicitly denies. Least restrictive strategy.",
+      "strategy": "allow-unless-deny",
+      "allowOnAbstain": true,
+      "isDefault": false
+    }
+  ]
+}

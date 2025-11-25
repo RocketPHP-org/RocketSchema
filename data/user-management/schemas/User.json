@@ -2,175 +2,215 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "User",
-  "description": "Represents a user account that provides authenticated access to a system or application. A User is the fundamental entity that uniquely identifies any individual or service account with access privileges, distinct from Person which represents human identity. User accounts exist across virtually all software systems - from enterprise applications to public websites, from healthcare portals to educational platforms. The entity captures core authentication identifiers (username, email) and system-level preferences (locale, timezone) that control the user's interaction experience. Each User may reference a Person entity for biographical data, separating system access from personal identity. Users progress through a standard lifecycle: registration, email verification, activation, and potential suspension or deactivation. The account status and timestamps track this lifecycle without storing sensitive credentials, which belong in separate authentication entities. User serves as the central reference point for relationships to sessions, permissions, roles, activities, preferences, and notifications. By maintaining a clean separation between system access (User) and personal identity (Person), the model supports scenarios where one person has multiple user accounts or where service accounts exist without a corresponding person.",
+  "description": "Represents a recognized actor identity within a system, enabling secure access, personalized experiences, and activity tracking across different contexts and applications. A User entity separates the concept of system identity (authentication, authorization, preferences) from personal identity (Person entity). Users can represent individuals accessing business applications, administrative systems, customer portals, or API clients. The entity supports multiple authentication methods (via PasswordCredential and TwoFactorConfig), fine-grained permission-based authorization (via UserPermission), account lifecycle management, security policies, and preference management. Permissions are assigned directly to users through the UserPermission junction entity, enabling attribute-based access control (ABAC) with contextual constraints and temporal validity. The entity serves as the foundation for identity and access management across healthcare, enterprise, e-commerce, government, and SaaS platforms while maintaining separation from the underlying Person or Organization that the user represents.",
   "properties": [
     {
       "name": "username",
       "type": "string",
       "mode": "stored",
-      "description": "Unique username for login, cannot be changed once set",
+      "description": "Unique username for authentication - immutable identifier used for login",
       "required": true,
-      "unique": true,
       "example": "john.doe"
     },
     {
-      "name": "email",
+      "name": "status",
       "type": "string",
       "mode": "stored",
-      "description": "Primary email address used for account recovery and notifications",
+      "description": "Current status of the user account - active: can login and use the system, inactive: temporarily disabled, suspended: administratively blocked, locked: security lockout, pending-verification: awaiting email/phone verification",
       "required": true,
-      "unique": true,
-      "format": "email",
-      "example": "john.doe@example.com"
+      "enum": ["active", "inactive", "suspended", "locked", "pending-verification"],
+      "example": "active"
     },
     {
-      "name": "emailVerified",
-      "type": "boolean",
-      "mode": "computed",
-      "description": "Whether the email address has been verified, computed from emailVerifiedAt being non-null",
-      "computation": "emailVerifiedAt != null"
-    },
-    {
-      "name": "emailVerifiedAt",
-      "type": "DateTime",
+      "name": "lockedUntil",
+      "type": "datetime",
       "mode": "stored",
-      "description": "Timestamp when the email was verified through confirmation link or other verification mechanism",
-      "nullable": true
+      "description": "Date/time until which the account is locked (for temporary locks)",
+      "example": "2024-01-16T10:30:00Z"
     },
     {
       "name": "person",
       "type": "Person",
       "mode": "stored",
-      "description": "Reference to personal information (name, date of birth, address, etc.) when the user represents a human individual",
-      "nullable": true
+      "description": "Reference to the Person entity - use Person.telecoms for email/phone, Person.givenName/familyName for display name"
     },
     {
-      "name": "status",
-      "type": "string",
-      "mode": "enum",
-      "description": "Current status of the user account in its lifecycle",
-      "enum": [
-        "active",
-        "inactive",
-        "suspended",
-        "locked",
-        "pending"
-      ],
-      "default": "pending",
-      "example": "active"
-    },
-    {
-      "name": "statusReason",
-      "type": "string",
+      "name": "preferences",
+      "type": "json",
       "mode": "stored",
-      "description": "Human-readable explanation for the current status, particularly useful for suspended or locked accounts",
-      "nullable": true
+      "description": "User interface preferences (theme, language, timezone, notifications, etc.)",
+      "example": {
+        "theme": "dark",
+        "locale": "fr-FR",
+        "timezone": "Europe/Paris",
+        "notifications": {
+          "email": true,
+          "push": false
+        }
+      }
     },
     {
-      "name": "statusChangedAt",
-      "type": "DateTime",
+      "name": "metadata",
+      "type": "json",
       "mode": "stored",
-      "description": "When the status was last changed, may be null for accounts that have never changed status",
-      "nullable": true
+      "description": "Additional custom metadata for application-specific user data (e.g., onboarding progress, feature flags, user settings)"
     },
     {
-      "name": "locale",
-      "type": "string",
-      "mode": "stored",
-      "description": "User's preferred language and region for UI display, using standard locale codes",
-      "default": "en-US",
-      "example": "fr-FR"
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the user account is currently active and can login"
     },
     {
-      "name": "timezone",
-      "type": "string",
-      "mode": "stored",
-      "description": "User's timezone for displaying dates and scheduling, using IANA timezone database names",
-      "default": "UTC",
-      "example": "Europe/Paris"
+      "name": "isLocked",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the user account is currently locked"
     },
     {
-      "name": "registeredAt",
-      "type": "DateTime",
-      "mode": "stored",
-      "description": "When the user account was first created in the system",
-      "required": true
+      "name": "hasPasswordCredential",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the user has a password credential configured (some users may only use SSO or other auth methods)"
     },
     {
-      "name": "registrationSource",
-      "type": "string",
-      "mode": "enum",
-      "description": "The channel or method through which the user account was created",
-      "enum": [
-        "web",
-        "mobile",
-        "api",
-        "admin",
-        "import",
-        "social"
-      ],
-      "example": "web"
+      "name": "hasTwoFactor",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the user has at least one active two-factor authentication method configured"
     },
     {
-      "name": "activatedAt",
-      "type": "DateTime",
-      "mode": "stored",
-      "description": "When the account was activated and became usable, typically after email verification or admin approval",
-      "nullable": true
+      "name": "activePermissionsCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of active permissions currently granted to this user (via UserPermission)"
     },
     {
-      "name": "deactivatedAt",
-      "type": "DateTime",
-      "mode": "stored",
-      "description": "When the account was deactivated, either by user request or administrative action",
-      "nullable": true
+      "name": "tenantsCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of tenants this user is a member of (via TenantUser)"
+    },
+    {
+      "name": "primaryTenant",
+      "type": "Tenant",
+      "mode": "calculated",
+      "description": "The user's primary/default tenant workspace (from TenantUser where isPrimary = true)"
     }
   ],
   "examples": [
     {
       "@type": "User",
-      "username": "sarah.johnson",
-      "email": "sarah.johnson@techcorp.com",
-      "emailVerifiedAt": "2024-01-15T10:30:00Z",
+      "username": "john.doe",
+      "person": {
+        "@type": "Person",
+        "givenName": "John",
+        "familyName": "Doe",
+        "telecoms": [
+          {
+            "@type": "ContactPoint",
+            "system": "email",
+            "value": "john.doe@example.com",
+            "use": "work"
+          },
+          {
+            "@type": "ContactPoint",
+            "system": "phone",
+            "value": "+1-555-0100",
+            "use": "mobile"
+          }
+        ]
+      },
       "status": "active",
-      "statusReason": null,
-      "statusChangedAt": "2024-01-15T10:30:00Z",
-      "locale": "en-US",
-      "timezone": "America/Los_Angeles",
-      "registeredAt": "2024-01-15T09:00:00Z",
-      "registrationSource": "web",
-      "activatedAt": "2024-01-15T10:30:00Z",
-      "deactivatedAt": null
+      "preferences": {
+        "theme": "dark",
+        "locale": "en-US",
+        "timezone": "America/New_York"
+      }
     },
     {
       "@type": "User",
-      "username": "admin.system",
-      "email": "admin@company.com",
-      "emailVerifiedAt": "2023-06-01T08:00:00Z",
+      "username": "jane.smith",
+      "person": {
+        "@type": "Person",
+        "givenName": "Jane",
+        "familyName": "Smith",
+        "telecoms": [
+          {
+            "@type": "ContactPoint",
+            "system": "email",
+            "value": "jane.smith@example.com",
+            "use": "work"
+          }
+        ]
+      },
+      "status": "active",
+      "preferences": {
+        "locale": "fr-FR",
+        "timezone": "Europe/Paris",
+        "notifications": {
+          "email": true,
+          "push": false
+        }
+      }
+    },
+    {
+      "@type": "User",
+      "username": "bob.wilson",
+      "person": {
+        "@type": "Person",
+        "givenName": "Bob",
+        "familyName": "Wilson",
+        "telecoms": [
+          {
+            "@type": "ContactPoint",
+            "system": "email",
+            "value": "bob.wilson@example.com",
+            "use": "work"
+          }
+        ]
+      },
+      "status": "pending-verification",
+      "preferences": {
+        "locale": "en-US",
+        "timezone": "America/Los_Angeles"
+      }
+    },
+    {
+      "@type": "User",
+      "username": "alice.brown",
+      "person": {
+        "@type": "Person",
+        "givenName": "Alice",
+        "familyName": "Brown",
+        "telecoms": [
+          {
+            "@type": "ContactPoint",
+            "system": "email",
+            "value": "alice.brown@example.com",
+            "use": "work"
+          }
+        ]
+      },
       "status": "locked",
-      "statusReason": "Too many failed login attempts from unknown location",
-      "statusChangedAt": "2024-03-15T14:22:00Z",
-      "locale": "en-GB",
-      "timezone": "Europe/London",
-      "registeredAt": "2023-06-01T08:00:00Z",
-      "registrationSource": "admin",
-      "activatedAt": "2023-06-01T08:00:00Z",
-      "deactivatedAt": null
+      "lockedUntil": "2024-11-23T10:00:00Z",
+      "preferences": {
+        "locale": "ja-JP",
+        "timezone": "Asia/Tokyo"
+      },
+      "metadata": {
+        "lockReason": "Multiple failed login attempts",
+        "lastFailedLoginAttempt": "2024-11-22T23:58:00Z"
+      }
     },
     {
       "@type": "User",
-      "username": "maria.garcia",
-      "email": "maria.garcia@university.edu",
-      "emailVerifiedAt": null,
-      "status": "pending",
-      "statusReason": "Awaiting email verification",
-      "statusChangedAt": null,
-      "locale": "es-ES",
-      "timezone": "Europe/Madrid",
-      "registeredAt": "2024-03-20T16:45:00Z",
-      "registrationSource": "mobile",
-      "activatedAt": null,
-      "deactivatedAt": null
+      "username": "api.client.1",
+      "status": "active",
+      "metadata": {
+        "clientType": "service-account",
+        "apiKeyId": "key_abc123"
+      }
     }
   ]
 }

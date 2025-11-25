@@ -1,0 +1,125 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Tenant",
+  "description": "Represents an isolated organizational workspace in a multi-tenant system, providing complete data segregation and independent configuration for each customer or client organization. A Tenant is the foundational unit for multi-tenancy, ensuring that users, data, permissions, and settings for one tenant are completely isolated from others. Tenants enable SaaS platforms to serve multiple customers from a single application instance while maintaining security boundaries, customization capabilities, and billing independence. Each tenant can have its own branding, authentication rules, feature configurations, subscription plans, and user management. The entity supports hierarchical tenants (parent-child relationships), tenant lifecycle management (trial, active, suspended), and serves as the anchor point for all tenant-scoped data across B2B SaaS platforms, enterprise applications, and multi-organization systems.",
+  "properties": [
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "stored",
+      "description": "Display name of the tenant",
+      "required": true,
+      "example": "ACME Corporation"
+    },
+    {
+      "name": "slug",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL-friendly unique identifier for the tenant (used in subdomains, URLs, etc.)",
+      "required": true,
+      "example": "acme-corp"
+    },
+    {
+      "name": "organization",
+      "type": "Organization",
+      "mode": "stored",
+      "description": "Reference to the Organization entity representing the business entity behind this tenant (optional - some tenants may not have a formal organization)"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current operational status of the tenant",
+      "required": true,
+      "enum": ["trial", "active", "suspended", "cancelled", "expired"],
+      "example": "active"
+    },
+    {
+      "name": "parentTenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Parent tenant for hierarchical multi-tenancy (enables sub-tenants, franchises, departments)"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "mode": "stored",
+      "description": "Type or tier of tenant",
+      "enum": ["enterprise", "business", "team", "individual", "sandbox"],
+      "example": "business"
+    },
+    {
+      "name": "accessDecisionStrategy",
+      "type": "AccessDecisionStrategy",
+      "mode": "stored",
+      "description": "Strategy for combining voter decisions to make final access control decisions for this tenant (defaults to platform default if not specified)"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional tenant-specific metadata and custom fields"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this tenant is currently active and operational"
+    },
+    {
+      "name": "isTrial",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this tenant is in trial status"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Tenant",
+      "name": "ACME Corporation",
+      "slug": "acme-corp",
+      "organization": {
+        "@type": "Organization",
+        "name": "ACME Corporation",
+        "legalName": "ACME Corporation Inc."
+      },
+      "status": "active",
+      "type": "enterprise"
+    },
+    {
+      "@type": "Tenant",
+      "name": "TechStart Inc",
+      "slug": "techstart",
+      "status": "trial",
+      "type": "business"
+    },
+    {
+      "@type": "Tenant",
+      "name": "ACME - Marketing Division",
+      "slug": "acme-marketing",
+      "parentTenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "status": "active",
+      "type": "team",
+      "metadata": {
+        "division": "Marketing",
+        "region": "EMEA"
+      }
+    },
+    {
+      "@type": "Tenant",
+      "name": "John Doe Sandbox",
+      "slug": "john-sandbox",
+      "status": "active",
+      "type": "sandbox",
+      "metadata": {
+        "purpose": "development",
+        "expiresAfterDays": 30
+      }
+    }
+  ]
+}

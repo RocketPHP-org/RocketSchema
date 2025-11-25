@@ -1,0 +1,125 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Event",
+  "description": "Represents the base abstract entity for temporal occurrences or happenings, serving as the universal foundation for all time-bound events across domains. This is an abstract base entity that MUST be extended by concrete event types (Appointment, Meeting, Delivery, Shift, etc.) which add a Period field to define when the event occurs. Event provides common properties for all temporal occurrences including title, description, status, location, organizer, and participants. Concrete event types extending this entity must include a Period property to define their temporal boundaries (start and end times). This pattern enables scheduling, calendar integration, timeline visualization, conflict detection, and temporal queries across healthcare appointments, business meetings, logistics deliveries, maintenance schedules, and any time-based activity. The entity serves as the extensible foundation for event management and temporal data modeling across all industries and domains.",
+  "properties": [
+    {
+      "name": "period",
+      "type": "Period",
+      "mode": "stored",
+      "description": "Temporal boundaries (start and end) defining when this event occurs."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "mode": "stored",
+      "description": "Title or name of the event",
+      "required": true,
+      "example": "Team Planning Meeting"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of the event",
+      "example": "Quarterly planning session for Q1 2025 objectives and key results"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current status of the event",
+      "required": true,
+      "enum": ["scheduled", "confirmed", "in-progress", "completed", "cancelled", "no-show"],
+      "example": "scheduled"
+    },
+    {
+      "name": "cancellationReason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason why the event was cancelled (if status is cancelled)",
+      "example": "Insufficient number of participants"
+    },
+    {
+      "name": "nonOccurrenceReason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason why the event did not occur (for no-shows or other non-completion reasons)",
+      "example": "All participants failed to attend"
+    },
+    {
+      "name": "location",
+      "type": "Location",
+      "mode": "stored",
+      "description": "Reference to the Location where this event takes place (physical or virtual)"
+    },
+    {
+      "name": "organizer",
+      "type": "Person",
+      "mode": "stored",
+      "description": "Reference to the Person organizing or responsible for this event"
+    },
+    {
+      "name": "participants",
+      "type": "EventParticipant[]",
+      "mode": "stored",
+      "description": "List of participants with their invitation, response, and attendance status"
+    },
+    {
+      "name": "isAllDay",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is an all-day event (ignores specific times)",
+      "example": false
+    },
+    {
+      "name": "timezone",
+      "type": "Timezone",
+      "mode": "stored",
+      "description": "Timezone for this event (reference to Timezone entity)"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional event-specific metadata and custom fields"
+    },
+    {
+      "name": "isCancelled",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the event was cancelled (status is cancelled)"
+    },
+    {
+      "name": "isCompleted",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the event was completed (status is completed)"
+    },
+    {
+      "name": "participantsCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Total number of participants invited to the event"
+    },
+    {
+      "name": "acceptedCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of participants who accepted the invitation"
+    },
+    {
+      "name": "attendedCount",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of participants who actually attended"
+    },
+    {
+      "name": "attendanceRate",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Percentage of accepted participants who actually attended (attendedCount / acceptedCount * 100)"
+    }
+  ]
+}

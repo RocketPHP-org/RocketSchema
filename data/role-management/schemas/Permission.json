@@ -1,0 +1,230 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Permission",
+  "description": "Represents a granular authorization rule that grants the ability to perform a specific action on a specific entity or resource within the system. Permissions are the atomic units of access control, typically following patterns like 'entity.action' (e.g., 'users.read', 'invoices.write', 'reports.delete'). This entity supports both entity-level permissions (applies to all instances of an entity type) and instance-level permissions (applies to a specific entity instance via entityId). It enables fine-grained access control, supports attribute-based access control (ABAC), row-level security, and can be assigned directly to users. Permissions serve as the foundation for authorization policies across enterprise applications, APIs, multi-tenant SaaS platforms, and complex business systems.",
+  "properties": [
+    {
+      "name": "entity",
+      "type": "KernelModel",
+      "mode": "stored",
+      "description": "Reference to the entity type this permission applies to",
+      "required": true
+    },
+    {
+      "name": "entityId",
+      "type": "string",
+      "mode": "stored",
+      "description": "Optional specific entity instance ID for row-level permissions (null for entity-level permissions that apply to all instances)",
+      "example": "user_123"
+    },
+    {
+      "name": "action",
+      "type": "PermissionAction",
+      "mode": "stored",
+      "description": "The action that can be performed on the entity (reference to PermissionAction entity)",
+      "required": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "calculated",
+      "description": "Computed unique identifier in 'entity.action.name' format (e.g., 'users.read', 'invoices.approve') or 'entity.entityId.action.name' for instance-level permissions",
+      "formula": "IF(entityId, CONCAT(entity, '.', entityId, '.', action.name), CONCAT(entity, '.', action.name))"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable display name for the permission",
+      "required": true,
+      "example": "Read Users"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of what this permission allows",
+      "example": "Allows reading user information including profiles and contact details"
+    },
+    {
+      "name": "scope",
+      "type": "string",
+      "mode": "stored",
+      "description": "Scope or context where this permission applies",
+      "enum": ["global", "organization", "department", "team", "own"],
+      "example": "organization"
+    },
+    {
+      "name": "conditions",
+      "type": "json",
+      "mode": "stored",
+      "description": "Optional conditions or constraints for this permission (e.g., time-based, attribute-based rules)"
+    },
+    {
+      "name": "isSystem",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is a system-defined permission that cannot be modified or deleted",
+      "example": true
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this permission is currently active and can be used. When a permission is inactive, all RolePermission grants for this permission become effectively inactive regardless of their individual isActive calculated state, implementing cascade deactivation for security purposes.",
+      "example": true
+    },
+    {
+      "name": "category",
+      "type": "PermissionCategory",
+      "mode": "stored",
+      "description": "Category for organizing and grouping related permissions (reference to PermissionCategory entity)"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional metadata for permission configuration"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Permission",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "User"
+      },
+      "action": {
+        "@type": "PermissionAction",
+        "name": "read",
+        "label": "Read"
+      },
+      "label": "Read Users",
+      "description": "View user profiles and information",
+      "scope": "organization",
+      "isSystem": true,
+      "isActive": true,
+      "category": {
+        "@type": "PermissionCategory",
+        "name": "user-management",
+        "label": "User Management"
+      }
+    },
+    {
+      "@type": "Permission",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "User"
+      },
+      "action": {
+        "@type": "PermissionAction",
+        "name": "update",
+        "label": "Update"
+      },
+      "label": "Update Users",
+      "description": "Modify existing user accounts",
+      "scope": "organization",
+      "isSystem": true,
+      "isActive": true,
+      "category": {
+        "@type": "PermissionCategory",
+        "name": "user-management",
+        "label": "User Management"
+      }
+    },
+    {
+      "@type": "Permission",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Invoice"
+      },
+      "action": {
+        "@type": "PermissionAction",
+        "name": "approve",
+        "label": "Approve"
+      },
+      "label": "Approve Invoices",
+      "description": "Approve invoices for payment",
+      "scope": "organization",
+      "conditions": {
+        "maxAmount": 10000,
+        "requiresSecondApprover": false
+      },
+      "isSystem": false,
+      "isActive": true,
+      "category": {
+        "@type": "PermissionCategory",
+        "name": "financial",
+        "label": "Financial Operations"
+      }
+    },
+    {
+      "@type": "Permission",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Report"
+      },
+      "action": {
+        "@type": "PermissionAction",
+        "name": "read",
+        "label": "Read"
+      },
+      "label": "View Reports",
+      "description": "Access and view business reports",
+      "scope": "department",
+      "isSystem": true,
+      "isActive": true,
+      "category": {
+        "@type": "PermissionCategory",
+        "name": "analytics",
+        "label": "Data Analytics"
+      }
+    },
+    {
+      "@type": "Permission",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Profile"
+      },
+      "action": {
+        "@type": "PermissionAction",
+        "name": "update",
+        "label": "Update"
+      },
+      "label": "Update Own Profile",
+      "description": "Update own user profile information",
+      "scope": "own",
+      "isSystem": true,
+      "isActive": true,
+      "category": {
+        "@type": "PermissionCategory",
+        "name": "user-management",
+        "label": "User Management"
+      }
+    },
+    {
+      "@type": "Permission",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Invoice"
+      },
+      "entityId": "invoice_12345",
+      "action": {
+        "@type": "PermissionAction",
+        "name": "approve",
+        "label": "Approve"
+      },
+      "label": "Approve Specific Invoice",
+      "description": "Permission to approve a specific invoice (row-level security)",
+      "scope": "own",
+      "isSystem": false,
+      "isActive": true,
+      "category": {
+        "@type": "PermissionCategory",
+        "name": "financial",
+        "label": "Financial Operations"
+      }
+    }
+  ]
+}

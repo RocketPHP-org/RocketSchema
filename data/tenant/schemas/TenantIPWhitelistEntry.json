@@ -1,0 +1,139 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantIPWhitelistEntry",
+  "description": "IP address or CIDR block that is allowed to access a tenant workspace, enabling network-based access control and security restrictions. This entity supports IP-based security policies where tenants can restrict access to specific networks, offices, VPNs, or cloud infrastructure. It enables scenarios such as office-only access, VPN-required access, contractor temporary access, and geographic restrictions. Each entry can have labels for identification, expiration dates for temporary access, and enable/disable toggles for quick access control without deletion. The entity supports both individual IP addresses and CIDR notation for network ranges, enabling flexible network security policies. It serves as the network access control layer for multi-tenant platforms, supporting zero-trust architectures, compliance requirements (PCI-DSS network segmentation), and enterprise security policies.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant this IP whitelist entry applies to",
+      "required": true
+    },
+    {
+      "name": "cidrBlock",
+      "type": "string",
+      "mode": "stored",
+      "description": "IP address or CIDR block notation (e.g., '192.168.1.0/24' for range or '203.0.113.42' for single IP)",
+      "required": true,
+      "example": "192.168.1.0/24"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable label describing this IP entry",
+      "required": true,
+      "example": "Main Office Network"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Additional details about this IP whitelist entry",
+      "example": "Corporate office network in New York"
+    },
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this whitelist entry is currently active",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "expiresAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this whitelist entry expires (null for permanent access)",
+      "example": "2025-06-30T23:59:59Z"
+    },
+    {
+      "name": "addedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this entry was added",
+      "required": true,
+      "example": "2024-01-15T10:00:00Z"
+    },
+    {
+      "name": "addedBy",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who added this IP whitelist entry"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional metadata (e.g., location, ISP, purpose)"
+    },
+    {
+      "name": "isExpired",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this whitelist entry has expired"
+    },
+    {
+      "name": "daysUntilExpiration",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days until this entry expires (null if no expiration)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantIPWhitelistEntry",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "cidrBlock": "192.168.1.0/24",
+      "label": "Main Office Network",
+      "description": "Corporate headquarters network in New York",
+      "enabled": true,
+      "addedAt": "2024-01-15T10:00:00Z",
+      "addedBy": {
+        "@type": "User",
+        "username": "security.admin"
+      }
+    },
+    {
+      "@type": "TenantIPWhitelistEntry",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "cidrBlock": "203.0.113.42",
+      "label": "Contractor VPN - John Doe",
+      "description": "Temporary access for external consultant",
+      "enabled": true,
+      "expiresAt": "2025-06-30T23:59:59Z",
+      "addedAt": "2024-11-20T14:00:00Z",
+      "addedBy": {
+        "@type": "User",
+        "username": "hr.admin"
+      },
+      "metadata": {
+        "contractor": "John Doe Consulting",
+        "project": "Q1 Security Audit"
+      }
+    },
+    {
+      "@type": "TenantIPWhitelistEntry",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "cidrBlock": "10.0.0.0/8",
+      "label": "AWS VPC",
+      "description": "AWS cloud infrastructure",
+      "enabled": true,
+      "addedAt": "2024-01-15T10:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TwoFactorConfig",
+  "description": "Configuration for two-factor authentication (2FA) methods associated with a user account. This entity enables multi-factor authentication by supporting various verification methods including TOTP (Time-based One-Time Password), SMS, email codes, authenticator apps, and backup codes. It allows users to configure multiple 2FA methods for redundancy, tracks enrollment status, stores encrypted secrets, and manages backup recovery codes. The entity supports modern authentication standards like TOTP (RFC 6238), WebAuthn, and hardware security keys, providing flexible and secure second-factor authentication across web applications, mobile apps, and enterprise systems.",
+  "properties": [
+    {
+      "name": "user",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who owns this 2FA configuration - 2FA is shared across all tenants for this user",
+      "required": true
+    },
+    {
+      "name": "method",
+      "type": "string",
+      "mode": "stored",
+      "description": "The two-factor authentication method type",
+      "required": true,
+      "enum": ["totp", "sms", "email", "authenticator", "webauthn", "backup-codes"],
+      "example": "totp"
+    },
+    {
+      "name": "isEnabled",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this 2FA method is currently enabled and active",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "isPrimary",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is the primary/default 2FA method for the user",
+      "example": true
+    },
+    {
+      "name": "configuration",
+      "type": "json",
+      "mode": "stored",
+      "description": "Method-specific configuration data (structure varies by method type: TOTP={secret}, SMS={phoneNumber}, email={emailAddress}, WebAuthn={publicKeyCredential}, backup-codes={codes})",
+      "required": true
+    },
+    {
+      "name": "deviceName",
+      "type": "string",
+      "mode": "stored",
+      "description": "User-friendly name for the device or authenticator app (for identification in UI)",
+      "example": "iPhone 13 - Google Authenticator"
+    },
+    {
+      "name": "enrolledAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this 2FA method was enrolled/configured",
+      "example": "2024-01-15T10:30:00Z"
+    },
+    {
+      "name": "lastUsedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this 2FA method was last successfully used",
+      "example": "2024-11-22T08:15:00Z"
+    },
+    {
+      "name": "verifiedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this 2FA method was verified during enrollment",
+      "example": "2024-01-15T10:35:00Z"
+    },
+    {
+      "name": "daysSinceLastUse",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days since this method was last used for authentication"
+    },
+    {
+      "name": "isVerified",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this 2FA method has been verified and is ready for use"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TwoFactorConfig",
+      "user": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "method": "totp",
+      "isEnabled": true,
+      "isPrimary": true,
+      "configuration": {
+        "algorithm": "SHA1",
+        "digits": 6,
+        "period": 30
+      },
+      "deviceName": "Google Authenticator",
+      "enrolledAt": "2024-01-15T10:30:00Z",
+      "verifiedAt": "2024-01-15T10:35:00Z",
+      "lastUsedAt": "2024-11-22T08:15:00Z"
+    },
+    {
+      "@type": "TwoFactorConfig",
+      "user": {
+        "@type": "User",
+        "username": "jane.smith"
+      },
+      "method": "sms",
+      "isEnabled": true,
+      "isPrimary": true,
+      "configuration": {
+        "phoneNumber": "+33612345678",
+        "phoneNumberVerified": true
+      },
+      "deviceName": "Personal Mobile",
+      "enrolledAt": "2024-03-20T14:00:00Z",
+      "verifiedAt": "2024-03-20T14:05:00Z",
+      "lastUsedAt": "2024-11-20T09:30:00Z"
+    },
+    {
+      "@type": "TwoFactorConfig",
+      "user": {
+        "@type": "User",
+        "username": "alice.brown"
+      },
+      "method": "backup-codes",
+      "isEnabled": true,
+      "isPrimary": false,
+      "configuration": {
+        "totalCodes": 10,
+        "usedCodes": 2,
+        "remainingCodes": 8
+      },
+      "enrolledAt": "2024-01-15T10:30:00Z",
+      "verifiedAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "@type": "TwoFactorConfig",
+      "user": {
+        "@type": "User",
+        "username": "bob.wilson"
+      },
+      "method": "webauthn",
+      "isEnabled": true,
+      "isPrimary": true,
+      "configuration": {
+        "credentialId": "AaFdkcKS-RZmTLH_c...",
+        "credentialType": "public-key",
+        "transports": ["usb", "nfc"]
+      },
+      "deviceName": "YubiKey 5 NFC",
+      "enrolledAt": "2024-06-10T16:20:00Z",
+      "verifiedAt": "2024-06-10T16:22:00Z",
+      "lastUsedAt": "2024-11-21T11:45:00Z"
+    },
+    {
+      "@type": "TwoFactorConfig",
+      "user": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "method": "authenticator",
+      "isEnabled": true,
+      "isPrimary": false,
+      "configuration": {
+        "algorithm": "SHA256",
+        "digits": 6,
+        "period": 30
+      },
+      "deviceName": "Authy - iPhone",
+      "enrolledAt": "2024-02-01T09:00:00Z",
+      "verifiedAt": "2024-02-01T09:05:00Z",
+      "lastUsedAt": "2024-11-15T14:20:00Z"
+    }
+  ]
+}

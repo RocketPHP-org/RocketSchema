@@ -1,0 +1,90 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Period",
+  "description": "A time period with a start and end date/time - used to represent validity periods, date ranges, time intervals, and temporal boundaries",
+  "properties": [
+    {
+      "name": "start",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Start date/time of the period (inclusive)",
+      "example": "2024-01-01T00:00:00Z"
+    },
+    {
+      "name": "end",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "End date/time of the period (inclusive)",
+      "example": "2024-12-31T23:59:59Z"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Duration in milliseconds between start and end dates"
+    },
+    {
+      "name": "durationDays",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Total number of calendar days in the period (inclusive)"
+    },
+    {
+      "name": "durationHours",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Total number of hours in the period"
+    },
+    {
+      "name": "businessDays",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of business days (Monday-Friday) in the period, excluding weekends"
+    },
+    {
+      "name": "weekendDays",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of weekend days (Saturday-Sunday) in the period"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the period is currently active (current date/time is between start and end)"
+    },
+    {
+      "name": "hasStarted",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the period has already started"
+    },
+    {
+      "name": "hasEnded",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether the period has already ended"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Period",
+      "start": "2024-01-01T00:00:00Z",
+      "end": "2024-12-31T23:59:59Z"
+    },
+    {
+      "@type": "Period",
+      "start": "2024-06-01T09:00:00Z",
+      "end": "2024-06-01T17:00:00Z"
+    },
+    {
+      "@type": "Period",
+      "start": "2023-01-01T00:00:00Z"
+    },
+    {
+      "@type": "Period",
+      "end": "2024-12-31T23:59:59Z"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantNotificationPreference",
+  "description": "Notification preference configuration for a tenant workspace, defining which notification types are enabled, through which channels they should be delivered, to which recipients, and with what frequency. This entity enables granular notification management where tenants can customize their notification experience for different event types (security alerts, usage warnings, billing notifications, maintenance updates). It supports multi-channel delivery (email, SMS, Slack, webhooks), per-type configuration, notification scheduling (immediate, digest, quiet hours), and multiple recipients per notification type. The entity enables scenarios such as sending security alerts to the security team via Slack and email, billing notifications to finance via email only, or usage warnings as daily digests. It serves as the notification routing and preference layer for multi-tenant platforms, ensuring critical information reaches the right people through the right channels at the right time.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant this notification preference applies to",
+      "required": true
+    },
+    {
+      "name": "notificationType",
+      "type": "string",
+      "mode": "stored",
+      "description": "Type of notification this preference configures",
+      "required": true,
+      "enum": ["security-alert", "usage-warning", "billing-notification", "maintenance-update", "feature-announcement", "system-outage", "compliance-report"],
+      "example": "security-alert"
+    },
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether notifications of this type are enabled for the tenant",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "channel",
+      "type": "string",
+      "mode": "stored",
+      "description": "Delivery channel for this notification type",
+      "required": true,
+      "enum": ["email", "sms", "slack", "webhook", "in-app", "push"],
+      "example": "email"
+    },
+    {
+      "name": "recipient",
+      "type": "string",
+      "mode": "stored",
+      "description": "Recipient address (email, phone, webhook URL, Slack channel)",
+      "required": true,
+      "example": "security@acme.com"
+    },
+    {
+      "name": "frequency",
+      "type": "string",
+      "mode": "stored",
+      "description": "Notification delivery frequency",
+      "required": true,
+      "enum": ["immediate", "hourly", "daily", "weekly"],
+      "example": "immediate"
+    },
+    {
+      "name": "quietHoursStart",
+      "type": "string",
+      "mode": "stored",
+      "description": "Start time for quiet hours (no notifications sent, format HH:MM)",
+      "example": "22:00"
+    },
+    {
+      "name": "quietHoursEnd",
+      "type": "string",
+      "mode": "stored",
+      "description": "End time for quiet hours (format HH:MM)",
+      "example": "08:00"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional notification configuration (templates, filters, etc.)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantNotificationPreference",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "notificationType": "security-alert",
+      "enabled": true,
+      "channel": "email",
+      "recipient": "security@acme.com",
+      "frequency": "immediate"
+    },
+    {
+      "@type": "TenantNotificationPreference",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "notificationType": "billing-notification",
+      "enabled": true,
+      "channel": "email",
+      "recipient": "billing@acme.com",
+      "frequency": "immediate"
+    },
+    {
+      "@type": "TenantNotificationPreference",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "notificationType": "usage-warning",
+      "enabled": true,
+      "channel": "slack",
+      "recipient": "#engineering-alerts",
+      "frequency": "daily",
+      "metadata": {
+        "slackWebhookUrl": "https://hooks.slack.com/services/xxx",
+        "threshold": 80
+      }
+    },
+    {
+      "@type": "TenantNotificationPreference",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "notificationType": "maintenance-update",
+      "enabled": true,
+      "channel": "email",
+      "recipient": "admin@techstart.com",
+      "frequency": "weekly",
+      "quietHoursStart": "22:00",
+      "quietHoursEnd": "08:00"
+    }
+  ]
+}

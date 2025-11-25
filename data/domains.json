@@ -1,50 +1,16 @@
 [
   {
-    "name": "access-control",
-    "label": "Access Control",
-    "description": "Complete access control system with RBAC, ABAC, permissions, policies, audit, and fine-grained security - roles, permissions, policies, delegation, and data-level security",
+    "name": "kernel",
+    "label": "Kernel",
+    "description": "Core system primitives and base abstractions - fundamental building blocks that all other domains depend on",
     "tags": [
-      "access-control",
-      "authorization",
-      "rbac",
-      "abac",
-      "permissions",
-      "policies",
-      "security",
-      "audit"
+      "kernel",
+      "base",
+      "primitives",
+      "system"
     ],
-    "icon": "lock",
-    "order": 3
-  },
-  {
-    "name": "api-management",
-    "label": "API Management",
-    "description": "API key management, rate limiting, origin restrictions, and API access control - API keys, scopes, permissions, consumption tracking, and security policies",
-    "tags": [
-      "api",
-      "api-keys",
-      "rate-limiting",
-      "throttling",
-      "api-security",
-      "access-control"
-    ],
-    "icon": "code",
-    "order": 1
-  },
-  {
-    "name": "user-management",
-    "label": "User Management",
-    "description": "User authentication and identity management - users, sessions, 2FA, password policies, notifications, and OAuth integration",
-    "tags": [
-      "authentication",
-      "authorization",
-      "identity",
-      "sessions",
-      "2fa",
-      "oauth"
-    ],
-    "icon": "shield",
-    "order": 2
+    "icon": "cpu",
+    "order": 0
   },
   {
     "name": "support-types",
@@ -57,7 +23,7 @@
       "helpers"
     ],
     "icon": "wrench",
-    "order": 4
+    "order": 1
   },
   {
     "name": "reference-data",
@@ -70,11 +36,11 @@
       "enums"
     ],
     "icon": "database",
-    "order": 5
+    "order": 2
   },
   {
-    "name": "core-entities",
-    "label": "Core Business Entities",
+    "name": "core",
+    "label": "Core",
     "description": "Fundamental business entities - people and organizations",
     "tags": [
       "core",
@@ -83,7 +49,22 @@
       "organizations"
     ],
     "icon": "users",
-    "order": 6
+    "order": 3
+  },
+  {
+    "name": "event",
+    "label": "Event Management",
+    "description": "Temporal event management - events with time periods, appointments, meetings, and scheduled activities",
+    "tags": [
+      "events",
+      "calendar",
+      "scheduling",
+      "temporal",
+      "appointments",
+      "meetings"
+    ],
+    "icon": "calendar",
+    "order": 4
   },
   {
     "name": "transverse",
@@ -97,198 +78,82 @@
       "integrations"
     ],
     "icon": "git-branch",
+    "order": 5
+  },
+  {
+    "name": "user-management",
+    "label": "User Management",
+    "description": "User authentication and identity management - users, sessions, 2FA, password policies, and access control",
+    "tags": [
+      "authentication",
+      "authorization",
+      "identity",
+      "users",
+      "security"
+    ],
+    "icon": "shield",
+    "order": 6
+  },
+  {
+    "name": "role-management",
+    "label": "Permission Management",
+    "description": "Fine-grained permission and authorization management - permissions, actions, categories, and direct user permission assignments with ABAC support",
+    "tags": [
+      "permissions",
+      "authorization",
+      "abac",
+      "access-control",
+      "security",
+      "fine-grained"
+    ],
+    "icon": "key",
     "order": 7
   },
   {
-    "name": "crm",
-    "label": "Customer Management",
-    "description": "Customer Relationship Management - customer data, segmentation, loyalty programs, marketing consents, and relationship tracking",
+    "name": "tenant",
+    "label": "Multi-Tenancy",
+    "description": "Multi-tenant workspace management - tenants, user memberships, settings, branding, password policies, subscriptions, payment methods, and complete data isolation",
     "tags": [
-      "crm",
-      "customers",
-      "loyalty",
-      "marketing",
-      "segmentation",
-      "gdpr"
+      "multi-tenant",
+      "saas",
+      "workspace",
+      "isolation",
+      "subscription",
+      "billing",
+      "white-label"
     ],
-    "icon": "user-heart",
+    "icon": "building-2",
     "order": 8
   },
   {
-    "name": "e-commerce",
-    "label": "E-Commerce",
-    "description": "Online retail, product catalogs, shopping carts, orders, and customer management",
+    "name": "dms",
+    "label": "Document Management",
+    "description": "Document Management System (GED) - documents, folders, versions, metadata, permissions, workflows, and digital asset management across all industries",
     "tags": [
-      "e-commerce",
-      "retail",
-      "shopping",
-      "orders",
-      "products"
+      "documents",
+      "dms",
+      "ged",
+      "files",
+      "versions",
+      "folders",
+      "digital-assets"
     ],
-    "icon": "shopping-cart",
+    "icon": "file-text",
     "order": 9
   },
   {
-    "name": "financial",
-    "label": "Financial",
-    "description": "Accounting, invoicing, payments, and financial transactions",
+    "name": "survey",
+    "label": "Survey",
+    "description": "Transverse survey and feedback collection system - surveys, questions, and responses that can be attached to any entity via KernelModel references",
     "tags": [
-      "financial",
-      "accounting",
-      "invoices",
-      "payments"
+      "survey",
+      "feedback",
+      "questionnaire",
+      "forms",
+      "transverse",
+      "polls"
     ],
-    "icon": "dollar-sign",
+    "icon": "clipboard-list",
     "order": 10
-  },
-  {
-    "name": "tax",
-    "label": "Tax & Compliance",
-    "description": "Tax configuration, calculation rules, jurisdictions, and compliance across all countries and tax systems (VAT, GST, sales tax, withholding, social security, etc.)",
-    "tags": [
-      "tax",
-      "vat",
-      "gst",
-      "compliance",
-      "jurisdiction",
-      "fiscal"
-    ],
-    "icon": "receipt",
-    "order": 11
-  },
-  {
-    "name": "human-resources",
-    "label": "Human Resources",
-    "description": "Employee management, recruitment, attendance, performance, training, and payroll",
-    "tags": [
-      "hr",
-      "employees",
-      "payroll",
-      "recruitment",
-      "performance"
-    ],
-    "icon": "user-check",
-    "order": 12
-  },
-  {
-    "name": "patient-management",
-    "label": "Patient Management",
-    "description": "Patient demographics, contacts, identity verification, and patient relationship management",
-    "tags": [
-      "patient",
-      "demographics",
-      "identity",
-      "contacts"
-    ],
-    "icon": "user-round",
-    "order": 13
-  },
-  {
-    "name": "clinical-care",
-    "label": "Clinical Care",
-    "description": "Care plans, clinical encounters, observations, procedures, and diagnosis",
-    "tags": [
-      "clinical",
-      "care",
-      "diagnosis",
-      "procedures",
-      "encounters"
-    ],
-    "icon": "stethoscope",
-    "order": 14
-  },
-  {
-    "name": "medical-providers",
-    "label": "Medical Providers",
-    "description": "Healthcare practitioners and facilities providing medical services",
-    "tags": [
-      "practitioners",
-      "providers",
-      "facilities",
-      "hospitals",
-      "clinics"
-    ],
-    "icon": "hospital",
-    "order": 15
-  },
-  {
-    "name": "pharmacy",
-    "label": "Pharmacy",
-    "description": "Medication management and prescription tracking",
-    "tags": [
-      "pharmacy",
-      "medication",
-      "prescriptions",
-      "drugs"
-    ],
-    "icon": "pill",
-    "order": 16
-  },
-  {
-    "name": "medical-records",
-    "label": "Medical Records",
-    "description": "Electronic health records, allergies, immunizations, and lab test results",
-    "tags": [
-      "ehr",
-      "medical-records",
-      "allergies",
-      "immunizations",
-      "lab-tests"
-    ],
-    "icon": "file-text",
-    "order": 17
-  },
-  {
-    "name": "nursing-care",
-    "label": "Nursing & Care Services",
-    "description": "Daily care activities, ADL assessments, nursing interventions, and care team observations",
-    "tags": [
-      "nursing",
-      "care",
-      "adl",
-      "interventions",
-      "care-team"
-    ],
-    "icon": "heart-handshake",
-    "order": 18
-  },
-  {
-    "name": "healthcare-admin",
-    "label": "Healthcare Administration",
-    "description": "Appointment scheduling, insurance, and healthcare administrative functions",
-    "tags": [
-      "admin",
-      "appointments",
-      "insurance",
-      "scheduling"
-    ],
-    "icon": "calendar-check",
-    "order": 19
-  },
-  {
-    "name": "fleet",
-    "label": "Fleet Management",
-    "description": "Vehicle tracking, maintenance, fuel management, and service scheduling",
-    "tags": [
-      "fleet",
-      "vehicles",
-      "maintenance",
-      "logistics"
-    ],
-    "icon": "truck",
-    "order": 20
-  },
-  {
-    "name": "knowledge",
-    "label": "Knowledge Management",
-    "description": "Document management, knowledge bases, categories, and search functionality",
-    "tags": [
-      "knowledge",
-      "documents",
-      "cms",
-      "content"
-    ],
-    "icon": "book-open",
-    "order": 21
   }
 ]

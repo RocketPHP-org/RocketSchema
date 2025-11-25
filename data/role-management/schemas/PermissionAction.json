@@ -1,0 +1,146 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "PermissionAction",
+  "description": "Represents a standardized action that can be performed on resources within the system, serving as the atomic operation unit for permission definitions. Actions define what operations are possible (read, write, create, update, delete, execute, approve, etc.) and provide a controlled vocabulary for authorization rules. This entity enables consistent action naming across all resources, supports action metadata such as risk levels and audit requirements, and facilitates permission policy management. The entity serves as a reusable catalog of operations that can be applied to different resource types, ensuring consistency in authorization models across enterprise applications, APIs, and multi-tenant platforms.",
+  "properties": [
+    {
+      "name": "name",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique identifier for the action (e.g., 'read', 'write', 'create', 'update', 'delete', 'execute', 'approve', 'manage')",
+      "required": true,
+      "example": "read"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable display name for the action",
+      "required": true,
+      "example": "Read"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "mode": "stored",
+      "description": "Detailed description of what this action represents",
+      "example": "Allows viewing and reading data without modification capabilities"
+    },
+    {
+      "name": "riskLevel",
+      "type": "string",
+      "mode": "stored",
+      "description": "Risk assessment level for this action (low, medium, high, critical)",
+      "enum": ["low", "medium", "high", "critical"],
+      "example": "low"
+    },
+    {
+      "name": "requiresAudit",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether operations using this action should be audited",
+      "example": false
+    },
+    {
+      "name": "isDestructive",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this action modifies or destroys data (true for delete, write, update)",
+      "example": false
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "mode": "stored",
+      "description": "Icon identifier for UI display",
+      "example": "eye"
+    },
+    {
+      "name": "order",
+      "type": "number",
+      "mode": "stored",
+      "description": "Display order for sorting actions in UI",
+      "example": 1
+    }
+  ],
+  "examples": [
+    {
+      "@type": "PermissionAction",
+      "name": "read",
+      "label": "Read",
+      "description": "View and read data without modification capabilities",
+      "riskLevel": "low",
+      "requiresAudit": false,
+      "isDestructive": false,
+      "icon": "eye",
+      "order": 1
+    },
+    {
+      "@type": "PermissionAction",
+      "name": "create",
+      "label": "Create",
+      "description": "Create new records or resources",
+      "riskLevel": "medium",
+      "requiresAudit": true,
+      "isDestructive": false,
+      "icon": "plus",
+      "order": 2
+    },
+    {
+      "@type": "PermissionAction",
+      "name": "update",
+      "label": "Update",
+      "description": "Modify existing records or resources",
+      "riskLevel": "medium",
+      "requiresAudit": true,
+      "isDestructive": true,
+      "icon": "edit",
+      "order": 3
+    },
+    {
+      "@type": "PermissionAction",
+      "name": "delete",
+      "label": "Delete",
+      "description": "Remove or destroy records or resources",
+      "riskLevel": "high",
+      "requiresAudit": true,
+      "isDestructive": true,
+      "icon": "trash",
+      "order": 4
+    },
+    {
+      "@type": "PermissionAction",
+      "name": "execute",
+      "label": "Execute",
+      "description": "Execute operations, run processes, or trigger workflows",
+      "riskLevel": "medium",
+      "requiresAudit": true,
+      "isDestructive": false,
+      "icon": "play",
+      "order": 5
+    },
+    {
+      "@type": "PermissionAction",
+      "name": "approve",
+      "label": "Approve",
+      "description": "Approve or authorize business transactions and decisions",
+      "riskLevel": "high",
+      "requiresAudit": true,
+      "isDestructive": false,
+      "icon": "check-circle",
+      "order": 6
+    },
+    {
+      "@type": "PermissionAction",
+      "name": "manage",
+      "label": "Manage",
+      "description": "Full management capabilities including all CRUD operations and configuration",
+      "riskLevel": "critical",
+      "requiresAudit": true,
+      "isDestructive": true,
+      "icon": "settings",
+      "order": 7
+    }
+  ]
+}

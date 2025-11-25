@@ -1,0 +1,151 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantSSOProvider",
+  "description": "Single Sign-On provider configuration for a tenant workspace, enabling SSO authentication through SAML, OIDC, OAuth, or other identity federation protocols. This entity stores the technical configuration required to integrate with external identity providers such as Azure AD, Google Workspace, Okta, Auth0, or custom SAML providers. It supports multiple SSO providers per tenant (for different user groups or migration scenarios), priority-based provider selection, and provider-specific metadata. The entity enables enterprise authentication where users authenticate through their corporate identity provider, eliminating password management and enabling centralized access control. It serves as the SSO integration layer for multi-tenant B2B SaaS platforms, supporting various authentication protocols and identity federation standards while maintaining tenant isolation.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant this SSO provider configuration applies to",
+      "required": true
+    },
+    {
+      "name": "providerType",
+      "type": "string",
+      "mode": "stored",
+      "description": "SSO protocol or provider type",
+      "required": true,
+      "enum": ["saml", "oidc", "oauth2", "ldap", "active-directory"],
+      "example": "saml"
+    },
+    {
+      "name": "providerName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Display name for this SSO provider (vendor-agnostic)",
+      "required": true,
+      "example": "Corporate Identity Provider"
+    },
+    {
+      "name": "metadataUrl",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL to SSO provider metadata (for SAML/OIDC discovery)",
+      "example": "https://idp.example.com/metadata"
+    },
+    {
+      "name": "entityId",
+      "type": "string",
+      "mode": "stored",
+      "description": "Entity ID or issuer identifier for SAML",
+      "example": "https://idp.example.com/saml"
+    },
+    {
+      "name": "ssoUrl",
+      "type": "string",
+      "mode": "stored",
+      "description": "SSO login URL or redirect endpoint",
+      "example": "https://idp.example.com/sso/login"
+    },
+    {
+      "name": "clientId",
+      "type": "string",
+      "mode": "stored",
+      "description": "OAuth/OIDC client identifier",
+      "example": "client_abc123xyz"
+    },
+    {
+      "name": "clientSecret",
+      "type": "string",
+      "mode": "stored",
+      "description": "Encrypted OAuth/OIDC client secret (encrypted at rest)",
+      "example": "encrypted_secret_value"
+    },
+    {
+      "name": "certificate",
+      "type": "string",
+      "mode": "stored",
+      "description": "X.509 certificate for SAML signature verification (PEM format)"
+    },
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this SSO provider is currently enabled for the tenant",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "isPrimary",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is the primary/default SSO provider for the tenant",
+      "example": true
+    },
+    {
+      "name": "priority",
+      "type": "number",
+      "mode": "stored",
+      "description": "Priority order for provider selection (lower number = higher priority)",
+      "example": 1
+    },
+    {
+      "name": "attributeMapping",
+      "type": "json",
+      "mode": "stored",
+      "description": "Mapping between SSO provider attributes and user profile fields",
+      "example": {
+        "email": "user.email",
+        "givenName": "user.firstName",
+        "familyName": "user.lastName",
+        "groups": "user.groups"
+      }
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional provider-specific configuration and metadata"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantSSOProvider",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "providerType": "saml",
+      "providerName": "Corporate SAML Provider",
+      "metadataUrl": "https://idp.acme.com/metadata",
+      "entityId": "https://idp.acme.com/saml",
+      "ssoUrl": "https://idp.acme.com/sso/login",
+      "enabled": true,
+      "isPrimary": true,
+      "priority": 1,
+      "attributeMapping": {
+        "email": "user.email",
+        "givenName": "user.firstName",
+        "familyName": "user.lastName"
+      }
+    },
+    {
+      "@type": "TenantSSOProvider",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "enterprise-client",
+        "name": "Enterprise Client"
+      },
+      "providerType": "oidc",
+      "providerName": "Azure Active Directory",
+      "metadataUrl": "https://login.microsoftonline.com/tenant-id/.well-known/openid-configuration",
+      "clientId": "client_xyz789",
+      "enabled": true,
+      "isPrimary": true,
+      "priority": 1
+    }
+  ]
+}

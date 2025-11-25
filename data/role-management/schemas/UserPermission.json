@@ -1,0 +1,253 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "UserPermission",
+  "description": "Junction entity representing the direct assignment of a permission to a user, enabling fine-grained access control without role intermediation. This entity supports explicit permission grants, temporal permissions, contextual restrictions, and delegated authority tracking. It enables scenarios where users need specific permissions beyond their role assignments, temporary elevated access, or context-specific capabilities (e.g., permissions valid only for a specific organization or project). The entity includes comprehensive audit tracking of who granted permissions, when they become effective, expiration dates, and revocation details. It serves as the foundation for attribute-based access control (ABAC) and exception-based permission management across enterprise applications, multi-tenant platforms, and complex authorization scenarios.",
+  "properties": [
+    {
+      "name": "user",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who is granted this permission",
+      "required": true
+    },
+    {
+      "name": "permission",
+      "type": "Permission",
+      "mode": "stored",
+      "description": "Reference to the Permission being granted to the user",
+      "required": true
+    },
+    {
+      "name": "grantedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this permission was granted to the user",
+      "required": true,
+      "example": "2024-01-15T10:30:00Z"
+    },
+    {
+      "name": "grantedBy",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who granted this permission (admin, manager, or system)",
+      "example": {
+        "@type": "User",
+        "username": "admin"
+      }
+    },
+    {
+      "name": "effectiveFrom",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time from which this permission becomes effective (null means effective immediately)",
+      "example": "2024-01-15T10:30:00Z"
+    },
+    {
+      "name": "expiresAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this permission grant expires (null for permanent grants)",
+      "example": "2025-01-15T10:30:00Z"
+    },
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Tenant context for this permission grant - enables tenant-scoped permissions and data isolation (required for multi-tenant systems)"
+    },
+    {
+      "name": "contextMetadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional contextual metadata for scoped permission grants (e.g., project, department, resource-specific constraints)",
+      "example": {
+        "project": "Project Alpha",
+        "department": "Engineering"
+      }
+    },
+    {
+      "name": "conditions",
+      "type": "json",
+      "mode": "stored",
+      "description": "Optional conditions or constraints for this permission grant (e.g., time-based restrictions, attribute-based rules, resource limits)",
+      "example": {
+        "timeRestriction": {
+          "allowedHours": "09:00-17:00",
+          "timezone": "America/New_York"
+        },
+        "resourceLimit": {
+          "maxAmount": 10000
+        }
+      }
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason or justification for granting this permission",
+      "example": "Temporary elevated access for project launch"
+    },
+    {
+      "name": "revokedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when this permission was revoked (null if still active)"
+    },
+    {
+      "name": "revokedBy",
+      "type": "User",
+      "mode": "stored",
+      "description": "Reference to the User who revoked this permission"
+    },
+    {
+      "name": "revokeReason",
+      "type": "string",
+      "mode": "stored",
+      "description": "Reason for revoking this permission grant"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this permission grant is currently active (not expired, not revoked, within effective period, and base Permission is active)"
+    },
+    {
+      "name": "isExpired",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this permission grant has expired"
+    },
+    {
+      "name": "daysUntilExpiration",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days until this permission expires (null if no expiration)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "UserPermission",
+      "user": {
+        "@type": "User",
+        "username": "john.doe"
+      },
+      "permission": {
+        "@type": "Permission",
+        "entity": {
+          "@type": "KernelModel",
+          "name": "User"
+        },
+        "action": {
+          "@type": "PermissionAction",
+          "name": "read"
+        }
+      },
+      "grantedAt": "2024-01-15T10:30:00Z",
+      "grantedBy": {
+        "@type": "User",
+        "username": "admin"
+      },
+      "reason": "Core system access for all employees"
+    },
+    {
+      "@type": "UserPermission",
+      "user": {
+        "@type": "User",
+        "username": "jane.smith"
+      },
+      "permission": {
+        "@type": "Permission",
+        "entity": {
+          "@type": "KernelModel",
+          "name": "Invoice"
+        },
+        "action": {
+          "@type": "PermissionAction",
+          "name": "approve"
+        }
+      },
+      "grantedAt": "2024-06-01T09:00:00Z",
+      "grantedBy": {
+        "@type": "User",
+        "username": "finance.director"
+      },
+      "expiresAt": "2024-12-31T23:59:59Z",
+      "conditions": {
+        "maxAmount": 50000,
+        "requiresSecondApprover": false
+      },
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "reason": "Temporary approval authority for Q3-Q4 2024"
+    },
+    {
+      "@type": "UserPermission",
+      "user": {
+        "@type": "User",
+        "username": "bob.wilson"
+      },
+      "permission": {
+        "@type": "Permission",
+        "entity": {
+          "@type": "KernelModel",
+          "name": "Report"
+        },
+        "action": {
+          "@type": "PermissionAction",
+          "name": "read"
+        }
+      },
+      "grantedAt": "2024-03-01T10:00:00Z",
+      "grantedBy": {
+        "@type": "User",
+        "username": "manager"
+      },
+      "contextMetadata": {
+        "project": "Project Alpha",
+        "department": "Engineering"
+      },
+      "conditions": {
+        "timeRestriction": {
+          "allowedDays": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+          "allowedHours": "08:00-18:00",
+          "timezone": "UTC"
+        }
+      },
+      "reason": "Project-specific reporting access during business hours"
+    },
+    {
+      "@type": "UserPermission",
+      "user": {
+        "@type": "User",
+        "username": "alice.brown"
+      },
+      "permission": {
+        "@type": "Permission",
+        "entity": {
+          "@type": "KernelModel",
+          "name": "SystemConfig"
+        },
+        "action": {
+          "@type": "PermissionAction",
+          "name": "update"
+        }
+      },
+      "grantedAt": "2024-01-10T15:00:00Z",
+      "grantedBy": {
+        "@type": "User",
+        "username": "security.admin"
+      },
+      "revokedAt": "2024-02-15T09:00:00Z",
+      "revokedBy": {
+        "@type": "User",
+        "username": "security.admin"
+      },
+      "revokeReason": "Contract ended, access no longer required",
+      "reason": "Temporary contractor access for system migration"
+    }
+  ]
+}

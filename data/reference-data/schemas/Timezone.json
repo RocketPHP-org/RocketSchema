@@ -1,0 +1,101 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "Timezone",
+  "description": "Represents a timezone from the IANA timezone database (tz database), enabling proper handling of time zones, daylight saving time transitions, and regional time conventions. This entity provides a standardized reference for timezone identifiers such as 'America/New_York', 'Europe/Paris', 'Asia/Tokyo', ensuring consistent timezone handling across user preferences, tenant configurations, scheduling, and timestamp displays. It supports timezone metadata such as display names, UTC offsets, DST rules, and regional groupings. The entity serves as the foundation for internationalization of date/time displays, scheduling systems, calendar applications, and multi-region operations across global enterprises, SaaS platforms, and applications with international users.",
+  "properties": [
+    {
+      "name": "identifier",
+      "type": "string",
+      "mode": "stored",
+      "description": "IANA timezone database identifier (e.g., 'America/New_York', 'Europe/Paris', 'UTC')",
+      "required": true,
+      "example": "America/New_York"
+    },
+    {
+      "name": "displayName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Human-readable display name for the timezone",
+      "required": true,
+      "example": "Eastern Time (US & Canada)"
+    },
+    {
+      "name": "utcOffset",
+      "type": "string",
+      "mode": "stored",
+      "description": "Current UTC offset in ±HH:MM format (may change with DST)",
+      "example": "-05:00"
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "mode": "stored",
+      "description": "Geographic region or continent",
+      "enum": ["africa", "america", "antarctica", "asia", "atlantic", "australia", "europe", "indian", "pacific", "utc"],
+      "example": "america"
+    },
+    {
+      "name": "country",
+      "type": "Country",
+      "mode": "stored",
+      "description": "Primary country associated with this timezone (if applicable)"
+    },
+    {
+      "name": "supportsDST",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this timezone observes Daylight Saving Time",
+      "example": true
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Timezone",
+      "identifier": "America/New_York",
+      "displayName": "Eastern Time (US & Canada)",
+      "utcOffset": "-05:00",
+      "region": "america",
+      "country": {
+        "@type": "Country",
+        "code": "US",
+        "name": "United States"
+      },
+      "supportsDST": true
+    },
+    {
+      "@type": "Timezone",
+      "identifier": "Europe/Paris",
+      "displayName": "Central European Time",
+      "utcOffset": "+01:00",
+      "region": "europe",
+      "country": {
+        "@type": "Country",
+        "code": "FR",
+        "name": "France"
+      },
+      "supportsDST": true
+    },
+    {
+      "@type": "Timezone",
+      "identifier": "Asia/Tokyo",
+      "displayName": "Japan Standard Time",
+      "utcOffset": "+09:00",
+      "region": "asia",
+      "country": {
+        "@type": "Country",
+        "code": "JP",
+        "name": "Japan"
+      },
+      "supportsDST": false
+    },
+    {
+      "@type": "Timezone",
+      "identifier": "UTC",
+      "displayName": "Coordinated Universal Time",
+      "utcOffset": "+00:00",
+      "region": "utc",
+      "supportsDST": false
+    }
+  ]
+}

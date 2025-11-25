@@ -1,0 +1,191 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "PaymentMethod",
+  "description": "Represents a payment method that can be used for billing and payments, storing secure payment instrument details while maintaining PCI compliance through tokenization and masking. This entity is a reusable support type that can be owned by tenants, organizations, or persons. It supports multiple payment types including credit cards, debit cards, bank accounts, digital wallets, and alternative payment methods. It stores only non-sensitive tokenized data and masked details for display purposes, never storing full card numbers or sensitive banking information. The entity tracks payment method verification, expiration, primary designation, and billing address associations. It enables scenarios such as multiple payment methods per entity, backup payment methods for failed charges, payment method updates, and payment method verification workflows. The entity serves as a secure payment instrument registry for subscription billing, one-time payments, and recurring charges across B2B SaaS platforms, e-commerce systems, and financial applications.",
+  "properties": [
+    {
+      "name": "type",
+      "type": "string",
+      "mode": "stored",
+      "description": "Type of payment method",
+      "required": true,
+      "enum": ["credit-card", "debit-card", "bank-account", "digital-wallet", "invoice", "wire-transfer"],
+      "example": "credit-card"
+    },
+    {
+      "name": "provider",
+      "type": "string",
+      "mode": "stored",
+      "description": "Payment processor or provider handling this payment method",
+      "example": "stripe"
+    },
+    {
+      "name": "providerToken",
+      "type": "string",
+      "mode": "stored",
+      "description": "Tokenized payment method identifier from the payment provider (never store raw card data)",
+      "example": "pm_1A2B3C4D5E6F7G8H"
+    },
+    {
+      "name": "last4",
+      "type": "string",
+      "mode": "stored",
+      "description": "Last 4 digits of card number or account number (for display purposes)",
+      "example": "4242"
+    },
+    {
+      "name": "brand",
+      "type": "string",
+      "mode": "stored",
+      "description": "Card brand or bank name",
+      "example": "Visa"
+    },
+    {
+      "name": "expiryMonth",
+      "type": "number",
+      "mode": "stored",
+      "description": "Expiration month for cards (1-12)",
+      "example": 12
+    },
+    {
+      "name": "expiryYear",
+      "type": "number",
+      "mode": "stored",
+      "description": "Expiration year for cards (4-digit year)",
+      "example": 2025
+    },
+    {
+      "name": "holderName",
+      "type": "string",
+      "mode": "stored",
+      "description": "Name on the card or account holder name",
+      "example": "JOHN DOE"
+    },
+    {
+      "name": "billingAddress",
+      "type": "PostalAddress",
+      "mode": "stored",
+      "description": "Billing address associated with this payment method"
+    },
+    {
+      "name": "isPrimary",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this is the primary/default payment method for the tenant",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "isVerified",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether this payment method has been verified (e.g., via micro-deposits for bank accounts)",
+      "example": true
+    },
+    {
+      "name": "verifiedAt",
+      "type": "datetime",
+      "mode": "stored",
+      "description": "Date/time when the payment method was verified",
+      "example": "2024-01-15T10:30:00Z"
+    },
+    {
+      "name": "fingerprint",
+      "type": "string",
+      "mode": "stored",
+      "description": "Unique fingerprint to detect duplicate payment methods",
+      "example": "fp_1A2B3C4D5E6F"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional payment method metadata (provider-specific data, fraud detection info)"
+    },
+    {
+      "name": "isExpired",
+      "type": "boolean",
+      "mode": "calculated",
+      "description": "Whether this payment method has expired (based on expiryMonth/expiryYear for cards)"
+    },
+    {
+      "name": "expiresInDays",
+      "type": "number",
+      "mode": "calculated",
+      "description": "Number of days until this payment method expires (null if no expiration)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "PaymentMethod",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "type": "credit-card",
+      "provider": "stripe",
+      "providerToken": "pm_1A2B3C4D5E6F7G8H",
+      "last4": "4242",
+      "brand": "Visa",
+      "expiryMonth": 12,
+      "expiryYear": 2026,
+      "holderName": "JOHN DOE",
+      "isPrimary": true,
+      "isVerified": true,
+      "verifiedAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "@type": "PaymentMethod",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "type": "credit-card",
+      "provider": "stripe",
+      "providerToken": "pm_9Z8Y7X6W5V4U3T2S",
+      "last4": "5555",
+      "brand": "Mastercard",
+      "expiryMonth": 6,
+      "expiryYear": 2025,
+      "holderName": "JANE SMITH",
+      "isPrimary": true,
+      "isVerified": true,
+      "verifiedAt": "2024-11-15T09:00:00Z"
+    },
+    {
+      "@type": "PaymentMethod",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "small-biz",
+        "name": "Small Business Co"
+      },
+      "type": "bank-account",
+      "provider": "stripe",
+      "providerToken": "ba_1K2L3M4N5O6P7Q8R",
+      "last4": "6789",
+      "brand": "Chase Bank",
+      "holderName": "Small Business Co",
+      "isPrimary": true,
+      "isVerified": true,
+      "verifiedAt": "2024-06-10T14:00:00Z"
+    },
+    {
+      "@type": "PaymentMethod",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "consulting-partners",
+        "name": "Consulting Partners LLC"
+      },
+      "type": "invoice",
+      "isPrimary": true,
+      "isVerified": true,
+      "metadata": {
+        "paymentTerms": "NET30",
+        "invoiceEmail": "billing@consultingpartners.com"
+      }
+    }
+  ]
+}

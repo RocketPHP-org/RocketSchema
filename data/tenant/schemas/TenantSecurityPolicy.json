@@ -1,0 +1,117 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantSecurityPolicy",
+  "description": "Security policy and compliance configuration for a tenant workspace, defining security controls, access restrictions, verification requirements, and audit policies. This entity enables tenant-specific security postures where different organizations can enforce different security standards based on their compliance requirements, risk tolerance, and regulatory obligations. It supports country-based access restrictions, audit log retention policies, verification requirements, and security monitoring preferences. The entity works in conjunction with TenantIPWhitelistEntry for network access control and TenantPasswordPolicy for credential security. It serves as the security governance layer for multi-tenant platforms, enabling compliance with industry regulations (HIPAA, PCI-DSS, SOC2, GDPR, ISO 27001) and supporting zero-trust security architectures across enterprise applications and B2B SaaS platforms.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant this security policy applies to",
+      "required": true
+    },
+    {
+      "name": "allowedCountries",
+      "type": "Country[]",
+      "mode": "stored",
+      "description": "Countries from which access is allowed (empty array means all countries allowed)"
+    },
+    {
+      "name": "blockedCountries",
+      "type": "Country[]",
+      "mode": "stored",
+      "description": "Countries from which access is explicitly blocked"
+    },
+    {
+      "name": "requireEmailVerification",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether email verification is required for new user accounts",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "requirePhoneVerification",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether phone verification is required for new user accounts",
+      "example": false
+    },
+    {
+      "name": "auditLogRetentionDays",
+      "type": "number",
+      "mode": "stored",
+      "description": "Number of days to retain audit logs (for compliance and security investigations)",
+      "required": true,
+      "example": 365
+    },
+    {
+      "name": "enableSecurityAlerts",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether to send security alerts for suspicious activities",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "allowApiAccess",
+      "type": "boolean",
+      "mode": "stored",
+      "description": "Whether API access is allowed for this tenant",
+      "required": true,
+      "example": true
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional security policy metadata and custom rules"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantSecurityPolicy",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "allowedCountries": [
+        {
+          "@type": "Country",
+          "code": "US",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "code": "CA",
+          "name": "Canada"
+        },
+        {
+          "@type": "Country",
+          "code": "FR",
+          "name": "France"
+        }
+      ],
+      "requireEmailVerification": true,
+      "requirePhoneVerification": false,
+      "auditLogRetentionDays": 365,
+      "enableSecurityAlerts": true,
+      "allowApiAccess": true
+    },
+    {
+      "@type": "TenantSecurityPolicy",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "requireEmailVerification": true,
+      "requirePhoneVerification": false,
+      "auditLogRetentionDays": 90,
+      "enableSecurityAlerts": true,
+      "allowApiAccess": false
+    }
+  ]
+}

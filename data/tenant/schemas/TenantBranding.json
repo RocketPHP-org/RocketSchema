@@ -1,0 +1,113 @@
+{
+  "@type": "Schema",
+  "@context": "https://rocketschema.org/context",
+  "name": "TenantBranding",
+  "description": "Branding and visual identity configuration for a tenant workspace, enabling white-labeling and custom branding in multi-tenant SaaS platforms. This entity defines the visual appearance of the tenant's workspace including logos, color schemes, custom domains, favicons, and theme settings. It supports complete brand customization where each tenant can have their own visual identity, creating a seamless branded experience for their users. The entity enables use cases such as white-label SaaS products, partner portals with custom branding, client-facing applications with customer logos, and multi-brand platforms. It serves as the visual identity layer for tenant customization, working in conjunction with TenantSettings for complete workspace personalization.",
+  "properties": [
+    {
+      "name": "tenant",
+      "type": "Tenant",
+      "mode": "stored",
+      "description": "Reference to the Tenant this branding applies to",
+      "required": true
+    },
+    {
+      "name": "logoUrl",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL to the tenant's primary logo",
+      "example": "https://cdn.example.com/tenants/acme/logo.png"
+    },
+    {
+      "name": "logoSmallUrl",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL to a smaller version of the logo (for navigation bars, mobile)",
+      "example": "https://cdn.example.com/tenants/acme/logo-small.png"
+    },
+    {
+      "name": "faviconUrl",
+      "type": "string",
+      "mode": "stored",
+      "description": "URL to the tenant's favicon",
+      "example": "https://cdn.example.com/tenants/acme/favicon.ico"
+    },
+    {
+      "name": "primaryColor",
+      "type": "string",
+      "mode": "stored",
+      "description": "Primary brand color (hex code)",
+      "example": "#3B82F6"
+    },
+    {
+      "name": "secondaryColor",
+      "type": "string",
+      "mode": "stored",
+      "description": "Secondary brand color (hex code)",
+      "example": "#10B981"
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "mode": "stored",
+      "description": "Accent color for highlights and CTAs (hex code)",
+      "example": "#F59E0B"
+    },
+    {
+      "name": "customDomain",
+      "type": "string",
+      "mode": "stored",
+      "description": "Custom domain for this tenant's workspace (e.g., portal.acme.com)",
+      "example": "portal.acme.com"
+    },
+    {
+      "name": "customCSS",
+      "type": "string",
+      "mode": "stored",
+      "description": "Custom CSS for advanced branding customization"
+    },
+    {
+      "name": "theme",
+      "type": "string",
+      "mode": "stored",
+      "description": "Default theme preference for the tenant",
+      "enum": ["light", "dark", "auto"],
+      "example": "light"
+    },
+    {
+      "name": "metadata",
+      "type": "json",
+      "mode": "stored",
+      "description": "Additional branding metadata (fonts, custom assets, etc.)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "TenantBranding",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "acme-corp",
+        "name": "ACME Corporation"
+      },
+      "logoUrl": "https://cdn.example.com/acme/logo.png",
+      "logoSmallUrl": "https://cdn.example.com/acme/logo-small.png",
+      "faviconUrl": "https://cdn.example.com/acme/favicon.ico",
+      "primaryColor": "#3B82F6",
+      "secondaryColor": "#10B981",
+      "accentColor": "#F59E0B",
+      "customDomain": "portal.acme.com",
+      "theme": "light"
+    },
+    {
+      "@type": "TenantBranding",
+      "tenant": {
+        "@type": "Tenant",
+        "slug": "techstart",
+        "name": "TechStart Inc"
+      },
+      "logoUrl": "https://cdn.example.com/techstart/logo.png",
+      "primaryColor": "#8B5CF6",
+      "theme": "dark"
+    }
+  ]
+}
