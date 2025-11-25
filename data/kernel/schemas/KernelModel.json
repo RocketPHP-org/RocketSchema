@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "KernelModel",
-  "description": "Represents an entity definition registered in the solution, serving as a metadata registry for all available entities. KernelModel stores information about each entity schema including its name, module membership, properties, and relationships. This enables runtime introspection of the data model, dynamic UI generation, validation, and schema-driven development. Each KernelModel entry corresponds to one entity definition and tracks which module it belongs to. The entity powers schema-driven architectures where forms, APIs, and database schemas are generated dynamically from model definitions. It supports abstract entities that define shared properties inherited by concrete entities, enabling clean hierarchies without code duplication. KernelModel is essential for NoCode/LowCode platforms, API generators, GraphQL schema builders, and multi-tenant systems where each tenant may have customized entity structures. It enables schema evolution tracking, migration planning, and runtime validation across any industry vertical.",
+  "description": "Represents an entity definition registered in the solution, serving as a metadata registry for all available entity schemas. Each KernelModel tracks its name, module membership, namespace, and whether it is abstract, enabling runtime introspection and schema-driven development.",
   "properties": [
     {
       "name": "name",

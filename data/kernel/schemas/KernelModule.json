@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "KernelModule",
-  "description": "Represents a functional module within the solution, grouping related entities and features into cohesive units. KernelModule serves as a registry for organizing the solution architecture, tracking which modules are installed, enabled, and their dependencies. Each module encapsulates a specific domain or feature set and can be independently enabled or disabled. Modules define their relationships through dependencies, allowing the system to ensure proper initialization order and validate that required modules are present before activation. This entity enables plugin-based architectures where functionality can be added, removed, or upgraded without affecting the core system. It supports feature toggling for gradual rollouts, A/B testing, and tenant-specific customization. KernelModule is applicable across industries: e-commerce platforms use it for catalog, cart, and checkout modules; healthcare systems for patient records, scheduling, and billing; SaaS applications for subscription tiers and feature packages. The dependency graph ensures modules load in correct order and prevents activation of modules with missing prerequisites.",
+  "description": "Represents a functional module within the solution, grouping related entities and features into cohesive units. Each module can define dependencies on other modules, ensuring proper initialization order and enabling plugin-based architectures.",
   "properties": [
     {
       "name": "name",
@@ -86,7 +86,6 @@
           "name": "core"
         }
       ],
-      "icon": "package",
       "order": 10
     },
     {
@@ -105,7 +104,6 @@
           "name": "tenant"
         }
       ],
-      "icon": "credit-card",
       "order": 15
     },
     {
