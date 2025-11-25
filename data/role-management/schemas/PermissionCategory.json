@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "PermissionCategory",
-  "description": "Represents a logical grouping or classification of related permissions, organizing permissions by functional area, business domain, or security context. Categories enable structured permission management by grouping related permissions into meaningful units such as 'User Management', 'Financial Operations', 'System Administration', or 'Data Analytics'. This entity supports hierarchical categorization, permission discovery, role templates, and simplified permission assignment workflows. The entity serves as an organizational framework for large permission sets, facilitating permission governance, audit reporting, and user-friendly permission management interfaces across enterprise applications and multi-tenant platforms.",
+  "description": "Represents a logical grouping of related permissions organized by functional area or business domain. Supports hierarchical categorization and simplified permission assignment workflows.",
   "properties": [
     {
       "name": "name",
@@ -34,20 +34,6 @@
       "description": "Parent category for hierarchical organization (enables nested category structures)"
     },
     {
-      "name": "icon",
-      "type": "string",
-      "mode": "stored",
-      "description": "Icon identifier for UI display",
-      "example": "users"
-    },
-    {
-      "name": "color",
-      "type": "string",
-      "mode": "stored",
-      "description": "Color code for visual categorization in UI",
-      "example": "#3B82F6"
-    },
-    {
       "name": "order",
       "type": "number",
       "mode": "stored",
@@ -68,8 +54,6 @@
       "name": "user-management",
       "label": "User Management",
       "description": "Permissions for managing user accounts, authentication, and identity",
-      "icon": "users",
-      "color": "#3B82F6",
       "order": 1,
       "isSystem": true
     },
@@ -78,8 +62,6 @@
       "name": "financial",
       "label": "Financial Operations",
       "description": "Permissions for financial transactions, invoicing, and payment processing",
-      "icon": "dollar-sign",
-      "color": "#10B981",
       "order": 2,
       "isSystem": true
     },
@@ -88,8 +70,6 @@
       "name": "system-admin",
       "label": "System Administration",
       "description": "Permissions for system configuration, monitoring, and maintenance",
-      "icon": "settings",
-      "color": "#EF4444",
       "order": 3,
       "isSystem": true
     },
@@ -98,8 +78,6 @@
       "name": "analytics",
       "label": "Data Analytics",
       "description": "Permissions for accessing reports, dashboards, and analytics tools",
-      "icon": "bar-chart",
-      "color": "#8B5CF6",
       "order": 4,
       "isSystem": true
     },
@@ -108,8 +86,6 @@
       "name": "content-management",
       "label": "Content Management",
       "description": "Permissions for creating, editing, and publishing content",
-      "icon": "file-text",
-      "color": "#F59E0B",
       "order": 5,
       "isSystem": false
     },
@@ -123,8 +99,6 @@
         "name": "system-admin",
         "label": "System Administration"
       },
-      "icon": "code",
-      "color": "#6366F1",
       "order": 6,
       "isSystem": true
     }

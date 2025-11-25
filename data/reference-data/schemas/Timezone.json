@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "Timezone",
-  "description": "Represents a timezone from the IANA timezone database (tz database), enabling proper handling of time zones, daylight saving time transitions, and regional time conventions. This entity provides a standardized reference for timezone identifiers such as 'America/New_York', 'Europe/Paris', 'Asia/Tokyo', ensuring consistent timezone handling across user preferences, tenant configurations, scheduling, and timestamp displays. It supports timezone metadata such as display names, UTC offsets, DST rules, and regional groupings. The entity serves as the foundation for internationalization of date/time displays, scheduling systems, calendar applications, and multi-region operations across global enterprises, SaaS platforms, and applications with international users.",
+  "description": "Represents an IANA timezone with identifier, UTC offset, and DST information. Enables consistent time handling across scheduling, calendars, and internationalized displays.",
   "properties": [
     {
       "name": "identifier",

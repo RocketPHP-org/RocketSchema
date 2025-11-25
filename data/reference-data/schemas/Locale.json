@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "Locale",
-  "description": "Represents a locale identifier following the BCP 47 standard (language tag), enabling proper internationalization and localization of user interfaces, content, and regional conventions. A locale combines language, country, and optional script/variant information (e.g., 'en-US', 'fr-FR', 'zh-Hans-CN') to define how text should be displayed, dates formatted, numbers presented, and content translated. This entity provides a standardized reference for locale identifiers, ensuring consistent localization across user preferences, tenant configurations, content management, and UI rendering. It supports locale metadata such as display names, language direction (LTR/RTL), number formats, and date conventions. The entity serves as the foundation for i18n/l10n systems, multi-language applications, regional content delivery, and culturally-aware user experiences across global SaaS platforms and international enterprises.",
+  "description": "Represents a BCP 47 locale combining language and country for internationalization. Defines regional formatting conventions for dates, numbers, text direction, and calendar preferences.",
   "properties": [
     {
       "name": "code",

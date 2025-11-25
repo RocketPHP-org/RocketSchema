@@ -2,7 +2,7 @@
   "@type": "Schema",
   "@context": "https://rocketschema.org/context",
   "name": "Event",
-  "description": "Represents the base abstract entity for temporal occurrences or happenings, serving as the universal foundation for all time-bound events across domains. This is an abstract base entity that MUST be extended by concrete event types (Appointment, Meeting, Delivery, Shift, etc.) which add a Period field to define when the event occurs. Event provides common properties for all temporal occurrences including title, description, status, location, organizer, and participants. Concrete event types extending this entity must include a Period property to define their temporal boundaries (start and end times). This pattern enables scheduling, calendar integration, timeline visualization, conflict detection, and temporal queries across healthcare appointments, business meetings, logistics deliveries, maintenance schedules, and any time-based activity. The entity serves as the extensible foundation for event management and temporal data modeling across all industries and domains.",
+  "description": "Represents a temporal occurrence or happening with defined time boundaries, status, location, and participants. Supports scheduling, calendar integration, and attendance tracking for any time-based activity.",
   "properties": [
     {
       "name": "period",
@@ -120,6 +120,63 @@
       "type": "number",
       "mode": "calculated",
       "description": "Percentage of accepted participants who actually attended (attendedCount / acceptedCount * 100)"
+    }
+  ],
+  "examples": [
+    {
+      "@type": "Event",
+      "title": "Q1 Planning Meeting",
+      "description": "Quarterly planning session for objectives and key results",
+      "status": "scheduled",
+      "period": {
+        "@type": "Period",
+        "start": "2025-01-15T14:00:00Z",
+        "end": "2025-01-15T16:00:00Z"
+      },
+      "organizer": {
+        "@type": "Person",
+        "givenName": "Marie",
+        "familyName": "Dupont"
+      },
+      "isAllDay": false
+    },
+    {
+      "@type": "Event",
+      "title": "Annual Conference",
+      "description": "Company-wide annual gathering",
+      "status": "confirmed",
+      "period": {
+        "@type": "Period",
+        "start": "2025-03-20T09:00:00Z",
+        "end": "2025-03-20T18:00:00Z"
+      },
+      "location": {
+        "@type": "Location",
+        "name": "Convention Center"
+      },
+      "isAllDay": true
+    },
+    {
+      "@type": "Event",
+      "title": "Weekly Team Sync",
+      "status": "completed",
+      "period": {
+        "@type": "Period",
+        "start": "2024-11-25T10:00:00Z",
+        "end": "2024-11-25T10:30:00Z"
+      },
+      "isAllDay": false
+    },
+    {
+      "@type": "Event",
+      "title": "Client Workshop",
+      "status": "cancelled",
+      "cancellationReason": "Client requested reschedule",
+      "period": {
+        "@type": "Period",
+        "start": "2024-12-01T09:00:00Z",
+        "end": "2024-12-01T12:00:00Z"
+      }
     }
   ]
 }
