@@ -8,7 +8,7 @@
     "domains": [
       "support-types",
       "reference-data",
-      "core-entities",
+      "core",
       "event",
       "transverse",
       "user-management",

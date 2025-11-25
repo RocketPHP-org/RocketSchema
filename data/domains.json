@@ -26,8 +26,8 @@
     "order": 2
   },
   {
-    "name": "core-entities",
-    "label": "Core Business Entities",
+    "name": "core",
+    "label": "Core",
     "description": "Fundamental business entities - people and organizations",
     "tags": [
       "core",
