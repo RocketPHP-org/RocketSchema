@@ -6,11 +6,10 @@
   "properties": [
     {
       "name": "entity",
-      "type": "string",
+      "type": "KernelModel",
       "mode": "stored",
-      "description": "The entity type this permission applies to (e.g., 'users', 'invoices', 'reports', 'organizations')",
-      "required": true,
-      "example": "users"
+      "description": "Reference to the entity type this permission applies to",
+      "required": true
     },
     {
       "name": "entityId",
@@ -92,7 +91,10 @@
   "examples": [
     {
       "@type": "Permission",
-      "entity": "users",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "User"
+      },
       "action": {
         "@type": "PermissionAction",
         "name": "read",
@@ -111,7 +113,10 @@
     },
     {
       "@type": "Permission",
-      "entity": "users",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "User"
+      },
       "action": {
         "@type": "PermissionAction",
         "name": "update",
@@ -130,7 +135,10 @@
     },
     {
       "@type": "Permission",
-      "entity": "invoices",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Invoice"
+      },
       "action": {
         "@type": "PermissionAction",
         "name": "approve",
@@ -153,7 +161,10 @@
     },
     {
       "@type": "Permission",
-      "entity": "reports",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Report"
+      },
       "action": {
         "@type": "PermissionAction",
         "name": "read",
@@ -172,7 +183,10 @@
     },
     {
       "@type": "Permission",
-      "entity": "profile",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Profile"
+      },
       "action": {
         "@type": "PermissionAction",
         "name": "update",
@@ -191,7 +205,10 @@
     },
     {
       "@type": "Permission",
-      "entity": "invoices",
+      "entity": {
+        "@type": "KernelModel",
+        "name": "Invoice"
+      },
       "entityId": "invoice_12345",
       "action": {
         "@type": "PermissionAction",

@@ -134,7 +134,10 @@
       },
       "permission": {
         "@type": "Permission",
-        "entity": "users",
+        "entity": {
+          "@type": "KernelModel",
+          "name": "User"
+        },
         "action": {
           "@type": "PermissionAction",
           "name": "read"
@@ -155,7 +158,10 @@
       },
       "permission": {
         "@type": "Permission",
-        "entity": "invoices",
+        "entity": {
+          "@type": "KernelModel",
+          "name": "Invoice"
+        },
         "action": {
           "@type": "PermissionAction",
           "name": "approve"
@@ -186,7 +192,10 @@
       },
       "permission": {
         "@type": "Permission",
-        "entity": "reports",
+        "entity": {
+          "@type": "KernelModel",
+          "name": "Report"
+        },
         "action": {
           "@type": "PermissionAction",
           "name": "read"
@@ -218,7 +227,10 @@
       },
       "permission": {
         "@type": "Permission",
-        "entity": "system-config",
+        "entity": {
+          "@type": "KernelModel",
+          "name": "SystemConfig"
+        },
         "action": {
           "@type": "PermissionAction",
           "name": "update"
