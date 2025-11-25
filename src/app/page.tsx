@@ -49,11 +49,11 @@ export default function Home() {
         <div className="text-center space-y-8">
           <div className="space-y-4">
             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-              Stop Reinventing the Wheel.<br />
-              Start Building on Proven Foundations.
+              Your starting point, not your constraint.<br />
+              Take, adapt, and share back.
             </h2>
             <p className="max-w-2xl mx-auto text-xl text-muted-foreground">
-              A comprehensive library of battle-tested entity schemas for building modern business applications. Rather than a rigid standard, RocketSchema is a flexible proposal — a curated collection you can adopt, adapt, or use as inspiration.
+              An open collection of entity schemas built by the community, for the community. Not a standard — just a starting point. Take what works, improve what doesn't, and share your ideas back. Together, we can make data modeling less painful for everyone.
             </p>
           </div>
 
